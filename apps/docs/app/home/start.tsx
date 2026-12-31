@@ -1,5 +1,5 @@
 import { CheckIcon, ChevronRightIcon, CopyIcon } from 'lucide-react';
-import type { PointerEvent } from 'react';
+import type { PointerEvent, ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useClipboard } from '@snitt-ui/react/hooks/use-clipboard';
 
@@ -12,8 +12,8 @@ const follow = ({ currentTarget, clientX, clientY }: PointerEvent<HTMLElement>):
   currentTarget.style.setProperty('--y', `${((clientY - top) / height) * 100}%`);
 };
 
-/** The one action, and the line for people who already know. */
-export function Start() {
+/** The one action, and the line for people who already know. What else there is to do comes after them. */
+export function Start({ children }: { children?: ReactNode }) {
   const { status, copy } = useClipboard();
   const Icon = status === 'copied' ? CheckIcon : CopyIcon;
   return (
@@ -27,6 +27,7 @@ export function Start() {
         <code>{INSTALL}</code>
         <Icon aria-hidden="true" className="size-4" />
       </button>
+      {children}
       <span role="status" className="sr-only">
         {status === 'copied' ? 'Copied' : status === 'failed' ? 'That did not copy. Select the line instead.' : ''}
       </span>

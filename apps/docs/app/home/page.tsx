@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { SkipLink } from '@snitt-ui/react/visually-hidden';
 import { Checked } from './checked.tsx';
 import { End } from './end.tsx';
+import { Film } from './film.tsx';
 import { Hero } from './hero.tsx';
 import { Install } from './install.tsx';
 import { Own } from './own.tsx';
@@ -50,6 +51,7 @@ export function Home(props: HomeProps) {
       <Top />
       <main id="content">
         <Hero version={props.version} components={props.components} blocks={props.blocks} />
+        <Film />
         <Touch />
         <Parts components={props.components} groups={props.groups} />
         <ThemeEngine />

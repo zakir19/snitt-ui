@@ -7,6 +7,7 @@ import { createTheme, themeColors } from '@snitt-ui/react/theme';
 import { DEFAULT_DIALS } from '../lib/theme-dials.ts';
 import { ColourPicker } from './colour.tsx';
 import { Desk } from './desk.tsx';
+import { WatchLink } from './film.tsx';
 import { Hand, useHand, type Move } from './hand.tsx';
 import { Horizon } from './horizon.tsx';
 import type { HomeProps } from './page.tsx';
@@ -92,7 +93,9 @@ export function Hero({ version, components, blocks }: Pick<HomeProps, 'version' 
               {components} components and {blocks} finished screens that already look like one product. Give them your colour, copy the code or install it, and get
               on with what you are making.
             </p>
-            <Start />
+            <Start>
+              <WatchLink />
+            </Start>
             <p className="hm-small">Free under the MIT licence. For React 19.2, with Tailwind or without.</p>
           </div>
         </div>

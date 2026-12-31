@@ -113,12 +113,44 @@ const checks = {
       must(await page.evaluate(() => [...document.querySelectorAll('.hm-act')].filter((act) => act.inert).length === 2), 'The acts nobody sees can still be reached');
     },
   },
+  'plays its film to whoever gets there, and stops when they leave': async (page) => {
+    await open(page);
+    await show(page, '.hm-film-screen');
+    const film = () => page.evaluate(() => (({ currentTime, paused, muted }) => ({ currentTime, paused, muted }))(document.querySelector('.hm-film video')));
+    await page.waitForFunction(() => document.querySelector('.hm-film video').currentTime > 1.7, null, { timeout: 15_000 });
+    must((await film()).muted, 'It makes a sound nobody asked for');
+    await page.getByRole('button', { name: /^An agent/ }).click();
+    await page.waitForFunction(() => document.querySelector('.hm-film-part[aria-current]').textContent.startsWith('An agent'));
+    must((await film()).currentTime > 23, 'A part does not take you there');
+    await page.getByRole('button', { name: 'Watch with sound' }).click();
+    await page.waitForFunction(() => document.querySelector('.hm-film-part[aria-current]').textContent.startsWith('One block'));
+    must(!(await film()).muted, 'There is no sound');
+    await show(page, '.hm-engine');
+    await page.waitForFunction(() => document.querySelector('.hm-film video').paused);
+    // From the top it starts with sound, at the beginning.
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.getByRole('link', { name: /^Watch the film/ }).click();
+    await page.waitForFunction(() => !document.querySelector('.hm-film video').paused && document.querySelector('.hm-film-screen').getBoundingClientRect().top < innerHeight / 2);
+    must((await film()).currentTime < 8 && !(await film()).muted, 'The link in the hero does not start it');
+  },
+  'leaves its film still for people who ask for it': {
+    options: calm,
+    run: async (page) => {
+      await open(page);
+      await show(page, '.hm-film-screen');
+      await page.waitForTimeout(1200);
+      const isPaused = () => page.evaluate(() => document.querySelector('.hm-film video').paused);
+      must(await isPaused(), 'It plays by itself');
+      await page.getByRole('group', { name: 'The film' }).getByRole('button', { name: 'Play', exact: true }).click();
+      await page.waitForFunction(() => document.querySelector('.hm-film video').currentTime > 0.2, null, { timeout: 15_000 });
+    },
+  },
   'fetches what is heavy only on the way there': async (page) => {
     const got = [];
     page.on('request', (request) => got.push(new URL(request.url()).pathname));
     await open(page);
     await page.waitForTimeout(900);
-    const heavy = /recharts|react-table|react-aria|demo-(grid|chart|dates|agent|form)|hawk-murmuration|\/preview\//;
+    const heavy = /recharts|react-table|react-aria|demo-(grid|chart|dates|agent|form)|hawk-murmuration|\/preview\/|\.mp4$/;
     must(!got.some((path) => heavy.test(path)), `Fetched before anybody scrolled: ${got.find((path) => heavy.test(path))}`);
     await walk(page);
     await page.waitForFunction(() => document.querySelectorAll('.hm-tile [data-arrived]').length === 5, null, { timeout: 20_000 });
@@ -196,7 +228,7 @@ const checks = {
   'knows whether it lies on night or day': async (page) => {
     await open(page);
     const wrong = [];
-    for (const [where, tone] of [['.hm-head', 'dark'], ['.hm-stage', 'light'], ['.hm-engine', 'dark'], ['.hm-pair', 'light'], ['.hm-browser', 'dark'], ['.hm-table', 'light'], ['.hm-end', 'dark']]) {
+    for (const [where, tone] of [['.hm-head', 'dark'], ['.hm-film-wide', 'light'], ['.hm-stage', 'light'], ['.hm-engine', 'dark'], ['.hm-pair', 'light'], ['.hm-browser', 'dark'], ['.hm-table', 'light'], ['.hm-end', 'dark']]) {
       await page.evaluate((what) => scrollTo({ top: document.querySelector(what).getBoundingClientRect().top + scrollY - 20, behavior: 'instant' }), where);
       await page.waitForTimeout(150);
       if ((await page.locator('.hm-top').getAttribute('data-bar')) !== tone) wrong.push(where);
@@ -248,7 +280,7 @@ const checks = {
     run: async (page) => {
       await page.goto(home);
       const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
-      for (const words of ['cut from one block', 'npm i @snitt-ui/react', 'Maja Lindqvist', 'It moves because you did', 'Lin wool base layer', 'June 2026', 'Data grid', 'Focus ring', 'npx @snitt-ui/cli upgrade', 'npx @snitt-ui/cli status', 'Hawk murmuration', 'Safari and Firefox', 'There isn’t one', 'What does it cost?', 'Make it once']) {
+      for (const words of ['cut from one block', 'npm i @snitt-ui/react', 'Maja Lindqvist', 'Forty seconds, cut from one block', 'It moves because you did', 'Lin wool base layer', 'June 2026', 'Data grid', 'Focus ring', 'npx @snitt-ui/cli upgrade', 'npx @snitt-ui/cli status', 'Hawk murmuration', 'Safari and Firefox', 'There isn’t one', 'What does it cost?', 'Make it once']) {
         must(text.includes(words), `“${words}” is not on the page`);
       }
     },
