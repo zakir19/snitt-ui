@@ -13,7 +13,7 @@ import {
 export default function ContextMenuBasic() {
   const [last, setLast] = useState('');
   return (
-    <div className="grid max-w-sm gap-2">
+    <div className="grid max-w-sm grid-cols-1 gap-2">
       <ContextMenu>
         <div className="flex items-center gap-2 rounded-xl bg-card p-2">
           <ContextMenuTrigger aria-label="Order 5821, more actions" className="min-w-0 flex-1 rounded-lg p-2 text-sm data-popup-open:bg-accent">

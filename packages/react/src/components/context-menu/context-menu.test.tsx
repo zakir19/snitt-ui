@@ -3,6 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { findViolations, settled } from '../../../test/a11y.ts';
 import { describeExamples } from '../../../test/examples.tsx';
+import BasicExample from './examples/basic.tsx';
 import {
   ContextMenu,
   ContextMenuContent,
@@ -12,6 +13,14 @@ import {
 } from './context-menu.tsx';
 
 describeExamples(import.meta.glob('./examples/*.tsx', { eager: true }));
+
+it('shortens a long line on a small phone, also where the system font is wide', async () => {
+  await page.viewport(320, 640);
+  document.documentElement.style.letterSpacing = '0.06em';
+  await render(<BasicExample />);
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+  await page.viewport(1024, 768);
+});
 
 const Example = ({ onEdit }: { onEdit?: () => void }) => (
   <div style={{ padding: 100 }}>

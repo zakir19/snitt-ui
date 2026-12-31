@@ -327,7 +327,7 @@ async function takeFrames(name, { width = 320, height: tall, dir, compare = fals
     await page.setViewportSize({ width, height });
     await page.evaluate(() => window.clock.settle());
     const frames = [];
-    const take = async (label) => frames.push({ label, picture: (await page.screenshot()).toString('base64') });
+    const take = async (label) => frames.push({ label, picture: (await photograph(page)).toString('base64') });
     const pass = (milliseconds) => page.evaluate((time) => window.clock.advance(time), milliseconds);
     const steps = asked?.length ? asked : meta.film;
     if (still) {
@@ -539,10 +539,20 @@ async function difference(page, a, b) {
 
 const MOVING = ['translate', 'scale', 'rotate', 'transform', 'offsetDistance', 'offsetPath', 'clipPath', 'left', 'right', 'top', 'bottom', 'insetInlineStart', 'insetInlineEnd', 'width', 'height', 'strokeDashoffset', 'backgroundPosition', 'backgroundPositionX', 'backgroundPositionY', 'maskPosition'];
 
+/** Chromium now and then fails to take a picture on a busy machine. That says nothing about the piece, so it gets one more try. */
+async function photograph(page) {
+  try {
+    return await page.screenshot();
+  } catch (error) {
+    if (!/Unable to capture screenshot/.test(error.message)) throw error;
+    return page.screenshot();
+  }
+}
+
 async function check(name) {
   const problems = [];
   const say = (rule, text) => problems.push(`[${rule}] ${text}`);
-  const shot = async (page) => (await page.screenshot()).toString('base64');
+  const shot = async (page) => (await photograph(page)).toString('base64');
   /** Opens a page, always closes it, and turns a crash into a problem. */
   const on = async (options, job) => {
     let page;

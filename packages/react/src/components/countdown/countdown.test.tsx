@@ -17,6 +17,11 @@ const pass = async (milliseconds: number) => {
   await vi.advanceTimersByTimeAsync(milliseconds);
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 };
+/** Waits for React to draw it, without moving the clock: a busy machine can need more than two frames. */
+const shows = async (read: () => unknown, wanted: unknown, when: string) => {
+  for (let frame = 0; frame < 120 && read() !== wanted; frame++) await new Promise(requestAnimationFrame);
+  expect(read(), when).toBe(wanted);
+};
 const said = () => document.querySelector('[data-snitt-announcer="polite"]')?.textContent;
 
 afterEach(() => {
@@ -79,14 +84,14 @@ describe('Timer', () => {
     const read = () => display.element().textContent;
     await press('Start', 'Pause');
     await pass(3000);
-    expect(read(), 'after three seconds').toBe('00:07');
-    expect(lit()).toBe(7);
+    await shows(read, '00:07', 'after three seconds');
+    await shows(lit, 7, 'segments after three seconds');
     await press('Pause', 'Resume');
     await pass(20_000);
     expect(read(), 'paused').toBe('00:07');
     await press('Resume', 'Pause');
     await pass(1000);
-    expect(read(), 'resumed').toBe('00:06');
+    await shows(read, '00:06', 'resumed');
     (button('Reset').element() as HTMLButtonElement).click();
     await expect.element(display).toHaveTextContent('00:10');
     await expect.poll(lit).toBe(10);

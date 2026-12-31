@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { findViolations } from '../../../test/a11y.ts';
@@ -18,6 +18,9 @@ const button = (name: string) => page.getByRole('button', { name });
 const states = (): (string | undefined)[] => [...document.querySelectorAll<HTMLElement>('[data-slot="undo-trail-entry"]')].map((row) => row.dataset.state);
 
 describe('UndoTrail', () => {
+  // The pointer stays where the last test clicked, and would rest on a row of the next one.
+  beforeEach(() => userEvent.hover(document.documentElement, { position: { x: 1000, y: 740 } }));
+
   it('shows what would go along, by pointer and by keyboard', async () => {
     await render(example());
     await button('Take back 3: Published the page, Wrote the text, and Created a page').hover();
