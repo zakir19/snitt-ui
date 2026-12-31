@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { WorkingText } from '@snitt/react/working-text';
+import { Button } from '@snitt-ui/react/button';
+import { WorkingText } from '@snitt-ui/react/working-text';
 import { useState } from 'react';
 
 const steps = ['Reading order 1042', 'Checking stock in Malmö', 'Writing a reply to Elin', 'Reply ready'];

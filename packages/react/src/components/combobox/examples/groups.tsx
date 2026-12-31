@@ -8,8 +8,8 @@ import {
   ComboboxItem,
   ComboboxLabel,
   ComboboxList,
-} from '@snitt/react/combobox';
-import { Field, FieldLabel } from '@snitt/react/field';
+} from '@snitt-ui/react/combobox';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
 
 interface Customer {
   value: string;

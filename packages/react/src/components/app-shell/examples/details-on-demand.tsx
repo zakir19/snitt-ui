@@ -1,5 +1,5 @@
-import { AppShell, AppShellAside, AppShellMain } from '@snitt/react/app-shell';
-import { Button } from '@snitt/react/button';
+import { AppShell, AppShellAside, AppShellMain } from '@snitt-ui/react/app-shell';
+import { Button } from '@snitt-ui/react/button';
 import { useState } from 'react';
 
 const staff = [

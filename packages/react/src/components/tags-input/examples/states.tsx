@@ -1,4 +1,4 @@
-import { TagsInput } from '@snitt/react/tags-input';
+import { TagsInput } from '@snitt-ui/react/tags-input';
 
 export default function TagsInputStates() {
   return (

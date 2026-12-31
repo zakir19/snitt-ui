@@ -1,4 +1,4 @@
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   Drawer,
   DrawerBody,
@@ -7,7 +7,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from '@snitt/react/drawer';
+} from '@snitt-ui/react/drawer';
 
 const customers = ['Maja Lindqvist', 'Aksel Berg', 'Noor Haddad', 'Jonas Ek'];
 const orders = Array.from({ length: 14 }, (_, index) => ({

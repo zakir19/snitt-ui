@@ -248,7 +248,7 @@ const checks = {
     run: async (page) => {
       await page.goto(home);
       const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
-      for (const words of ['cut from one block', 'npm i @snitt/react', 'Maja Lindqvist', 'It moves because you did', 'Lin wool base layer', 'June 2026', 'Data grid', 'Focus ring', 'npx @snitt/cli upgrade', 'npx @snitt/cli status', 'Hawk murmuration', 'Safari and Firefox', 'There isn’t one', 'What does it cost?', 'Make it once']) {
+      for (const words of ['cut from one block', 'npm i @snitt-ui/react', 'Maja Lindqvist', 'It moves because you did', 'Lin wool base layer', 'June 2026', 'Data grid', 'Focus ring', 'npx @snitt-ui/cli upgrade', 'npx @snitt-ui/cli status', 'Hawk murmuration', 'Safari and Firefox', 'There isn’t one', 'What does it cost?', 'Make it once']) {
         must(text.includes(words), `“${words}” is not on the page`);
       }
     },

@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { ContextMeter } from '@snitt/react/context-meter';
+import { Button } from '@snitt-ui/react/button';
+import { ContextMeter } from '@snitt-ui/react/context-meter';
 import { useState } from 'react';
 
 export default function ContextMeterFull() {

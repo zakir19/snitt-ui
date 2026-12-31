@@ -1,9 +1,9 @@
 import { CheckIcon, ChevronRightIcon, CopyIcon } from 'lucide-react';
 import type { PointerEvent } from 'react';
 import { Link } from 'react-router';
-import { useClipboard } from '@snitt/react/hooks/use-clipboard';
+import { useClipboard } from '@snitt-ui/react/hooks/use-clipboard';
 
-export const INSTALL = 'npm i @snitt/react';
+export const INSTALL = 'npm i @snitt-ui/react';
 
 /** The light on the button follows the pointer. */
 const follow = ({ currentTarget, clientX, clientY }: PointerEvent<HTMLElement>): void => {

@@ -1,15 +1,29 @@
 {
-  "name": "@snitt/cli",
+  "name": "@snitt-ui/cli",
   "version": "0.1.0",
   "description": "Keeps the Snitt components you copied up to date, without losing your changes.",
-  "homepage": "https://snitt.example/docs/updating",
-  "keywords": ["shadcn", "react", "components", "cli", "update"],
+  "homepage": "https://snitt-ui.vercel.app/docs/updating",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zakir19/snitt-ui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/zakir19/snitt-ui/issues",
+  "keywords": [
+    "shadcn",
+    "react",
+    "components",
+    "cli",
+    "update"
+  ],
   "license": "MIT",
   "type": "module",
   "bin": {
     "snitt": "./src/index.mjs"
   },
-  "files": ["src"],
+  "files": [
+    "src"
+  ],
   "engines": {
     "node": ">=20.12"
   },

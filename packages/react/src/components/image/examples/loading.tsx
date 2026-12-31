@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Image } from '@snitt/react/image';
+import { Button } from '@snitt-ui/react/button';
+import { Image } from '@snitt-ui/react/image';
 import { useState } from 'react';
 
 const scene =

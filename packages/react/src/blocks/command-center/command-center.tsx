@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { PackagePlusIcon, PrinterIcon, TagIcon, WrenchIcon, ZapIcon } from 'lucide-react';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Avatar } from '@snitt/react/avatar';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Avatar } from '@snitt-ui/react/avatar';
 import {
   Command,
   CommandEmpty,
@@ -11,16 +11,16 @@ import {
   CommandInput,
   CommandList,
   type CommandEntry,
-} from '@snitt/react/command';
-import { useDebouncedValue } from '@snitt/react/hooks/use-debounced-value';
-import { useHotkey } from '@snitt/react/hooks/use-hotkey';
-import { Item, ItemContent, ItemGroup, ItemMedia, ItemTitle } from '@snitt/react/item';
-import { Kbd } from '@snitt/react/kbd';
-import { announce, prepareAnnouncer } from '@snitt/react/lib/announce';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { Sparkline } from '@snitt/react/sparkline';
-import { StatusIcon } from '@snitt/react/status-icon';
-import { Swap } from '@snitt/react/swap';
+} from '@snitt-ui/react/command';
+import { useDebouncedValue } from '@snitt-ui/react/hooks/use-debounced-value';
+import { useHotkey } from '@snitt-ui/react/hooks/use-hotkey';
+import { Item, ItemContent, ItemGroup, ItemMedia, ItemTitle } from '@snitt-ui/react/item';
+import { Kbd } from '@snitt-ui/react/kbd';
+import { announce, prepareAnnouncer } from '@snitt-ui/react/lib/announce';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { Sparkline } from '@snitt-ui/react/sparkline';
+import { StatusIcon } from '@snitt-ui/react/status-icon';
+import { Swap } from '@snitt-ui/react/swap';
 import { answerFor, answers, people, type Answer } from './data.ts';
 
 interface Done {

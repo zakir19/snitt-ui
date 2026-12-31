@@ -1,4 +1,4 @@
-import { Avatar, AvatarBadge, AvatarImage } from '@snitt/react/avatar';
+import { Avatar, AvatarBadge, AvatarImage } from '@snitt-ui/react/avatar';
 import { CheckIcon } from 'lucide-react';
 
 const portrait = (skin: string, back: string) =>

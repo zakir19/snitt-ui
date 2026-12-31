@@ -1,4 +1,4 @@
-import { ScatterGraph } from '@snitt/react/chart';
+import { ScatterGraph } from '@snitt-ui/react/chart';
 
 const products = [
   { product: 'Fjäll shell jacket', range: 'Outerwear', price: 3495, sold: 71 },

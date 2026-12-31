@@ -1,4 +1,4 @@
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   Navbar,
   NavbarActions,
@@ -7,7 +7,7 @@ import {
   NavbarItem,
   NavbarMenu,
   NavbarMenuToggle,
-} from '@snitt/react/navbar';
+} from '@snitt-ui/react/navbar';
 import { MountainIcon, ShoppingBagIcon } from 'lucide-react';
 import { useState, type MouseEvent } from 'react';
 

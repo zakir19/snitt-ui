@@ -1,9 +1,9 @@
 'use client';
 
 import { Form } from '@base-ui/react/form';
-import { Button } from '@snitt/react/button';
-import { Field, FieldError, FieldLabel } from '@snitt/react/field';
-import { PhoneInput, formatPhoneNumber } from '@snitt/react/phone-input';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { PhoneInput, formatPhoneNumber } from '@snitt-ui/react/phone-input';
 import { useState } from 'react';
 
 export default function PhoneInputForm() {

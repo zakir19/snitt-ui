@@ -5,7 +5,7 @@
   "title": "Pieces kit: spring",
   "description": "How far it overshoots, from 0 (not at all) to about 0.5 (rubber).",
   "registryDependencies": [
-    "@snitt/pieces-live"
+    "@snitt-ui/pieces-live"
   ],
   "files": [
     {

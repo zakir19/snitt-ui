@@ -53,7 +53,7 @@ describe('CodeBlock', () => {
 
   it('keeps the floating copy button off the code, right to left too', async () => {
     document.documentElement.dir = 'rtl';
-    await render(<CodeBlock code="pnpm add @snitt/react" />);
+    await render(<CodeBlock code="pnpm add @snitt-ui/react" />);
     const button = page.getByRole('button', { name: 'Copy' }).element().getBoundingClientRect();
     const text = document.querySelector('[data-slot=code-line] > span')?.getBoundingClientRect() as DOMRect;
     expect(button.left).toBeGreaterThanOrEqual(text.right);

@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsCount, TabsList, TabsTrigger } from '@snitt/react/tabs';
+import { Tabs, TabsContent, TabsCount, TabsList, TabsTrigger } from '@snitt-ui/react/tabs';
 import { PackageIcon, ReceiptTextIcon, Undo2Icon } from 'lucide-react';
 
 export default function TabsLine() {

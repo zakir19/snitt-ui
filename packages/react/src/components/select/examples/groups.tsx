@@ -8,7 +8,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from '@snitt/react/select';
+} from '@snitt-ui/react/select';
 
 const methods = [
   { value: 'home', label: 'Home delivery' },

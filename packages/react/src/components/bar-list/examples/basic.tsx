@@ -1,4 +1,4 @@
-import { BarList } from '@snitt/react/bar-list';
+import { BarList } from '@snitt-ui/react/bar-list';
 
 export default function Example() {
   return (

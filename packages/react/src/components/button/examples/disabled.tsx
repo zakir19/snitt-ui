@@ -1,4 +1,4 @@
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 
 export default function ButtonDisabled() {
   return (

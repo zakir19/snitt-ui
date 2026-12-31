@@ -2,12 +2,12 @@
 
 import { useCallback, useRef, useState } from 'react';
 import { CalendarIcon, CheckIcon, CircleAlertIcon, ListChecksIcon, PanelTopOpenIcon, PlusIcon } from 'lucide-react';
-import { Avatar } from '@snitt/react/avatar';
-import { Button, ButtonIcon } from '@snitt/react/button';
-import { Dialog, DialogContent, DialogTrigger, createDialogHandle } from '@snitt/react/dialog';
-import { DropdownMenuItem } from '@snitt/react/dropdown-menu';
-import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt/react/empty';
-import { useListMotion } from '@snitt/react/hooks/use-list-motion';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Button, ButtonIcon } from '@snitt-ui/react/button';
+import { Dialog, DialogContent, DialogTrigger, createDialogHandle } from '@snitt-ui/react/dialog';
+import { DropdownMenuItem } from '@snitt-ui/react/dropdown-menu';
+import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt-ui/react/empty';
+import { useListMotion } from '@snitt-ui/react/hooks/use-list-motion';
 import {
   Kanban,
   KanbanCard,
@@ -16,16 +16,16 @@ import {
   KanbanColumnHeader,
   KanbanMenu,
   type KanbanOrder,
-} from '@snitt/react/kanban';
-import { announce } from '@snitt/react/lib/announce';
-import { addDays, daysBetween, formatDay } from '@snitt/react/lib/dates';
-import { useLocale } from '@snitt/react/locale-provider';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { SearchField } from '@snitt/react/search-field';
-import { Swap } from '@snitt/react/swap';
-import { toast, Toaster } from '@snitt/react/toast';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { ToggleGroup, ToggleGroupItem } from '@snitt/react/toggle-group';
+} from '@snitt-ui/react/kanban';
+import { announce } from '@snitt-ui/react/lib/announce';
+import { addDays, daysBetween, formatDay } from '@snitt-ui/react/lib/dates';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { SearchField } from '@snitt-ui/react/search-field';
+import { Swap } from '@snitt-ui/react/swap';
+import { toast, Toaster } from '@snitt-ui/react/toast';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { ToggleGroup, ToggleGroupItem } from '@snitt-ui/react/toggle-group';
 import { TODAY, repairs, staff, stages, start, type Repair } from './data.ts';
 import { NewRepair, Person, RepairDetails } from './dialogs.tsx';
 

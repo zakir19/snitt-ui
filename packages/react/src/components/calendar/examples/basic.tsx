@@ -1,5 +1,5 @@
-import { Calendar } from '@snitt/react/calendar';
-import { formatDay } from '@snitt/react/lib/dates';
+import { Calendar } from '@snitt-ui/react/calendar';
+import { formatDay } from '@snitt-ui/react/lib/dates';
 import { useState } from 'react';
 
 export default function CalendarBasic() {

@@ -1,7 +1,7 @@
-import { Button } from '@snitt/react/button';
-import { EmojiPicker } from '@snitt/react/emoji-picker';
-import { Input } from '@snitt/react/input';
-import { Popover, PopoverContent, PopoverTrigger } from '@snitt/react/popover';
+import { Button } from '@snitt-ui/react/button';
+import { EmojiPicker } from '@snitt-ui/react/emoji-picker';
+import { Input } from '@snitt-ui/react/input';
+import { Popover, PopoverContent, PopoverTrigger } from '@snitt-ui/react/popover';
 import { SmilePlusIcon } from 'lucide-react';
 import { useState } from 'react';
 

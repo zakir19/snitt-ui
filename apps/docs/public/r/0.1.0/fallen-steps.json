@@ -9,11 +9,11 @@
     "charts"
   ],
   "registryDependencies": [
-    "@snitt/pieces-chart",
-    "@snitt/pieces-scale",
-    "@snitt/pieces-hold",
-    "@snitt/pieces-split",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-chart",
+    "@snitt-ui/pieces-scale",
+    "@snitt-ui/pieces-hold",
+    "@snitt-ui/pieces-split",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

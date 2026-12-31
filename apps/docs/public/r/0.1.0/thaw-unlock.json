@@ -9,9 +9,9 @@
     "cards"
   ],
   "registryDependencies": [
-    "@snitt/pieces-live",
-    "@snitt/pieces-split",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-live",
+    "@snitt-ui/pieces-split",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

@@ -1,5 +1,5 @@
-import { CalendarHeatmap } from '@snitt/react/heatmap';
-import { addDays, dayOfWeek } from '@snitt/react/lib/dates';
+import { CalendarHeatmap } from '@snitt-ui/react/heatmap';
+import { addDays, dayOfWeek } from '@snitt-ui/react/lib/dates';
 
 // Half a year of orders, busier towards the weekend and growing into June.
 const orders = Array.from({ length: 182 }, (_, index) => {

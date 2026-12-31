@@ -5,7 +5,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from '@snitt/react/navigation-menu';
+} from '@snitt-ui/react/navigation-menu';
 
 export default function NavigationMenuFeatured() {
   return (

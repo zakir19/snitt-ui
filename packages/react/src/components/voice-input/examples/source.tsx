@@ -1,4 +1,4 @@
-import { VoiceInput } from '@snitt/react/voice-input';
+import { VoiceInput } from '@snitt-ui/react/voice-input';
 
 // A tone that swells and fades like speech. In your app, ask for a device here.
 async function tone() {

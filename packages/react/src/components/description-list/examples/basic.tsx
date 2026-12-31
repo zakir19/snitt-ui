@@ -1,4 +1,4 @@
-import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt/react/description-list';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt-ui/react/description-list';
 
 export default function DescriptionListBasic() {
   return (

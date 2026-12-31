@@ -1,4 +1,4 @@
-import { ExpandableText, Heading } from '@snitt/react/typography';
+import { ExpandableText, Heading } from '@snitt-ui/react/typography';
 
 export default function TypographyExpandable() {
   return (

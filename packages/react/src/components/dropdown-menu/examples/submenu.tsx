@@ -1,4 +1,4 @@
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,7 +8,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '@snitt/react/dropdown-menu';
+} from '@snitt-ui/react/dropdown-menu';
 
 export default function DropdownMenuSubmenu() {
   return (

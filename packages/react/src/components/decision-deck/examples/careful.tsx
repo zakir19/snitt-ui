@@ -1,6 +1,6 @@
 'use client';
 
-import { DecisionDeck, type Verdict } from '@snitt/react/decision-deck';
+import { DecisionDeck, type Verdict } from '@snitt-ui/react/decision-deck';
 import { useState } from 'react';
 
 const items = [

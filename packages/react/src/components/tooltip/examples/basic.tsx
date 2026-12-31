@@ -1,6 +1,6 @@
 import { ArchiveIcon, CopyIcon, PrinterIcon, Trash2Icon } from 'lucide-react';
-import { Button } from '@snitt/react/button';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@snitt/react/tooltip';
+import { Button } from '@snitt-ui/react/button';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@snitt-ui/react/tooltip';
 
 const actions = [
   { name: 'Print packing slip', icon: PrinterIcon },

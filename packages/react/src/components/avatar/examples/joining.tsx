@@ -1,5 +1,5 @@
-import { Avatar, AvatarGroup } from '@snitt/react/avatar';
-import { Button } from '@snitt/react/button';
+import { Avatar, AvatarGroup } from '@snitt-ui/react/avatar';
+import { Button } from '@snitt-ui/react/button';
 import { useState } from 'react';
 
 const staff = ['Maja Lindqvist', 'Aksel Berg', 'Noor Haddad', 'Jonas Ek', 'Elin Sund', 'Omar Nyberg'];

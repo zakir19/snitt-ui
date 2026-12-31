@@ -1,4 +1,4 @@
-import { AppShell, AppShellMain, AppShellSidebar, AppShellTrigger } from '@snitt/react/app-shell';
+import { AppShell, AppShellMain, AppShellSidebar, AppShellTrigger } from '@snitt-ui/react/app-shell';
 
 const guides = ['Washing wool', 'Waterproofing a shell', 'Packing a day pack', 'Sizing boots'];
 

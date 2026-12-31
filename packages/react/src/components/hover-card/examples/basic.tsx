@@ -1,4 +1,4 @@
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@snitt/react/hover-card';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@snitt-ui/react/hover-card';
 
 export default function HoverCardBasic() {
   return (

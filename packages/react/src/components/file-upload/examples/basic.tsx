@@ -1,6 +1,6 @@
 'use client';
 
-import { FileUploader, type FileUploadTools } from '@snitt/react/file-upload';
+import { FileUploader, type FileUploadTools } from '@snitt-ui/react/file-upload';
 
 /** Stands in for your request. Use `XMLHttpRequest` or your storage client to report real progress. */
 function send(file: File, { signal, onProgress }: FileUploadTools) {

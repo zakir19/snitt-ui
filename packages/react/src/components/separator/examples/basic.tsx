@@ -1,4 +1,4 @@
-import { Separator } from '@snitt/react/separator';
+import { Separator } from '@snitt-ui/react/separator';
 
 export default function SeparatorBasic() {
   return (

@@ -2,11 +2,11 @@
 
 import { useRef, useState } from 'react';
 import { MailIcon, PackageIcon, StickyNoteIcon, Undo2Icon } from 'lucide-react';
-import { Button } from '@snitt/react/button';
-import { Field, FieldError, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { Textarea } from '@snitt/react/textarea';
-import { Timeline, TimelineContent, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle } from '@snitt/react/timeline';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { Textarea } from '@snitt-ui/react/textarea';
+import { Timeline, TimelineContent, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle } from '@snitt-ui/react/timeline';
 import type { Entry } from './data.ts';
 
 const marks = { note: StickyNoteIcon, email: MailIcon, order: PackageIcon, return: Undo2Icon };

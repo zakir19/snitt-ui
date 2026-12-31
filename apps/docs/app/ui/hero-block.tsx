@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Approval, ApprovalActions, type ApprovalDecision } from '@snitt/react/approval';
-import { Calendar } from '@snitt/react/calendar';
-import { Message, MessageContent } from '@snitt/react/message';
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup, type ResizableHandleProps } from '@snitt/react/resizable';
-import { Sortable, SortableHandle, SortableItem, SortableMenu } from '@snitt/react/sortable';
-import { ToolCallGroup, type ToolPart } from '@snitt/react/tool-call';
-import { Button } from '@snitt/react/button';
+import { Approval, ApprovalActions, type ApprovalDecision } from '@snitt-ui/react/approval';
+import { Calendar } from '@snitt-ui/react/calendar';
+import { Message, MessageContent } from '@snitt-ui/react/message';
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup, type ResizableHandleProps } from '@snitt-ui/react/resizable';
+import { Sortable, SortableHandle, SortableItem, SortableMenu } from '@snitt-ui/react/sortable';
+import { ToolCallGroup, type ToolPart } from '@snitt-ui/react/tool-call';
+import { Button } from '@snitt-ui/react/button';
 import { NewOrder, Orders, Sales } from './preview-board.tsx';
 
 const LIST: Record<string, string> = { shell: 'Shell jacket', boots: 'Trail boots', socks: 'Wool socks', pack: 'Day pack' };

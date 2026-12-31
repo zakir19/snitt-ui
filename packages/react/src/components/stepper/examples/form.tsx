@@ -1,7 +1,7 @@
-import { Button } from '@snitt/react/button';
-import { Field, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
-import { Stepper, StepperContent, StepperItem, StepperList, StepperTitle, StepperTrigger } from '@snitt/react/stepper';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
+import { Stepper, StepperContent, StepperItem, StepperList, StepperTitle, StepperTrigger } from '@snitt-ui/react/stepper';
 import { useState, type FormEvent } from 'react';
 
 const steps = ['Customer', 'Delivery', 'Payment'];

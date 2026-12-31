@@ -1,5 +1,5 @@
-import { QRCode } from '@snitt/react/qr-code';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { QRCode } from '@snitt-ui/react/qr-code';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import { useState } from 'react';
 
 const links = {

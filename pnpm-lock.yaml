@@ -176,7 +176,7 @@ importers:
       '@react-router/node':
         specifier: 'catalog:'
         version: 8.5.5(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.1.2)
-      '@snitt/react':
+      '@snitt-ui/react':
         specifier: workspace:*
         version: link:../../packages/react
       '@tanstack/react-table':

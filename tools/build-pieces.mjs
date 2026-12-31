@@ -37,7 +37,7 @@ const pieces = listPieces().flatMap((id) => {
   }
 });
 
-// A name is an address: /pieces/text/ink-drop, @snitt/ink-drop.
+// A name is an address: /pieces/text/ink-drop, @snitt-ui/ink-drop.
 const names = new Map();
 const components = new Set(readdirSync(join(root, 'packages/react/src/components')));
 for (const { id, name, title } of pieces) {
@@ -67,10 +67,10 @@ for (const piece of pieces) {
     ...rest,
     kit,
     source: await block(code),
-    example: { copied: await block(example.replaceAll(`@snitt/pieces/${piece.id}`, `@/components/pieces/${piece.name}`)), package: await block(example) },
+    example: { copied: await block(example.replaceAll(`@snitt-ui/pieces/${piece.id}`, `@/components/pieces/${piece.name}`)), package: await block(example) },
     install: {
-      copied: [await block(`npx shadcn@latest add @snitt/${piece.name}`, 'sh'), await block(`import { ${piece.component} } from '@/components/pieces/${piece.name}';`)],
-      package: [await block('npm install @snitt/pieces', 'sh'), await block(`import { ${piece.component} } from '@snitt/pieces/${piece.id}';`)],
+      copied: [await block(`npx shadcn@latest add @snitt-ui/${piece.name}`, 'sh'), await block(`import { ${piece.component} } from '@/components/pieces/${piece.name}';`)],
+      package: [await block('npm install @snitt-ui/pieces', 'sh'), await block(`import { ${piece.component} } from '@snitt-ui/pieces/${piece.id}';`)],
     },
   });
 }
@@ -95,8 +95,8 @@ for (const key of order) {
       .join('\n') ?? '';
   write(
     join(site, 'public/pieces', `${key}.md`),
-    `# Snitt pieces: ${CATEGORIES[key].toLowerCase()}\n\nEach is one file without dependencies. Import from \`@snitt/pieces/${key}/<name>\` or copy with \`npx shadcn@latest add @snitt/<name>\`.\n\n${inside
-      .map((piece) => `## ${piece.title}\n\n\`import { ${piece.component} } from '@snitt/pieces/${piece.id}'\`\n\n${piece.summary} Starts on ${piece.play}. ${piece.mood === 'quiet' ? 'Quiet' : 'Loud'}.\n\n${props(piece)}`.trimEnd())
+    `# Snitt pieces: ${CATEGORIES[key].toLowerCase()}\n\nEach is one file without dependencies. Import from \`@snitt-ui/pieces/${key}/<name>\` or copy with \`npx shadcn@latest add @snitt-ui/<name>\`.\n\n${inside
+      .map((piece) => `## ${piece.title}\n\n\`import { ${piece.component} } from '@snitt-ui/pieces/${piece.id}'\`\n\n${piece.summary} Starts on ${piece.play}. ${piece.mood === 'quiet' ? 'Quiet' : 'Loud'}.\n\n${props(piece)}`.trimEnd())
       .join('\n\n')}\n`,
   );
 }
@@ -116,7 +116,7 @@ const item = (name, path, target, extra) => ({
   meta: { version },
 });
 const kitFiles = readdirSync(join(src, 'kit')).filter((file) => !['meta.ts', 'scroller.tsx'].includes(file));
-const direct = (path) => [...readFileSync(join(src, path), 'utf8').matchAll(/from '(?:\.\.\/kit|\.)\/([\w-]+)\.tsx?'/g)].map((match) => `@snitt/pieces-${match[1]}`);
+const direct = (path) => [...readFileSync(join(src, path), 'utf8').matchAll(/from '(?:\.\.\/kit|\.)\/([\w-]+)\.tsx?'/g)].map((match) => `@snitt-ui/pieces-${match[1]}`);
 const items = [
   ...kitFiles.map((file) => {
     const comment = /\/\*\*\s*([\s\S]*?)\*\//.exec(readFileSync(join(src, 'kit', file), 'utf8'))?.[1] ?? '';

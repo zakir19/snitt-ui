@@ -1,4 +1,4 @@
-import { SearchField } from '@snitt/react/search-field';
+import { SearchField } from '@snitt-ui/react/search-field';
 import { useState } from 'react';
 
 const orders = ['1041 Maja Lindqvist', '1042 Aksel Berg', '1043 Noor Haddad', '1044 Jonas Ek'];

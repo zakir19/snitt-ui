@@ -1,4 +1,4 @@
-import { Splice } from '@snitt/react/splice';
+import { Splice } from '@snitt-ui/react/splice';
 
 const answers = [
   {

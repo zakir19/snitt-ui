@@ -9,8 +9,8 @@
     "data"
   ],
   "registryDependencies": [
-    "@snitt/pieces-scale",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-scale",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatedIcon, animatedIconNames, type AnimatedIconName } from '@snitt/react/animated-icon';
+import { AnimatedIcon, animatedIconNames, type AnimatedIconName } from '@snitt-ui/react/animated-icon';
 
 export default function AnimatedIconBasic() {
   const [active, setActive] = useState<ReadonlySet<AnimatedIconName>>(new Set());

@@ -1,6 +1,6 @@
 import { ChevronRightIcon } from 'lucide-react';
-import { DropdownMenuLinkItem } from '@snitt/react/dropdown-menu';
-import { OverflowList, OverflowListItem } from '@snitt/react/overflow-list';
+import { DropdownMenuLinkItem } from '@snitt-ui/react/dropdown-menu';
+import { OverflowList, OverflowListItem } from '@snitt-ui/react/overflow-list';
 
 const trail = ['Catalogue', 'Outdoor clothes', 'Jackets', 'Shell jackets', 'Storm shell 3L'];
 

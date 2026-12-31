@@ -1,5 +1,5 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@snitt/react/accordion';
-import { Button } from '@snitt/react/button';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@snitt-ui/react/accordion';
+import { Button } from '@snitt-ui/react/button';
 import { useState } from 'react';
 
 const all = ['materials', 'care'];

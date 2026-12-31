@@ -1,4 +1,4 @@
-import { QuestionFlow, type Question } from '@snitt/react/question-flow';
+import { QuestionFlow, type Question } from '@snitt-ui/react/question-flow';
 
 const questions: Question[] = [
   {

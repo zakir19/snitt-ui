@@ -1,7 +1,7 @@
 'use client';
 
-import { CopyButton } from '@snitt/react/copy-button';
-import { Splice, spliceText } from '@snitt/react/splice';
+import { CopyButton } from '@snitt-ui/react/copy-button';
+import { Splice, spliceText } from '@snitt-ui/react/splice';
 import { useState } from 'react';
 
 const answers = [

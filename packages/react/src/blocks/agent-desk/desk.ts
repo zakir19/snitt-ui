@@ -1,4 +1,4 @@
-import type { UndoEntry } from '@snitt/react/undo-trail';
+import type { UndoEntry } from '@snitt-ui/react/undo-trail';
 
 export type Kind = 'reply' | 'refund' | 'order' | 'price' | 'delete';
 

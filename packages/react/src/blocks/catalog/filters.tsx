@@ -1,9 +1,9 @@
 'use client';
 
-import { Checkbox, CheckboxGroup } from '@snitt/react/checkbox';
-import { Field, FieldLabel, FieldLegend, FieldSet } from '@snitt/react/field';
-import { Slider, SliderLabel, SliderValue } from '@snitt/react/slider';
-import { ToggleGroup, ToggleGroupItem } from '@snitt/react/toggle-group';
+import { Checkbox, CheckboxGroup } from '@snitt-ui/react/checkbox';
+import { Field, FieldLabel, FieldLegend, FieldSet } from '@snitt-ui/react/field';
+import { Slider, SliderLabel, SliderValue } from '@snitt-ui/react/slider';
+import { ToggleGroup, ToggleGroupItem } from '@snitt-ui/react/toggle-group';
 import { COLOURS, PRICES, SIZES, type Filters } from './data.ts';
 
 /** The same controls stand beside the list on a wide screen and in a drawer on a phone. */

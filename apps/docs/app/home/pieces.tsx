@@ -1,8 +1,8 @@
 import { ArrowUpRightIcon } from 'lucide-react';
 import { useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router';
-import { useInView } from '@snitt/react/hooks/use-in-view';
-import { cn } from '@snitt/react/lib/utils';
+import { useInView } from '@snitt-ui/react/hooks/use-in-view';
+import { cn } from '@snitt-ui/react/lib/utils';
 import { LivePiece } from '../ui/piece.tsx';
 import { Head } from './head.tsx';
 import type { HomeProps } from './page.tsx';

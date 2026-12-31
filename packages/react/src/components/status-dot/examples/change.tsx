@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { StatusDot, type Status } from '@snitt/react/status-dot';
+import { Button } from '@snitt-ui/react/button';
+import { StatusDot, type Status } from '@snitt-ui/react/status-dot';
 import { useState } from 'react';
 
 const ORDER: Status[] = ['online', 'away', 'busy', 'offline'];

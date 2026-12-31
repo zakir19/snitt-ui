@@ -5,7 +5,7 @@ import {
   TimelineMarker,
   TimelineTime,
   TimelineTitle,
-} from '@snitt/react/timeline';
+} from '@snitt-ui/react/timeline';
 import { CreditCardIcon, PackageIcon, TruckIcon } from 'lucide-react';
 
 export default function TimelineBasic() {

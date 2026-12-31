@@ -1,4 +1,4 @@
-import { QRCode, QRCodeDownload } from '@snitt/react/qr-code';
+import { QRCode, QRCodeDownload } from '@snitt-ui/react/qr-code';
 import { MountainIcon } from 'lucide-react';
 
 export default function QRCodeWithLogo() {

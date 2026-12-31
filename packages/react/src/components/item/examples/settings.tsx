@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@snitt/react/item';
+import { Button } from '@snitt-ui/react/button';
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@snitt-ui/react/item';
 import { BellIcon, CreditCardIcon, TruckIcon } from 'lucide-react';
 
 const settings = [

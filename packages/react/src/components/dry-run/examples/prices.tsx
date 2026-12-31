@@ -1,6 +1,6 @@
 'use client';
 
-import { DryRun } from '@snitt/react/dry-run';
+import { DryRun } from '@snitt-ui/react/dry-run';
 
 const changes = [
   { id: 'fjell', name: 'Fjell trousers', before: 1195, after: 995 },

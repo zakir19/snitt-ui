@@ -1,7 +1,7 @@
 import { MinusIcon, PlusIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { NumberTicker } from '@snitt/react/number-ticker';
+import { Button } from '@snitt-ui/react/button';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
 
 export default function NumberTickerBasic() {
   const [quantity, setQuantity] = useState(9);

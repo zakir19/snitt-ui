@@ -1,4 +1,4 @@
-import { ContextMeter } from '@snitt/react/context-meter';
+import { ContextMeter } from '@snitt-ui/react/context-meter';
 
 export default function ContextMeterBasic() {
   return (

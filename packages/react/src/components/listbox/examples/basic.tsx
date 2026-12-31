@@ -1,4 +1,4 @@
-import { Listbox, ListboxItem } from '@snitt/react/listbox';
+import { Listbox, ListboxItem } from '@snitt-ui/react/listbox';
 
 export default function ListboxBasic() {
   return (

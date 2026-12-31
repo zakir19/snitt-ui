@@ -2,13 +2,13 @@
 
 import type { ReactNode } from 'react';
 import { ArrowLeftIcon } from 'lucide-react';
-import { Avatar } from '@snitt/react/avatar';
-import { Button } from '@snitt/react/button';
-import { useLocale } from '@snitt/react/locale-provider';
-import { Prose } from '@snitt/react/prose';
-import { ScrollProgress, ScrollProgressLabel, ScrollProgressTrack } from '@snitt/react/scroll-progress';
-import { TableOfContents } from '@snitt/react/table-of-contents';
-import { formatDay } from '@snitt/react/lib/dates';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Button } from '@snitt-ui/react/button';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { Prose } from '@snitt-ui/react/prose';
+import { ScrollProgress, ScrollProgressLabel, ScrollProgressTrack } from '@snitt-ui/react/scroll-progress';
+import { TableOfContents } from '@snitt-ui/react/table-of-contents';
+import { formatDay } from '@snitt-ui/react/lib/dates';
 import type { Post, Section } from './posts.ts';
 
 export const readingMinutes = (post: Post): number => {

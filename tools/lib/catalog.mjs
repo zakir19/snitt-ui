@@ -75,7 +75,7 @@ export async function readBlocks() {
         .filter((file) => /\.tsx?$/.test(file) && !/\.(?:test|meta)\.tsx?$/.test(file))
         .sort((a, b) => Number(b === `${name}.tsx`) - Number(a === `${name}.tsx`) || a.localeCompare(b))
         .map((file) => ({ name: file, code: tidy(read(join(blocks, name, file))).trim() }));
-      const uses = files.flatMap(({ code }) => [...code.matchAll(/from '@snitt\/react\/([\w-]+)'/g)].map((match) => match[1]));
+      const uses = files.flatMap(({ code }) => [...code.matchAll(/from '@snitt-ui\/react\/([\w-]+)'/g)].map((match) => match[1]));
       return { name, ...meta, files, uses: [...new Set(uses)].sort() };
     }),
   );

@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldError, FieldLabel } from '@snitt/react/field';
-import { TimePicker } from '@snitt/react/time-field';
+import { Field, FieldDescription, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { TimePicker } from '@snitt-ui/react/time-field';
 import { useState } from 'react';
 
 const booked = ['11:00', '11:30', '14:00'];

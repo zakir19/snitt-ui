@@ -1,6 +1,6 @@
 'use client';
 
-import { filterFromParam, filterToParam, FilterBuilder, type FilterField } from '@snitt/react/filter-builder';
+import { filterFromParam, filterToParam, FilterBuilder, type FilterField } from '@snitt-ui/react/filter-builder';
 import { useState } from 'react';
 
 const fields: FilterField[] = [

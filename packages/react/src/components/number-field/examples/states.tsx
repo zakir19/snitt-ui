@@ -1,5 +1,5 @@
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { NumberField } from '@snitt/react/number-field';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { NumberField } from '@snitt-ui/react/number-field';
 
 export default function NumberFieldStates() {
   return (

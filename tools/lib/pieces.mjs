@@ -249,8 +249,8 @@ export function asExample({ id, demo }) {
   const meta = program.body.find((node) => node.type === 'ExportNamedDeclaration' && node.declaration?.declarations?.[0]?.id.name === 'meta');
   return `${demo.slice(0, meta.start)}${demo.slice(meta.end)}`
     .replace(/^import type \{ PieceMeta \} from '[^']+';\n/m, '')
-    .replace(/from '\.\/([\w-]+)\.tsx'/g, `from '@snitt/pieces/${id.split('/')[0]}/$1'`)
-    .replace(/from '\.\.\/kit\/([\w-]+)\.tsx?'/g, "from '@snitt/pieces/kit/$1'")
+    .replace(/from '\.\/([\w-]+)\.tsx'/g, `from '@snitt-ui/pieces/${id.split('/')[0]}/$1'`)
+    .replace(/from '\.\.\/kit\/([\w-]+)\.tsx?'/g, "from '@snitt-ui/pieces/kit/$1'")
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }

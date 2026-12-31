@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
-import { MentionInput } from '@snitt/react/mention-input';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
+import { MentionInput } from '@snitt-ui/react/mention-input';
 import { PackageIcon } from 'lucide-react';
 
 const staff = [

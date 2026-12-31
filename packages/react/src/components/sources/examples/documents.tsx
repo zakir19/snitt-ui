@@ -1,4 +1,4 @@
-import { Source, Sources, SourcesList, SourcesTrigger } from '@snitt/react/sources';
+import { Source, Sources, SourcesList, SourcesTrigger } from '@snitt-ui/react/sources';
 
 export default function SourcesDocuments() {
   return (

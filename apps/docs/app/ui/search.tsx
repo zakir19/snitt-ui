@@ -1,7 +1,7 @@
 import { createContext, use, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
-import { Command, CommandDialog, CommandEmpty, CommandFooter, CommandInput, CommandList, type CommandEntry } from '@snitt/react/command';
-import { useTheme } from '@snitt/react/theme-provider';
+import { Command, CommandDialog, CommandEmpty, CommandFooter, CommandInput, CommandList, type CommandEntry } from '@snitt-ui/react/command';
+import { useTheme } from '@snitt-ui/react/theme-provider';
 import type { SiteData } from '../routes/site.tsx';
 
 const SearchContext = createContext<{ openSearch: () => void }>({ openSearch: () => undefined });

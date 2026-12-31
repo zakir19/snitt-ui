@@ -1,4 +1,4 @@
-import { PaginationBar, PaginationPageSize } from '@snitt/react/pagination';
+import { PaginationBar, PaginationPageSize } from '@snitt-ui/react/pagination';
 import { useState } from 'react';
 
 const total = 243;

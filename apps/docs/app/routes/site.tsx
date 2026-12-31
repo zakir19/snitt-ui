@@ -1,9 +1,9 @@
 import '@fontsource-variable/jetbrains-mono';
 import '../app.css';
-import { ThemeProvider } from '@snitt/react/theme-provider';
-import { Toaster } from '@snitt/react/toast';
-import { TooltipProvider } from '@snitt/react/tooltip';
-import { SkipLink } from '@snitt/react/visually-hidden';
+import { ThemeProvider } from '@snitt-ui/react/theme-provider';
+import { Toaster } from '@snitt-ui/react/toast';
+import { TooltipProvider } from '@snitt-ui/react/tooltip';
+import { SkipLink } from '@snitt-ui/react/visually-hidden';
 import { Outlet } from 'react-router';
 import type { Route } from './+types/site.ts';
 import { getCatalog } from '../lib/data.server.ts';

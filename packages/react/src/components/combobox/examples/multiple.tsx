@@ -8,8 +8,8 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxValue,
-} from '@snitt/react/combobox';
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
+} from '@snitt-ui/react/combobox';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
 
 const tags = ['Waterproof', 'Wool', 'Recycled', 'Winter', 'Summer', 'Children', 'New', 'Sale'];
 

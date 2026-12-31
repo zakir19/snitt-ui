@@ -1,4 +1,4 @@
-import { SearchField } from '@snitt/react/search-field';
+import { SearchField } from '@snitt-ui/react/search-field';
 import { useEffect, useState } from 'react';
 
 export default function SearchFieldLoading() {

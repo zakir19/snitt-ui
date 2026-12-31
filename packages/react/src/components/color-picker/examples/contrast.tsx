@@ -6,8 +6,8 @@ import {
   ColorPickerInput,
   ColorPickerSliders,
   ColorPickerTrigger,
-} from '@snitt/react/color-picker';
-import { Field, FieldLabel } from '@snitt/react/field';
+} from '@snitt-ui/react/color-picker';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
 
 export default function ColorPickerTextColour() {
   return (

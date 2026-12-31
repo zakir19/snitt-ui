@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TreeItem, TreeView } from '@snitt/react/tree-view';
+import { TreeItem, TreeView } from '@snitt-ui/react/tree-view';
 
 export default function TreeViewCheckboxes() {
   const [value, setValue] = useState(['orders-view', 'products-view']);

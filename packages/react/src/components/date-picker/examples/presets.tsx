@@ -1,5 +1,5 @@
-import { DateRangePickerButton, type DateRangePickerButtonProps } from '@snitt/react/date-picker';
-import { addDays, type DateRange } from '@snitt/react/lib/dates';
+import { DateRangePickerButton, type DateRangePickerButtonProps } from '@snitt-ui/react/date-picker';
+import { addDays, type DateRange } from '@snitt-ui/react/lib/dates';
 import { useState } from 'react';
 
 // In your app: `today()` from the same module.

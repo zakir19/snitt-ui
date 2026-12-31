@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { QuestionFlow, type Question, type QuestionAnswers } from '@snitt/react/question-flow';
+import { Button } from '@snitt-ui/react/button';
+import { QuestionFlow, type Question, type QuestionAnswers } from '@snitt-ui/react/question-flow';
 import { useState } from 'react';
 
 const asked: Question[] = [

@@ -1,4 +1,4 @@
-import { VoiceInput } from '@snitt/react/voice-input';
+import { VoiceInput } from '@snitt-ui/react/voice-input';
 import { useEffect, useRef, useState } from 'react';
 
 const sentence = 'Please send Elin a new shell parka in size medium before Friday'.split(' ');

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { ChatStatus } from '@snitt/react/message';
-import { PromptInput, PromptInputSubmit, PromptInputTextarea, PromptInputToolbar } from '@snitt/react/prompt-input';
+import type { ChatStatus } from '@snitt-ui/react/message';
+import { PromptInput, PromptInputSubmit, PromptInputTextarea, PromptInputToolbar } from '@snitt-ui/react/prompt-input';
 
 export default function PromptInputBasic() {
   const [status, setStatus] = useState<ChatStatus>('ready');

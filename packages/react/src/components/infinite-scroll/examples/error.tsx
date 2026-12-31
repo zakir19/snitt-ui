@@ -1,4 +1,4 @@
-import { InfiniteScroll } from '@snitt/react/infinite-scroll';
+import { InfiniteScroll } from '@snitt-ui/react/infinite-scroll';
 import { useRef, useState } from 'react';
 
 export default function InfiniteScrollError() {

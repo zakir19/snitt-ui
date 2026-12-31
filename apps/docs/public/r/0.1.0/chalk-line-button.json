@@ -9,10 +9,10 @@
     "buttons"
   ],
   "registryDependencies": [
-    "@snitt/pieces-hold",
-    "@snitt/pieces-random",
-    "@snitt/pieces-style",
-    "@snitt/pieces-split"
+    "@snitt-ui/pieces-hold",
+    "@snitt-ui/pieces-random",
+    "@snitt-ui/pieces-style",
+    "@snitt-ui/pieces-split"
   ],
   "files": [
     {

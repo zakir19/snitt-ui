@@ -1,4 +1,4 @@
-import { CompareSlider, CompareSliderAfter, CompareSliderBefore } from '@snitt/react/compare-slider';
+import { CompareSlider, CompareSliderAfter, CompareSliderBefore } from '@snitt-ui/react/compare-slider';
 
 function Order() {
   return (

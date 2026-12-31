@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt/react/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt-ui/react/table';
 
 const customers = [
   { name: 'Maja Lindqvist', email: 'maja@nordlund.example', city: 'Göteborg', spent: '12 480 kr' },

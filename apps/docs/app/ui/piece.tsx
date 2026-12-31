@@ -1,7 +1,7 @@
 import { Component, lazy, Suspense, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { useInView } from '@snitt/react/hooks/use-in-view';
-import { cn } from '@snitt/react/lib/utils';
+import { useInView } from '@snitt-ui/react/hooks/use-in-view';
+import { cn } from '@snitt-ui/react/lib/utils';
 import type { PieceEntry } from '../lib/data.server.ts';
 
 type Demo = ComponentType<Record<string, unknown>>;

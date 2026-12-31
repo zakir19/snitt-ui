@@ -1,7 +1,7 @@
 import { SearchIcon } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
-import { Button } from '@snitt/react/button';
-import { Kbd } from '@snitt/react/kbd';
+import { Button } from '@snitt-ui/react/button';
+import { Kbd } from '@snitt-ui/react/kbd';
 import {
   Navbar,
   NavbarActions,
@@ -10,8 +10,8 @@ import {
   NavbarItem,
   NavbarMenu,
   NavbarMenuToggle,
-} from '@snitt/react/navbar';
-import { ThemeToggle } from '@snitt/react/theme-provider';
+} from '@snitt-ui/react/navbar';
+import { ThemeToggle } from '@snitt-ui/react/theme-provider';
 import { LogoMark } from './logo.tsx';
 import { useSearch } from './search.tsx';
 

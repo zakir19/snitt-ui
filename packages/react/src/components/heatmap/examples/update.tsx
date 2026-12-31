@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { Heatmap } from '@snitt/react/heatmap';
+import { Button } from '@snitt-ui/react/button';
+import { Heatmap } from '@snitt-ui/react/heatmap';
 
 const sizes = ['XS', 'S', 'M', 'L', 'XL'];
 const jackets = ['Fjäll shell', 'Skog parka', 'Vind fleece'];

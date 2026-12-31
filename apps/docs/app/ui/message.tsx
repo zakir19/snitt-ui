@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import type { ReactNode } from 'react';
-import { LinkButton } from '@snitt/react/button';
+import { LinkButton } from '@snitt-ui/react/button';
 
 export function Message({ title, children }: { title: string; children: ReactNode }) {
   return (

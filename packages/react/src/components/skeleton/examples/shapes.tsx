@@ -1,4 +1,4 @@
-import { Skeleton } from '@snitt/react/skeleton';
+import { Skeleton } from '@snitt-ui/react/skeleton';
 
 export default function SkeletonShapes() {
   return (

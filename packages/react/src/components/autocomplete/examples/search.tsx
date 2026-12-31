@@ -8,7 +8,7 @@ import {
   AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
-} from '@snitt/react/autocomplete';
+} from '@snitt-ui/react/autocomplete';
 
 const searches = [
   'rain jacket',

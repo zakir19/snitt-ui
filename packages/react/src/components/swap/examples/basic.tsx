@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { Swap } from '@snitt/react/swap';
+import { Button } from '@snitt-ui/react/button';
+import { Swap } from '@snitt-ui/react/swap';
 
 const STEPS = ['Follow shop', 'Following', 'Follow again'];
 

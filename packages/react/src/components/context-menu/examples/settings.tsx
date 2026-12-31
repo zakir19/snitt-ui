@@ -13,7 +13,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from '@snitt/react/context-menu';
+} from '@snitt-ui/react/context-menu';
 
 export default function ContextMenuSettings() {
   const [prices, setPrices] = useState(true);

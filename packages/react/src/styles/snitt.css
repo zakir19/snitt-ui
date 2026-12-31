@@ -2,7 +2,7 @@
  * The one import an app needs, after Tailwind itself:
  *
  *   @import 'tailwindcss';
- *   @import '@snitt/react/snitt.css';
+ *   @import '@snitt-ui/react/snitt.css';
  */
 @import './core.css';
 @import './springs.css';

@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { toast, Toaster } from '@snitt/react/toast';
+import { Button } from '@snitt-ui/react/button';
+import { toast, Toaster } from '@snitt-ui/react/toast';
 
 export default function ToastBasic() {
   return (

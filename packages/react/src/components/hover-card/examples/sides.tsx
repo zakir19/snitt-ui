@@ -1,5 +1,5 @@
-import { LinkButton } from '@snitt/react/button';
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@snitt/react/hover-card';
+import { LinkButton } from '@snitt-ui/react/button';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@snitt-ui/react/hover-card';
 
 export default function HoverCardSides() {
   return (

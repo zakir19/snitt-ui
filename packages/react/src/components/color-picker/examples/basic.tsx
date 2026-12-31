@@ -6,8 +6,8 @@ import {
   ColorPickerSliders,
   ColorPickerSwatches,
   ColorPickerTrigger,
-} from '@snitt/react/color-picker';
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
+} from '@snitt-ui/react/color-picker';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
 
 const colors = [
   { value: '#2f5d50', label: 'Moss' },

@@ -1,4 +1,4 @@
-import { Avatar } from '@snitt/react/avatar';
+import { Avatar } from '@snitt-ui/react/avatar';
 
 export default function AvatarSizes() {
   return (

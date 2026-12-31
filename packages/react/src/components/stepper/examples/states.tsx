@@ -5,7 +5,7 @@ import {
   StepperList,
   StepperTitle,
   StepperTrigger,
-} from '@snitt/react/stepper';
+} from '@snitt-ui/react/stepper';
 
 export default function StepperStates() {
   return (

@@ -1,6 +1,6 @@
 'use client';
 
-import { ToolCallGroup, type ToolPart } from '@snitt/react/tool-call';
+import { ToolCallGroup, type ToolPart } from '@snitt-ui/react/tool-call';
 import { useState } from 'react';
 
 export default function ToolCallFailed() {

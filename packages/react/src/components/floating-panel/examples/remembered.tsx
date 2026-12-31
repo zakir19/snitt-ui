@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Field, FieldLabel } from '@snitt/react/field';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
 import {
   FloatingPanel,
   FloatingPanelArrange,
@@ -10,8 +10,8 @@ import {
   FloatingPanelMinimize,
   FloatingPanelTitle,
   FloatingPanelTrigger,
-} from '@snitt/react/floating-panel';
-import { Textarea } from '@snitt/react/textarea';
+} from '@snitt-ui/react/floating-panel';
+import { Textarea } from '@snitt-ui/react/textarea';
 
 export default function FloatingPanelRemembered() {
   return (

@@ -2,22 +2,22 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { PlayIcon } from 'lucide-react';
-import { Approval, ApprovalActions, ApprovalDetails } from '@snitt/react/approval';
-import { Button, ButtonIcon } from '@snitt/react/button';
-import { ContextMeter } from '@snitt/react/context-meter';
-import { Conversation, ConversationContent, ConversationScrollButton } from '@snitt/react/conversation';
-import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt/react/description-list';
-import { applyDecisions, DiffView } from '@snitt/react/diff-view';
-import { useListMotion } from '@snitt/react/hooks/use-list-motion';
-import { useMediaQuery } from '@snitt/react/hooks/use-media-query';
-import { announce, prepareAnnouncer } from '@snitt/react/lib/announce';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { Plan } from '@snitt/react/plan';
-import { Spinner } from '@snitt/react/spinner';
-import { StatusIcon } from '@snitt/react/status-icon';
-import { Terminal } from '@snitt/react/terminal';
-import { TextMorph } from '@snitt/react/text-morph';
-import { ToolCall, ToolCallGroup, type ToolPart } from '@snitt/react/tool-call';
+import { Approval, ApprovalActions, ApprovalDetails } from '@snitt-ui/react/approval';
+import { Button, ButtonIcon } from '@snitt-ui/react/button';
+import { ContextMeter } from '@snitt-ui/react/context-meter';
+import { Conversation, ConversationContent, ConversationScrollButton } from '@snitt-ui/react/conversation';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt-ui/react/description-list';
+import { applyDecisions, DiffView } from '@snitt-ui/react/diff-view';
+import { useListMotion } from '@snitt-ui/react/hooks/use-list-motion';
+import { useMediaQuery } from '@snitt-ui/react/hooks/use-media-query';
+import { announce, prepareAnnouncer } from '@snitt-ui/react/lib/announce';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { Plan } from '@snitt-ui/react/plan';
+import { Spinner } from '@snitt-ui/react/spinner';
+import { StatusIcon } from '@snitt-ui/react/status-icon';
+import { Terminal } from '@snitt-ui/react/terminal';
+import { TextMorph } from '@snitt-ui/react/text-morph';
+import { ToolCall, ToolCallGroup, type ToolPart } from '@snitt-ui/react/tool-call';
 import {
   advance,
   after,

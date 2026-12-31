@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { EventCalendar, type CalendarEvent } from '@snitt/react/event-calendar';
+import { EventCalendar, type CalendarEvent } from '@snitt-ui/react/event-calendar';
 
 const planned: CalendarEvent[] = [
   { id: 'fair', title: 'Outdoor fair in Åre', start: '2026-06-04', end: '2026-06-06', tone: 1 },

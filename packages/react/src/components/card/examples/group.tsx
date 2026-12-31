@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardGroup, CardHeader, CardLink, CardTitle } from '@snitt/react/card';
+import { Card, CardContent, CardDescription, CardGroup, CardHeader, CardLink, CardTitle } from '@snitt-ui/react/card';
 
 const places = [
   { id: 'orders', title: 'Orders', description: '12 to pack', text: 'Oldest one came in yesterday.' },

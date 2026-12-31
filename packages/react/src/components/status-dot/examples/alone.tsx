@@ -1,4 +1,4 @@
-import { StatusDot } from '@snitt/react/status-dot';
+import { StatusDot } from '@snitt-ui/react/status-dot';
 
 export default function StatusDotAlone() {
   return (

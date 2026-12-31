@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { confirm, ConfirmProvider } from '@snitt/react/alert-dialog';
-import { Button } from '@snitt/react/button';
+import { confirm, ConfirmProvider } from '@snitt-ui/react/alert-dialog';
+import { Button } from '@snitt-ui/react/button';
 
 export default function AlertDialogConfirm() {
   const [status, setStatus] = useState('');

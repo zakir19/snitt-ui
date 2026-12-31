@@ -1,6 +1,6 @@
 'use client';
 
-import { applyDecisions, DiffView, type DiffDecision } from '@snitt/react/diff-view';
+import { applyDecisions, DiffView, type DiffDecision } from '@snitt-ui/react/diff-view';
 import { useState } from 'react';
 
 const before = `Hi Aksel,

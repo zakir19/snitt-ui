@@ -1,4 +1,4 @@
-import { ModelPicker, type Model } from '@snitt/react/model-picker';
+import { ModelPicker, type Model } from '@snitt-ui/react/model-picker';
 
 // Your app's own list. These names and prices are made up.
 const models: Model[] = [

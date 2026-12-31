@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@snitt/react/card';
+import { Button } from '@snitt-ui/react/button';
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@snitt-ui/react/card';
 
 export default function CardBasic() {
   return (

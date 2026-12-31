@@ -9,11 +9,11 @@
     "images"
   ],
   "registryDependencies": [
-    "@snitt/pieces-canvas",
-    "@snitt/pieces-pointer",
-    "@snitt/pieces-random",
-    "@snitt/pieces-spring",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-canvas",
+    "@snitt-ui/pieces-pointer",
+    "@snitt-ui/pieces-random",
+    "@snitt-ui/pieces-spring",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

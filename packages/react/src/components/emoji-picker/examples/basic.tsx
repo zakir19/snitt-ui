@@ -1,4 +1,4 @@
-import { EmojiPicker } from '@snitt/react/emoji-picker';
+import { EmojiPicker } from '@snitt-ui/react/emoji-picker';
 import { useState } from 'react';
 
 export default function EmojiPickerBasic() {

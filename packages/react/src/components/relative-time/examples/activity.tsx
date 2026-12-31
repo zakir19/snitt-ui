@@ -1,4 +1,4 @@
-import { RelativeTime } from '@snitt/react/relative-time';
+import { RelativeTime } from '@snitt-ui/react/relative-time';
 
 // A fixed "now" keeps the example the same every day. Leave it out in your app.
 const now = '2026-06-10T14:00:00Z';

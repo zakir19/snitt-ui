@@ -1,7 +1,7 @@
 'use client';
 
-import { Field, FieldLabel } from '@snitt/react/field';
-import { PhoneInput } from '@snitt/react/phone-input';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { PhoneInput } from '@snitt-ui/react/phone-input';
 import { useState } from 'react';
 
 export default function PhoneInputValue() {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { EventCalendar, type CalendarEvent } from '@snitt/react/event-calendar';
+import { EventCalendar, type CalendarEvent } from '@snitt-ui/react/event-calendar';
 
 const shifts: CalendarEvent[] = [
   { id: 'window', title: 'Window display', start: '2026-06-08', end: '2026-06-09', tone: 8 },

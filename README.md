@@ -6,15 +6,15 @@ React components for real products, cut from one block. Forms, tables, dates, ch
 
 ```sh
 # install the package
-npm install @snitt/react
+npm install @snitt-ui/react
 
 # or copy the code into your project. The first line is for the first time only
-npx shadcn@latest registry add "@snitt=https://snitt.example/r/{name}.json"
-npx shadcn@latest add @snitt/button
+npx shadcn@latest registry add "@snitt-ui=https://snitt-ui.vercel.app/r/{name}.json"
+npx shadcn@latest add @snitt-ui/button
 ```
 
 ```tsx
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 
 <Button>Save order</Button>;
 ```
@@ -23,16 +23,16 @@ Needs React 19.2. Works with Tailwind CSS 4, or with the ready-made stylesheet i
 
 ## Two collections
 
-**Components** (`@snitt/react`) are what you build a product with: quiet, accessible, tested.
+**Components** (`@snitt-ui/react`) are what you build a product with: quiet, accessible, tested.
 
-**Pieces** (`@snitt/pieces`) are for the moments people remember: text, buttons, backgrounds, charts, loaders and small machines, each with an idea of its own. Every piece is one file that needs nothing but React.
+**Pieces** (`@snitt-ui/pieces`) are for the moments people remember: text, buttons, backgrounds, charts, loaders and small machines, each with an idea of its own. Every piece is one file that needs nothing but React.
 
 ```sh
-npx shadcn@latest add @snitt/zip-button
+npx shadcn@latest add @snitt-ui/zip-button
 ```
 
 ```tsx
-import { ZipButton } from '@snitt/pieces/buttons/zip-button';
+import { ZipButton } from '@snitt-ui/pieces/buttons/zip-button';
 
 <ZipButton>Pack the order</ZipButton>;
 ```
@@ -42,7 +42,7 @@ import { ZipButton } from '@snitt/pieces/buttons/zip-button';
 - **It covers the hard ones.** Data grid, date ranges, tree view, sortable lists, uploads, steppers, event calendar and agent interfaces come with it, under the same names and tokens as the buttons.
 - **It moves well.** Menus unfold from the button you pressed. A choice slides to its new place and text changes colour exactly at its edge. No animation library is needed.
 - **One colour makes a theme.** The engine moves every colour until it is readable on every surface it can sit on, in light and dark.
-- **Copied code can be updated.** `npx @snitt/cli upgrade` merges a new version with your changes.
+- **Copied code can be updated.** `npx @snitt-ui/cli upgrade` merges a new version with your changes.
 - **It says what is not tested**, too. See [accessibility](docs/guides/accessibility.md).
 
 ## In this repository

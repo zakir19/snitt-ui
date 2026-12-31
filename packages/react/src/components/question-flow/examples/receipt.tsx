@@ -1,4 +1,4 @@
-import { QuestionFlow } from '@snitt/react/question-flow';
+import { QuestionFlow } from '@snitt-ui/react/question-flow';
 
 export default function QuestionFlowReceipt() {
   return (

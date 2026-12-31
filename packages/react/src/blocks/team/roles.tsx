@@ -1,13 +1,13 @@
 'use client';
 
 import { Fragment, useState } from 'react';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Button } from '@snitt/react/button';
-import { Checkbox } from '@snitt/react/checkbox';
-import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt/react/description-list';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@snitt/react/table';
-import { toast } from '@snitt/react/toast';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Button } from '@snitt-ui/react/button';
+import { Checkbox } from '@snitt-ui/react/checkbox';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt-ui/react/description-list';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@snitt-ui/react/table';
+import { toast } from '@snitt-ui/react/toast';
 import { ALLOWED, PERMISSIONS, ROLES, type Member, type Role } from './data.ts';
 
 export interface RolesProps {

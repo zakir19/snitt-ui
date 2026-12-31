@@ -1,4 +1,4 @@
-import { DataGrid, dataGridColumns } from '@snitt/react/data-grid';
+import { DataGrid, dataGridColumns } from '@snitt-ui/react/data-grid';
 
 interface Order {
   id: string;

@@ -2,14 +2,14 @@
 
 import { useState, type ReactNode } from 'react';
 import { MountainIcon } from 'lucide-react';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@snitt/react/accordion';
-import { Button, LinkButton } from '@snitt/react/button';
-import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt/react/description-list';
-import { Link } from '@snitt/react/link';
-import { Navbar, NavbarActions, NavbarBrand, NavbarContent, NavbarItem, NavbarMenu, NavbarMenuToggle } from '@snitt/react/navbar';
-import { Stepper, StepperContent, StepperDescription, StepperItem, StepperList, StepperTitle, StepperTrigger } from '@snitt/react/stepper';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt/react/table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt/react/tabs';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@snitt-ui/react/accordion';
+import { Button, LinkButton } from '@snitt-ui/react/button';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt-ui/react/description-list';
+import { Link } from '@snitt-ui/react/link';
+import { Navbar, NavbarActions, NavbarBrand, NavbarContent, NavbarItem, NavbarMenu, NavbarMenuToggle } from '@snitt-ui/react/navbar';
+import { Stepper, StepperContent, StepperDescription, StepperItem, StepperList, StepperTitle, StepperTrigger } from '@snitt-ui/react/stepper';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt-ui/react/table';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt-ui/react/tabs';
 import { GARMENTS, RepairEstimate } from './repair-estimate.tsx';
 
 const SECTIONS = [

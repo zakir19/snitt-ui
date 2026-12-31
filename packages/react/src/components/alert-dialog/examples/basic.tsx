@@ -8,8 +8,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@snitt/react/alert-dialog';
-import { Button } from '@snitt/react/button';
+} from '@snitt-ui/react/alert-dialog';
+import { Button } from '@snitt-ui/react/button';
 
 export default function AlertDialogBasic() {
   return (

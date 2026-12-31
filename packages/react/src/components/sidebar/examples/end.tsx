@@ -9,7 +9,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from '@snitt/react/sidebar';
+} from '@snitt-ui/react/sidebar';
 import { useState } from 'react';
 
 const orders = ['Order 1042, Maja Lindqvist', 'Order 1041, Aksel Berg', 'Order 1040, Noor Haddad'];

@@ -1,9 +1,9 @@
 import { ColorField } from './color-field.tsx';
-import { Field, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
-import { NativeSelect, NativeSelectOption } from '@snitt/react/native-select';
-import { Slider, SliderLabel, SliderValue } from '@snitt/react/slider';
-import { Switch } from '@snitt/react/switch';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
+import { NativeSelect, NativeSelectOption } from '@snitt-ui/react/native-select';
+import { Slider, SliderLabel, SliderValue } from '@snitt-ui/react/slider';
+import { Switch } from '@snitt-ui/react/switch';
 import type { PieceControl } from '../lib/data.server.ts';
 
 export type Values = Record<string, string | number | boolean>;

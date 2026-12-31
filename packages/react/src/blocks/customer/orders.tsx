@@ -1,16 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Badge } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
-import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt/react/description-list';
-import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@snitt/react/dialog';
-import { Empty, EmptyArt, EmptyDescription, EmptyTitle } from '@snitt/react/empty';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt/react/table';
-import { useLocale } from '@snitt/react/locale-provider';
-import { dateFormat, numberFormat } from '@snitt/react/lib/intl';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Badge } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt-ui/react/description-list';
+import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@snitt-ui/react/dialog';
+import { Empty, EmptyArt, EmptyDescription, EmptyTitle } from '@snitt-ui/react/empty';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt-ui/react/table';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { dateFormat, numberFormat } from '@snitt-ui/react/lib/intl';
 import { totalOf, type Order, type Status } from './data.ts';
 
 export const money: Intl.NumberFormatOptions = { style: 'currency', currency: 'SEK', maximumFractionDigits: 0 };

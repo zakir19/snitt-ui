@@ -1,5 +1,5 @@
 import { PackageIcon } from 'lucide-react';
-import { VisuallyHidden } from '@snitt/react/visually-hidden';
+import { VisuallyHidden } from '@snitt-ui/react/visually-hidden';
 
 export default function VisuallyHiddenBasic() {
   return (

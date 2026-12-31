@@ -1,4 +1,4 @@
-import { VoiceInput } from '@snitt/react/voice-input';
+import { VoiceInput } from '@snitt-ui/react/voice-input';
 import { useState } from 'react';
 
 export default function Basic() {

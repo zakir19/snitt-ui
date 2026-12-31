@@ -1,4 +1,4 @@
-import { TagsInput } from '@snitt/react/tags-input';
+import { TagsInput } from '@snitt-ui/react/tags-input';
 
 const materials = ['Merino wool', 'Organic cotton', 'Recycled polyester', 'Linen', 'Down', 'Gore-Tex', 'Leather'];
 

@@ -2,8 +2,8 @@
 
 import { PanelLeftIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup, usePanelRef } from '@snitt/react/resizable';
+import { Button } from '@snitt-ui/react/button';
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup, usePanelRef } from '@snitt-ui/react/resizable';
 
 export default function ResizableCollapsible() {
   const filters = usePanelRef();

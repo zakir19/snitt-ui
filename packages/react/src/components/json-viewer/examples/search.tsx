@@ -1,4 +1,4 @@
-import { JsonViewer, JsonViewerFold, JsonViewerSearch } from '@snitt/react/json-viewer';
+import { JsonViewer, JsonViewerFold, JsonViewerSearch } from '@snitt-ui/react/json-viewer';
 
 const staff = {
   shop: 'Nordlund & Co',

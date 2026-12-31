@@ -46,7 +46,7 @@ Use `onValueCommit` for anything that costs money. `onValueChange` is called at 
 What people set in [Autonomy](/components/autonomy) is a wish until your server keeps to it. The rules come without React, so the same code runs where the agent does.
 
 ```ts
-import { levelOf } from '@snitt/react/autonomy/levels';
+import { levelOf } from '@snitt-ui/react/autonomy/levels';
 
 const level = levelOf(settings, 'refund');
 if (level === 'never') throw new Error('Agents may not refund.');
@@ -57,10 +57,10 @@ An action nobody decided on has to ask.
 
 | On a server, import | From |
 | --- | --- |
-| `levelOf` | `@snitt/react/autonomy/levels` |
-| `undoSet`, `redoSet` | `@snitt/react/undo-trail/trail` |
-| `toneInstruction` | `@snitt/react/tone-pad/tone` |
-| `spliceText` | `@snitt/react/splice/pieces` |
+| `levelOf` | `@snitt-ui/react/autonomy/levels` |
+| `undoSet`, `redoSet` | `@snitt-ui/react/undo-trail/trail` |
+| `toneInstruction` | `@snitt-ui/react/tone-pad/tone` |
+| `spliceText` | `@snitt-ui/react/splice/pieces` |
 
 ## When it takes a while, or fails
 

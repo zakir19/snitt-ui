@@ -2,16 +2,16 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { Alert, AlertDescription } from '@snitt/react/alert';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Button } from '@snitt/react/button';
-import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt/react/choice-card';
-import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt/react/empty';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { useLocale } from '@snitt/react/locale-provider';
-import { numberFormat } from '@snitt/react/lib/intl';
-import { StatusIcon } from '@snitt/react/status-icon';
-import { TextMorph } from '@snitt/react/text-morph';
+import { Alert, AlertDescription } from '@snitt-ui/react/alert';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Button } from '@snitt-ui/react/button';
+import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt-ui/react/choice-card';
+import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt-ui/react/empty';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { numberFormat } from '@snitt-ui/react/lib/intl';
+import { StatusIcon } from '@snitt-ui/react/status-icon';
+import { TextMorph } from '@snitt-ui/react/text-morph';
 import { AddressForm, COUNTRIES, EMPTY_ADDRESS } from './address-form.tsx';
 import { OrderSummary, type Line } from './order-summary.tsx';
 

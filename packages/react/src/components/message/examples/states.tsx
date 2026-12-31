@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Message, MessageContent, type MessageStatus } from '@snitt/react/message';
+import { Message, MessageContent, type MessageStatus } from '@snitt-ui/react/message';
 
 export default function MessageStates() {
   const [status, setStatus] = useState<MessageStatus>('failed');

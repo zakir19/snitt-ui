@@ -1,4 +1,4 @@
-import { InfiniteScroll } from '@snitt/react/infinite-scroll';
+import { InfiniteScroll } from '@snitt-ui/react/infinite-scroll';
 import { useState } from 'react';
 
 const names = ['Maja Lindqvist', 'Aksel Berg', 'Noor Haddad', 'Jonas Ek', 'Elin Sjöberg', 'Omar Nilsson', 'Sara Holm', 'Liv Åberg', 'Karim Öz'];

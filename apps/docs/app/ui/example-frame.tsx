@@ -1,13 +1,13 @@
 import { MoonIcon, PilcrowRightIcon, SunIcon } from 'lucide-react';
 import { useId, useState } from 'react';
-import { AnimatedIcon } from '@snitt/react/animated-icon';
-import { Button } from '@snitt/react/button';
-import { CodeBlock } from '@snitt/react/code-block';
+import { AnimatedIcon } from '@snitt-ui/react/animated-icon';
+import { Button } from '@snitt-ui/react/button';
+import { CodeBlock } from '@snitt-ui/react/code-block';
 import { DirectionProviderLike } from './direction.tsx';
-import { Toggle } from '@snitt/react/toggle';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@snitt/react/tooltip';
-import { useTheme } from '@snitt/react/theme-provider';
-import { cn } from '@snitt/react/lib/utils';
+import { Toggle } from '@snitt-ui/react/toggle';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@snitt-ui/react/tooltip';
+import { useTheme } from '@snitt-ui/react/theme-provider';
+import { cn } from '@snitt-ui/react/lib/utils';
 import type { Code } from '../lib/data.server.ts';
 import { LiveExample } from './live-example.tsx';
 

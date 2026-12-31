@@ -1,4 +1,4 @@
-import { FilterBuilder, type FilterField, type FilterGroup } from '@snitt/react/filter-builder';
+import { FilterBuilder, type FilterField, type FilterGroup } from '@snitt-ui/react/filter-builder';
 
 const fields: FilterField[] = [
   { id: 'product', label: 'Product', type: 'text' },

@@ -1,7 +1,7 @@
 'use client';
 
-import { Field, FieldLabel } from '@snitt/react/field';
-import { Switch } from '@snitt/react/switch';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { Switch } from '@snitt-ui/react/switch';
 import { useEffect, useRef, useState } from 'react';
 
 export default function SwitchPending() {

@@ -1,6 +1,6 @@
 'use client';
 
-import { UndoTrail } from '@snitt/react/undo-trail';
+import { UndoTrail } from '@snitt-ui/react/undo-trail';
 import { useRef } from 'react';
 
 const entries = [

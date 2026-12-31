@@ -1,9 +1,9 @@
 import { ArchiveIcon, CopyIcon, DownloadIcon, PrinterIcon, TrashIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { DropdownMenuItem } from '@snitt/react/dropdown-menu';
-import { OverflowList, OverflowListItem } from '@snitt/react/overflow-list';
-import { Toggle } from '@snitt/react/toggle';
+import { Button } from '@snitt-ui/react/button';
+import { DropdownMenuItem } from '@snitt-ui/react/dropdown-menu';
+import { OverflowList, OverflowListItem } from '@snitt-ui/react/overflow-list';
+import { Toggle } from '@snitt-ui/react/toggle';
 
 const actions = [
   { name: 'Print', icon: PrinterIcon },

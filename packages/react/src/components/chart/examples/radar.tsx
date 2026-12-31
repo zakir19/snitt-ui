@@ -1,4 +1,4 @@
-import { RadarGraph } from '@snitt/react/chart';
+import { RadarGraph } from '@snitt-ui/react/chart';
 
 const scores = [
   { measure: 'Warmth', fjall: 62, vind: 84 },

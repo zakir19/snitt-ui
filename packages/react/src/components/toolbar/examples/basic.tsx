@@ -1,6 +1,6 @@
 import { BoldIcon, ItalicIcon, LinkIcon, Redo2Icon, UnderlineIcon, Undo2Icon } from 'lucide-react';
-import { ToggleGroup, ToggleGroupItem } from '@snitt/react/toggle-group';
-import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarLink, ToolbarSeparator } from '@snitt/react/toolbar';
+import { ToggleGroup, ToggleGroupItem } from '@snitt-ui/react/toggle-group';
+import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarLink, ToolbarSeparator } from '@snitt-ui/react/toolbar';
 
 export default function ToolbarBasic() {
   return (

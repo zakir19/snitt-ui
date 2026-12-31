@@ -1,4 +1,4 @@
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   SignaturePad,
   SignaturePadArea,
@@ -8,7 +8,7 @@ import {
   signatureToPng,
   signatureToSvg,
   type Signature,
-} from '@snitt/react/signature-pad';
+} from '@snitt-ui/react/signature-pad';
 import { useState } from 'react';
 
 function save(blob: Blob, name: string) {

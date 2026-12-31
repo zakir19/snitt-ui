@@ -24,7 +24,7 @@ const src = join(root, 'packages/react/src');
 const out = resolve(root, values.out);
 const manifest = JSON.parse(readFileSync(join(root, 'packages/react/package.json'), 'utf8'));
 const HOMEPAGE = values.base ?? manifest.homepage;
-const NAMESPACE = '@snitt';
+const NAMESPACE = '@snitt-ui';
 
 const read = (path) => readFileSync(path, 'utf8');
 const versionOf = { ...manifest.devDependencies, ...manifest.dependencies };
@@ -71,9 +71,9 @@ function convert(path) {
   const items = new Set();
   const own = targetOf(path).item;
   const content = read(path).replace(/((?:from|import)\s+|import\()'([^']+)'/g, (whole, keyword, specifier) => {
-    if (specifier.startsWith('@snitt/react/')) {
+    if (specifier.startsWith('@snitt-ui/react/')) {
       // Blocks are written the way an app is, with imports from the package.
-      const path = specifier.slice('@snitt/react/'.length);
+      const path = specifier.slice('@snitt-ui/react/'.length);
       const [area, name] = path.includes('/') ? path.split('/') : ['ui', path];
       // lib/utils is the project's own, so there is no item to ask for.
       if (path !== 'lib/utils') items.add(area === 'lib' ? `lib-${name}` : name);
@@ -115,7 +115,7 @@ function makeItem(paths, extra = {}) {
   const converted = paths.map((path) => ({ ...targetOf(path), ...convert(path) }));
   const files = converted.map(({ content, name: file, type: kind, file: at, isFixed }) => {
     const hash = createHash('sha256').update(content).digest('hex').slice(0, 10);
-    const stamp = `// snitt ${file} ${manifest.version} ${hash}. Keep this line: \`npx @snitt/cli upgrade\` reads it.\n`;
+    const stamp = `// snitt ${file} ${manifest.version} ${hash}. Keep this line: \`npx @snitt-ui/cli upgrade\` reads it.\n`;
     const directive = /^'use client';\n/.exec(content)?.[0] ?? '';
     return { path: `registry/snitt/${at}`, type: kind, ...(isFixed ? { target: at } : null), content: `${directive}${stamp}${content.slice(directive.length)}` };
   });
@@ -181,8 +181,8 @@ function styleItems() {
       type: 'registry:item',
       title: 'Core styles',
       description: 'The shared utilities, springs and keyframes every Snitt component uses. Works on top of your own theme.',
-      dependencies: [`@snitt/tailwind@^${manifest.version}`],
-      css: { '@import "@snitt/tailwind"': {} },
+      dependencies: [`@snitt-ui/tailwind@^${manifest.version}`],
+      css: { '@import "@snitt-ui/tailwind"': {} },
       meta: { version: manifest.version },
     },
     {

@@ -1,4 +1,4 @@
-import { ScrollProgress, ScrollProgressLabel, ScrollProgressTrack } from '@snitt/react/scroll-progress';
+import { ScrollProgress, ScrollProgressLabel, ScrollProgressTrack } from '@snitt-ui/react/scroll-progress';
 
 const sections = [
   {

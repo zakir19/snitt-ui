@@ -9,9 +9,9 @@
     "feedback"
   ],
   "registryDependencies": [
-    "@snitt/pieces-live",
-    "@snitt/pieces-style",
-    "@snitt/pieces-split"
+    "@snitt-ui/pieces-live",
+    "@snitt-ui/pieces-style",
+    "@snitt-ui/pieces-split"
   ],
   "files": [
     {

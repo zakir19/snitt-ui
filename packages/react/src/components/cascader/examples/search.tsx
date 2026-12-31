@@ -1,5 +1,5 @@
-import { Cascader, type CascaderNode } from '@snitt/react/cascader';
-import { Field, FieldLabel } from '@snitt/react/field';
+import { Cascader, type CascaderNode } from '@snitt-ui/react/cascader';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
 
 const catalogue: CascaderNode[] = [
   {

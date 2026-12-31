@@ -1,7 +1,7 @@
 import { PlusIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { DropdownMenuItem } from '@snitt/react/dropdown-menu';
+import { Button } from '@snitt-ui/react/button';
+import { DropdownMenuItem } from '@snitt-ui/react/dropdown-menu';
 import {
   Kanban,
   KanbanCard,
@@ -10,7 +10,7 @@ import {
   KanbanColumnHeader,
   KanbanMenu,
   type KanbanOrder,
-} from '@snitt/react/kanban';
+} from '@snitt-ui/react/kanban';
 
 const columns = [
   { id: 'ideas', name: 'Ideas' },

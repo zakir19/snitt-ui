@@ -1,7 +1,7 @@
-import { Button } from '@snitt/react/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
-import { PasswordField } from '@snitt/react/password-field';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
+import { PasswordField } from '@snitt-ui/react/password-field';
 
 export default function PasswordFieldBasic() {
   return (

@@ -7,7 +7,7 @@ import {
   PromptInputTextarea,
   PromptInputToolbar,
   PromptInputTools,
-} from '@snitt/react/prompt-input';
+} from '@snitt-ui/react/prompt-input';
 
 export default function PromptInputFiles() {
   const [sent, setSent] = useState('');

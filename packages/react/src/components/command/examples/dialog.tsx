@@ -2,7 +2,7 @@
 
 import { PackageIcon, PlusIcon, SearchIcon, SettingsIcon, UserIcon, UsersIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   Command,
   CommandDialog,
@@ -11,8 +11,8 @@ import {
   CommandInput,
   CommandList,
   type CommandEntry,
-} from '@snitt/react/command';
-import { Kbd } from '@snitt/react/kbd';
+} from '@snitt-ui/react/command';
+import { Kbd } from '@snitt-ui/react/kbd';
 
 export default function CommandDialogExample() {
   const [last, setLast] = useState('');

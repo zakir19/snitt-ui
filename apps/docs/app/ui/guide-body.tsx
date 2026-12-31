@@ -1,7 +1,7 @@
 import { isValidElement, useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { CodeBlock } from '@snitt/react/code-block';
-import { Markdown, type MarkdownComponents } from '@snitt/react/markdown';
+import { CodeBlock } from '@snitt-ui/react/code-block';
+import { Markdown, type MarkdownComponents } from '@snitt-ui/react/markdown';
 import type { Code } from '../lib/data.server.ts';
 
 /** The part of an address that points at a heading. */

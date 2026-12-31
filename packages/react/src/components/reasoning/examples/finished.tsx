@@ -1,4 +1,4 @@
-import { Reasoning, ReasoningContent, ReasoningTrigger } from '@snitt/react/reasoning';
+import { Reasoning, ReasoningContent, ReasoningTrigger } from '@snitt-ui/react/reasoning';
 
 export default function ReasoningFinished() {
   return (

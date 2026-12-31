@@ -1,4 +1,4 @@
-import { Heading, Text } from '@snitt/react/typography';
+import { Heading, Text } from '@snitt-ui/react/typography';
 
 export default function TypographyArticle() {
   return (

@@ -3,7 +3,7 @@
  * from the date, so the server and the browser always agree. Swap `reportFor`
  * for your own query.
  */
-import { addDays, daysBetween, type DateRange } from '@snitt/react/lib/dates';
+import { addDays, daysBetween, type DateRange } from '@snitt-ui/react/lib/dates';
 
 /** The last day with complete figures. */
 export const LAST_DAY = '2026-06-09';

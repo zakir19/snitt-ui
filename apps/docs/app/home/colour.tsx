@@ -1,6 +1,6 @@
 import { CheckIcon, PipetteIcon } from 'lucide-react';
-import { cn } from '@snitt/react/lib/utils';
-import { parseColor, toHex } from '@snitt/react/theme';
+import { cn } from '@snitt-ui/react/lib/utils';
+import { parseColor, toHex } from '@snitt-ui/react/theme';
 
 export interface Colour {
   name: string;

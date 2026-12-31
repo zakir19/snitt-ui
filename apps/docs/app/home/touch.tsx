@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Avatar } from '@snitt/react/avatar';
-import { Button } from '@snitt/react/button';
-import { useInView } from '@snitt/react/hooks/use-in-view';
-import { useListMotion } from '@snitt/react/hooks/use-list-motion';
-import { useMediaQuery } from '@snitt/react/hooks/use-media-query';
-import { Switch } from '@snitt/react/switch';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Button } from '@snitt-ui/react/button';
+import { useInView } from '@snitt-ui/react/hooks/use-in-view';
+import { useListMotion } from '@snitt-ui/react/hooks/use-list-motion';
+import { useMediaQuery } from '@snitt-ui/react/hooks/use-media-query';
+import { Switch } from '@snitt-ui/react/switch';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import { useSpeed } from '../lib/slow-motion.ts';
 import { SpeedControl } from '../ui/speed-control.tsx';
 import { Head } from './head.tsx';

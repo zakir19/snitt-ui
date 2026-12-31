@@ -1,4 +1,4 @@
-import { BreadcrumbTrail } from '@snitt/react/breadcrumb';
+import { BreadcrumbTrail } from '@snitt-ui/react/breadcrumb';
 
 export default function BreadcrumbTrailExample() {
   return (

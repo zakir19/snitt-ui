@@ -5,7 +5,7 @@ order: 6
 ---
 
 ```tsx
-import { LocaleProvider } from '@snitt/react/locale-provider';
+import { LocaleProvider } from '@snitt-ui/react/locale-provider';
 
 <LocaleProvider locale="sv-SE" labels={{ dialog: { close: 'Stäng' }, pagination: { next: 'Nästa sida' } }}>
   <App />

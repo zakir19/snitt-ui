@@ -1,6 +1,6 @@
 'use client';
 
-import { Rating } from '@snitt/react/rating';
+import { Rating } from '@snitt-ui/react/rating';
 
 export default function RatingSizes() {
   return (

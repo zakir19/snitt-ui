@@ -1,6 +1,6 @@
 import { FileTextIcon, FolderIcon, FolderOpenIcon, ImageIcon } from 'lucide-react';
 import { useState } from 'react';
-import { moveNode, renameNode, TreeView, type TreeNode } from '@snitt/react/tree-view';
+import { moveNode, renameNode, TreeView, type TreeNode } from '@snitt-ui/react/tree-view';
 
 const folder = (id: string, label: string, children: TreeNode[]): TreeNode => ({
   id,

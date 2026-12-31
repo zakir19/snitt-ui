@@ -1,4 +1,4 @@
-import { Textarea } from '@snitt/react/textarea';
+import { Textarea } from '@snitt-ui/react/textarea';
 
 export default function TextareaRows() {
   return (

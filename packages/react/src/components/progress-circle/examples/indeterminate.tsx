@@ -1,4 +1,4 @@
-import { ProgressCircle } from '@snitt/react/progress-circle';
+import { ProgressCircle } from '@snitt-ui/react/progress-circle';
 
 export default function ProgressCircleIndeterminate() {
   return (

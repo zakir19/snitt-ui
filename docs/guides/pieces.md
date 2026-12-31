@@ -11,17 +11,17 @@ Pieces are a second collection beside the components. A piece has one idea: a bu
 Copy the code into your project. The first time, [tell the CLI where Snitt lives](installation.md#as-copied-code).
 
 ```sh
-npx shadcn@latest add @snitt/zip-button
+npx shadcn@latest add @snitt-ui/zip-button
 ```
 
 Or install all of them. Only what you import ends up in your app:
 
 ```sh
-npm install @snitt/pieces
+npm install @snitt-ui/pieces
 ```
 
 ```tsx
-import { ZipButton } from '@snitt/pieces/buttons/zip-button';
+import { ZipButton } from '@snitt-ui/pieces/buttons/zip-button';
 ```
 
 A piece needs React 19.2 and nothing else. It brings its own CSS, so it works with Tailwind, with CSS modules and with a plain stylesheet.
@@ -54,6 +54,6 @@ Every piece is marked. Quiet ones are fine in a product that people use all day.
 
 ## What is left to you
 
-- **A pause button.** As soon as something moves by itself for more than five seconds, people need a way to stop it. `PauseMotion` from `@snitt/pieces/kit/pause` is one. It sets `data-motion="paused"` on the page, and every piece listens. You can also set that on a single section.
+- **A pause button.** As soon as something moves by itself for more than five seconds, people need a way to stop it. `PauseMotion` from `@snitt-ui/pieces/kit/pause` is one. It sets `data-motion="paused"` on the page, and every piece listens. You can also set that on a single section.
 - **Text on a moving background.** Our backgrounds stay calm behind text, but check the contrast with your own colours.
 - **A strict content security policy.** The CSS is an inline style. Allow `style-src 'unsafe-inline'`, or put the CSS of the pieces you use in your own stylesheet.

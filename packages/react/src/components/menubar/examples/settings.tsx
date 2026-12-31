@@ -9,7 +9,7 @@ import {
   MenubarRadioItem,
   MenubarSeparator,
   MenubarTrigger,
-} from '@snitt/react/menubar';
+} from '@snitt-ui/react/menubar';
 
 export default function MenubarSettings() {
   return (

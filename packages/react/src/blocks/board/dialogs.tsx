@@ -1,17 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import { Avatar } from '@snitt/react/avatar';
-import { Button } from '@snitt/react/button';
-import { Checkbox } from '@snitt/react/checkbox';
-import { DatePicker } from '@snitt/react/date-picker';
-import { DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@snitt/react/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@snitt/react/field';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { addDays } from '@snitt/react/lib/dates';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt/react/select';
-import { Textarea } from '@snitt/react/textarea';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Button } from '@snitt-ui/react/button';
+import { Checkbox } from '@snitt-ui/react/checkbox';
+import { DatePicker } from '@snitt-ui/react/date-picker';
+import { DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@snitt-ui/react/dialog';
+import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@snitt-ui/react/field';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { addDays } from '@snitt-ui/react/lib/dates';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt-ui/react/select';
+import { Textarea } from '@snitt-ui/react/textarea';
 import { TODAY, staff, stages, steps, type Repair } from './data.ts';
 
 const people = staff.map((name) => ({ value: name, label: name }));

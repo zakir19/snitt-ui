@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { AnimatedIcon } from '@snitt/react/animated-icon';
-import { Button } from '@snitt/react/button';
+import { AnimatedIcon } from '@snitt-ui/react/animated-icon';
+import { Button } from '@snitt-ui/react/button';
 
 export default function AnimatedIconInButton() {
   const [open, setOpen] = useState(false);

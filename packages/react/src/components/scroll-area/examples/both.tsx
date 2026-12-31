@@ -1,4 +1,4 @@
-import { ScrollArea } from '@snitt/react/scroll-area';
+import { ScrollArea } from '@snitt-ui/react/scroll-area';
 
 const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'];
 const products = ['Storm jacket', 'Wind anorak', 'Fleece cap', 'Rain trousers', 'Down vest', 'Base layer', 'Hiking shorts', 'Sun hat', 'Gaiters'];

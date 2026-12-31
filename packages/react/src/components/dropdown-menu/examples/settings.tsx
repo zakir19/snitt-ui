@@ -1,6 +1,6 @@
 import { SlidersHorizontalIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -11,7 +11,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@snitt/react/dropdown-menu';
+} from '@snitt-ui/react/dropdown-menu';
 
 export default function DropdownMenuSettings() {
   const [columns, setColumns] = useState({ customer: true, total: true, notes: false });

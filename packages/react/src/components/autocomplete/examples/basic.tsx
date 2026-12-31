@@ -4,8 +4,8 @@ import {
   AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
-} from '@snitt/react/autocomplete';
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
+} from '@snitt-ui/react/autocomplete';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
 
 const materials = [
   'Merino wool',

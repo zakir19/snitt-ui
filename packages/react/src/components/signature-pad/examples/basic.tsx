@@ -1,4 +1,4 @@
-import { SignaturePad, SignaturePadArea, SignaturePadClear, SignaturePadModes, SignaturePadToolbar, SignaturePadUndo } from '@snitt/react/signature-pad';
+import { SignaturePad, SignaturePadArea, SignaturePadClear, SignaturePadModes, SignaturePadToolbar, SignaturePadUndo } from '@snitt-ui/react/signature-pad';
 
 export default function Basic() {
   return (

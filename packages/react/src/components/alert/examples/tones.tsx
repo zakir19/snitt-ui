@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle } from '@snitt/react/alert';
+import { Alert, AlertDescription, AlertTitle } from '@snitt-ui/react/alert';
 
 const TONES = [
   ['neutral', 'Draft', 'Nobody else can see this order yet.'],

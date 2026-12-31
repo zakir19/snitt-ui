@@ -1,4 +1,4 @@
-import { SegmentedControl, SegmentedControlItem, type SegmentedControlSize } from '@snitt/react/segmented-control';
+import { SegmentedControl, SegmentedControlItem, type SegmentedControlSize } from '@snitt-ui/react/segmented-control';
 
 const sizes: SegmentedControlSize[] = ['sm', 'default', 'lg'];
 

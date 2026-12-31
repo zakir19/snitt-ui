@@ -9,8 +9,8 @@
     "backgrounds"
   ],
   "registryDependencies": [
-    "@snitt/pieces-shader",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-shader",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

@@ -1,4 +1,4 @@
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   Drawer,
   DrawerBody,
@@ -9,9 +9,9 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from '@snitt/react/drawer';
-import { Field, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
+} from '@snitt-ui/react/drawer';
+import { Field, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
 
 export default function DrawerForm() {
   return (

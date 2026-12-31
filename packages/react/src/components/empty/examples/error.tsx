@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt/react/empty';
+import { Button } from '@snitt-ui/react/button';
+import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt-ui/react/empty';
 import { useState } from 'react';
 
 export default function EmptyError() {

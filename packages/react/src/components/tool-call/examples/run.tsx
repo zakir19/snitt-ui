@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { ToolCallGroup, type ToolPart, type ToolState } from '@snitt/react/tool-call';
+import { Button } from '@snitt-ui/react/button';
+import { ToolCallGroup, type ToolPart, type ToolState } from '@snitt-ui/react/tool-call';
 import { useEffect, useState } from 'react';
 
 const steps = [

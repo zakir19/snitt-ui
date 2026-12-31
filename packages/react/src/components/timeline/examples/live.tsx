@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Timeline, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle } from '@snitt/react/timeline';
+import { Button } from '@snitt-ui/react/button';
+import { Timeline, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle } from '@snitt-ui/react/timeline';
 import { useState } from 'react';
 
 const updates = ['Left the warehouse in Lund', 'Arrived in Malmö', 'Out for delivery', 'Delivered to Maja Lindqvist'];

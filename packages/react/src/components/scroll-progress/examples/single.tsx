@@ -1,4 +1,4 @@
-import { ScrollProgress } from '@snitt/react/scroll-progress';
+import { ScrollProgress } from '@snitt-ui/react/scroll-progress';
 
 const terms = [
   'You can return anything within 60 days, as long as it has not been worn outside.',

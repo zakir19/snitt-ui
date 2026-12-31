@@ -9,8 +9,8 @@ import {
   AutocompleteItem,
   AutocompleteLabel,
   AutocompleteList,
-} from '@snitt/react/autocomplete';
-import { Field, FieldLabel } from '@snitt/react/field';
+} from '@snitt-ui/react/autocomplete';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
 
 interface Suggestion {
   value: string;

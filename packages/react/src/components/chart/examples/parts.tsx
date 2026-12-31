@@ -1,4 +1,4 @@
-import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@snitt/react/chart';
+import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@snitt-ui/react/chart';
 import * as Recharts from 'recharts';
 
 const returns = [

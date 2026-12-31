@@ -1,5 +1,5 @@
-import { Calendar } from '@snitt/react/calendar';
-import { LocaleProvider } from '@snitt/react/locale-provider';
+import { Calendar } from '@snitt-ui/react/calendar';
+import { LocaleProvider } from '@snitt-ui/react/locale-provider';
 
 export default function CalendarLocale() {
   return (

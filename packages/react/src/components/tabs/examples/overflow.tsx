@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt/react/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt-ui/react/tabs';
 
 const categories = ['Shell jackets', 'Fleece', 'Base layers', 'Trousers', 'Boots', 'Backpacks', 'Tents', 'Sleeping bags'];
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sortable, SortableItem } from '@snitt/react/sortable';
+import { Sortable, SortableItem } from '@snitt-ui/react/sortable';
 
 const steps = [
   { id: 'pick', title: 'Pick the items', who: 'Aksel Berg' },

@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { LoadingOverlay } from '@snitt/react/loading-overlay';
+import { Button } from '@snitt-ui/react/button';
+import { LoadingOverlay } from '@snitt-ui/react/loading-overlay';
 import { useEffect, useState } from 'react';
 
 const ORDERS = [

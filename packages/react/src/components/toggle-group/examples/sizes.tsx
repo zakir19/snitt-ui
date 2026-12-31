@@ -1,4 +1,4 @@
-import { ToggleGroup, ToggleGroupItem } from '@snitt/react/toggle-group';
+import { ToggleGroup, ToggleGroupItem } from '@snitt-ui/react/toggle-group';
 
 export default function ToggleGroupSizes() {
   return (

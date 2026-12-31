@@ -1,4 +1,4 @@
-import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from '@snitt/react/carousel';
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from '@snitt-ui/react/carousel';
 
 const products = [
   { name: 'Storm jacket', price: '2 190 kr', fill: 'bg-primary text-primary-foreground' },

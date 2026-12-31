@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
-import { ModelPicker } from '@snitt/react/model-picker';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
+import { ModelPicker } from '@snitt-ui/react/model-picker';
 
 export default function ModelPickerForm() {
   return (

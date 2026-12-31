@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Lightbox, LightboxContent, LightboxGallery, LightboxTrigger } from '@snitt/react/lightbox';
+import { Button } from '@snitt-ui/react/button';
+import { Lightbox, LightboxContent, LightboxGallery, LightboxTrigger } from '@snitt-ui/react/lightbox';
 import { useState } from 'react';
 
 /** Stands in for a photo, so the example works without any files. */

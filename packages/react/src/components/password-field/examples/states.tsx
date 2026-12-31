@@ -1,5 +1,5 @@
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { PasswordField } from '@snitt/react/password-field';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { PasswordField } from '@snitt-ui/react/password-field';
 
 export default function PasswordFieldStates() {
   return (

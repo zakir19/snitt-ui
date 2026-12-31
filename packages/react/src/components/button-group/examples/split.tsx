@@ -2,9 +2,9 @@
 
 import { ChevronDownIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { ButtonGroup } from '@snitt/react/button-group';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@snitt/react/dropdown-menu';
+import { Button } from '@snitt-ui/react/button';
+import { ButtonGroup } from '@snitt-ui/react/button-group';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@snitt-ui/react/dropdown-menu';
 
 export default function ButtonGroupSplit() {
   const [last, setLast] = useState('');

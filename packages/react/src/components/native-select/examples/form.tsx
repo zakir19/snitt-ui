@@ -1,7 +1,7 @@
 import { Form } from '@base-ui/react/form';
-import { Button } from '@snitt/react/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { NativeSelect, NativeSelectOption } from '@snitt/react/native-select';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { NativeSelect, NativeSelectOption } from '@snitt-ui/react/native-select';
 
 export default function NativeSelectForm() {
   return (

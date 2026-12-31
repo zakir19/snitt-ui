@@ -1,7 +1,7 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@snitt/react/accordion';
-import { Button } from '@snitt/react/button';
-import { Field, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@snitt-ui/react/accordion';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
 
 export default function AccordionSettings() {
   return (

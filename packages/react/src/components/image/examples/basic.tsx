@@ -1,4 +1,4 @@
-import { Image } from '@snitt/react/image';
+import { Image } from '@snitt-ui/react/image';
 
 const scene =
   `data:image/svg+xml,${encodeURIComponent(

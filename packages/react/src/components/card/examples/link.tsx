@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardLink, CardTitle } from '@snitt/react/card';
+import { Button } from '@snitt-ui/react/button';
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardLink, CardTitle } from '@snitt-ui/react/card';
 import { StarIcon } from 'lucide-react';
 import { useState } from 'react';
 

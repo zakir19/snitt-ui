@@ -1,6 +1,6 @@
-import { Button } from '@snitt/react/button';
-import { ProgressValue } from '@snitt/react/progress';
-import { ProgressCircle } from '@snitt/react/progress-circle';
+import { Button } from '@snitt-ui/react/button';
+import { ProgressValue } from '@snitt-ui/react/progress';
+import { ProgressCircle } from '@snitt-ui/react/progress-circle';
 import { useEffect, useState } from 'react';
 
 export default function ProgressCircleBasic() {

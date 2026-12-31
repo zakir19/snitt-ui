@@ -1,4 +1,4 @@
-import { JsonViewer } from '@snitt/react/json-viewer';
+import { JsonViewer } from '@snitt-ui/react/json-viewer';
 
 const order = {
   id: 1042,

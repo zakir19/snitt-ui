@@ -1,4 +1,4 @@
-import { Reveal, RevealGroup } from '@snitt/react/reveal';
+import { Reveal, RevealGroup } from '@snitt-ui/react/reveal';
 
 const numbers = [
   { figure: '10 years', text: 'we keep spare fabric' },

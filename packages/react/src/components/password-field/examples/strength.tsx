@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
-import { PasswordField, PasswordStrength, type PasswordScore } from '@snitt/react/password-field';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
+import { PasswordField, PasswordStrength, type PasswordScore } from '@snitt-ui/react/password-field';
 import { useState } from 'react';
 
 /** A stand-in. Use a real estimator, such as zxcvbn, in your app. */

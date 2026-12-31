@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from '@snitt/react/lib/utils';
+import { cn } from '@snitt-ui/react/lib/utils';
 
 export type Scene = 'lost' | 'offline' | 'locked' | 'works';
 

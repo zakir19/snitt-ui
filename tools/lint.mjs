@@ -147,7 +147,7 @@ function checkComponent(name) {
       const example = read(path);
       problems.push(...lines(at(path), example));
       if (!/^export default function/m.test(example)) problems.push(`${at(path)} needs "export default function Name()".`);
-      if (/from '\.\.?\//.test(example)) problems.push(`${at(path)} imports a relative path. Import from @snitt/react/… like a user would.`);
+      if (/from '\.\.?\//.test(example)) problems.push(`${at(path)} imports a relative path. Import from @snitt-ui/react/… like a user would.`);
     }
   }
   return problems;
@@ -163,7 +163,7 @@ function checkBlock(name) {
     const source = readFileSync(join(folder, file), 'utf8');
     problems.push(...findLineProblems(at(file), source));
     if (HOOK.test(source) && !source.startsWith("'use client'")) problems.push(`${at(file)} [use-client] It uses state, effects or context, so it needs 'use client' on line 1.`);
-    if (/from '\.\.\//.test(source)) problems.push(`${at(file)} imports from outside its folder. Import from @snitt/react/… like a user would.`);
+    if (/from '\.\.\//.test(source)) problems.push(`${at(file)} imports from outside its folder. Import from @snitt-ui/react/… like a user would.`);
     if (file === `${name}.tsx` && !/^export default function/m.test(source)) problems.push(`${at(file)} needs "export default function Name()".`);
   }
   return problems;

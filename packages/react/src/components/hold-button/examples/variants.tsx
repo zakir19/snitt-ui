@@ -1,4 +1,4 @@
-import { HoldButton } from '@snitt/react/hold-button';
+import { HoldButton } from '@snitt-ui/react/hold-button';
 
 export default function HoldButtonVariants() {
   return (

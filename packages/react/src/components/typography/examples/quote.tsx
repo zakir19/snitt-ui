@@ -1,4 +1,4 @@
-import { Blockquote } from '@snitt/react/typography';
+import { Blockquote } from '@snitt-ui/react/typography';
 
 export default function TypographyQuote() {
   return (

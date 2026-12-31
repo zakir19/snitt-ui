@@ -1,6 +1,6 @@
-import { Button } from '@snitt/react/button';
-import { DateField } from '@snitt/react/date-field';
-import { Field, FieldDescription, FieldError, FieldLabel } from '@snitt/react/field';
+import { Button } from '@snitt-ui/react/button';
+import { DateField } from '@snitt-ui/react/date-field';
+import { Field, FieldDescription, FieldError, FieldLabel } from '@snitt-ui/react/field';
 import { useState } from 'react';
 
 export default function PickupForm() {

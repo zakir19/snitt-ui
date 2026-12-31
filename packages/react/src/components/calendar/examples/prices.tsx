@@ -1,5 +1,5 @@
-import { Calendar } from '@snitt/react/calendar';
-import { dayOfWeek } from '@snitt/react/lib/dates';
+import { Calendar } from '@snitt-ui/react/calendar';
+import { dayOfWeek } from '@snitt-ui/react/lib/dates';
 
 const booked = new Set(['2026-06-12', '2026-06-13', '2026-06-24']);
 // Friday and Saturday nights cost more.

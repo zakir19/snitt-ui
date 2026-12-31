@@ -1,6 +1,6 @@
-import { Button } from '@snitt/react/button';
-import { Field, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
 import {
   Popover,
   PopoverClose,
@@ -9,7 +9,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from '@snitt/react/popover';
+} from '@snitt-ui/react/popover';
 
 export default function PopoverBasic() {
   return (

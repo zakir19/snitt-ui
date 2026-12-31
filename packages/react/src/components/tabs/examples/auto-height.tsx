@@ -1,5 +1,5 @@
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt/react/tabs';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt-ui/react/tabs';
 
 export default function TabsAutoHeight() {
   return (

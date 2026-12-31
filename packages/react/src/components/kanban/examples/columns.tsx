@@ -6,7 +6,7 @@ import {
   KanbanColumn,
   KanbanColumnHeader,
   type KanbanOrder,
-} from '@snitt/react/kanban';
+} from '@snitt-ui/react/kanban';
 
 const names: Record<string, string> = { new: 'New', packed: 'Packed', sent: 'Sent' };
 

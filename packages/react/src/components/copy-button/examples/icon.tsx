@@ -1,4 +1,4 @@
-import { CopyButton } from '@snitt/react/copy-button';
+import { CopyButton } from '@snitt-ui/react/copy-button';
 
 export default function CopyButtonIcon() {
   return (

@@ -6,11 +6,11 @@ December 2026. Accepted.
 
 People do not only want a calm component library. They also look for text effects, backgrounds, small machines and charts they have not seen before. React Bits, the best known collection, has 240 of them and 55,000 stars. We read what its users struggle with: four versions of every component that drift apart, WebGL contexts that run out, processors that run hot, set-up for Tailwind that breaks between versions, and a licence that forbids passing the code on.
 
-These things do not fit in `@snitt/react`. They loop, glow and fill the screen, and our design rules say no to all three.
+These things do not fit in `@snitt-ui/react`. They loop, glow and fill the screen, and our design rules say no to all three.
 
 ## Decision
 
-A second package, `@snitt/pieces`, with a contract of its own in `packages/pieces/AGENTS.md`.
+A second package, `@snitt-ui/pieces`, with a contract of its own in `packages/pieces/AGENTS.md`.
 
 - **One file per piece**, in TypeScript, using only React and a small kit next to it. No animation library, no WebGL library, no chart library.
 - **Plain CSS inside the file**, put in the head by React with `<style href precedence>`. It sits in the `components` layer, so a Tailwind class on a piece still wins. No set-up, no build step, no second version for people without Tailwind.

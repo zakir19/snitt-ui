@@ -5,10 +5,10 @@
   "title": "Core styles",
   "description": "The shared utilities, springs and keyframes every Snitt component uses. Works on top of your own theme.",
   "dependencies": [
-    "@snitt/tailwind@^0.1.0"
+    "@snitt-ui/tailwind@^0.1.0"
   ],
   "css": {
-    "@import \"@snitt/tailwind\"": {}
+    "@import \"@snitt-ui/tailwind\"": {}
   },
   "meta": {
     "version": "0.1.0"

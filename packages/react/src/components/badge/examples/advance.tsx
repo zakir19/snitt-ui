@@ -1,5 +1,5 @@
-import { Badge, BadgeDot, type BadgeTone } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
+import { Badge, BadgeDot, type BadgeTone } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
 import { useState } from 'react';
 
 const steps: { label: string; tone: BadgeTone }[] = [

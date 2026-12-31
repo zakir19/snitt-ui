@@ -2,15 +2,15 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { MountainIcon } from 'lucide-react';
-import { Avatar } from '@snitt/react/avatar';
-import { Button } from '@snitt/react/button';
-import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt/react/empty';
-import { Item, ItemContent, ItemGroup } from '@snitt/react/item';
-import { Link } from '@snitt/react/link';
-import { SearchField } from '@snitt/react/search-field';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { announce, prepareAnnouncer } from '@snitt/react/lib/announce';
-import { motion } from '@snitt/react/lib/motion';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Button } from '@snitt-ui/react/button';
+import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt-ui/react/empty';
+import { Item, ItemContent, ItemGroup } from '@snitt-ui/react/item';
+import { Link } from '@snitt-ui/react/link';
+import { SearchField } from '@snitt-ui/react/search-field';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { announce, prepareAnnouncer } from '@snitt-ui/react/lib/announce';
+import { motion } from '@snitt-ui/react/lib/motion';
 import { Article, Byline } from './article.tsx';
 import { POSTS, type Post } from './posts.ts';
 import { Subscribe } from './subscribe.tsx';

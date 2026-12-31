@@ -1,4 +1,4 @@
-import { Rating } from '@snitt/react/rating';
+import { Rating } from '@snitt-ui/react/rating';
 
 const products = [
   { name: 'Fjäll shell jacket', score: 4.6, reviews: 218 },

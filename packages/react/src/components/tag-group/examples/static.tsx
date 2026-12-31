@@ -1,4 +1,4 @@
-import { Tag, TagGroup } from '@snitt/react/tag-group';
+import { Tag, TagGroup } from '@snitt-ui/react/tag-group';
 
 export default function TagGroupStatic() {
   return (

@@ -1,7 +1,7 @@
 'use client';
 
-import { Artifact } from '@snitt/react/artifact';
-import { Button } from '@snitt/react/button';
+import { Artifact } from '@snitt-ui/react/artifact';
+import { Button } from '@snitt-ui/react/button';
 import { useEffect, useState } from 'react';
 
 const letter = `Dear Noor,

@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Sparkline } from '@snitt/react/sparkline';
+import { Button } from '@snitt-ui/react/button';
+import { Sparkline } from '@snitt-ui/react/sparkline';
 import { useState } from 'react';
 
 const later = [62, 57, 66, 71, 64, 75, 58, 69];

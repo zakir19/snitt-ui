@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt/react/description-list';
+import { Button } from '@snitt-ui/react/button';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt-ui/react/description-list';
 import { useState } from 'react';
 
 const steps = ['Waiting to be packed', 'Packed', 'Picked up by the carrier', 'Delivered'];

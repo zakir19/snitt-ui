@@ -9,8 +9,8 @@
     "controls"
   ],
   "registryDependencies": [
-    "@snitt/pieces-live",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-live",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

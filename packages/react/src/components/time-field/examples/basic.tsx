@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
-import { TimeField } from '@snitt/react/time-field';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
+import { TimeField } from '@snitt-ui/react/time-field';
 
 export default function OpeningTime() {
   return (

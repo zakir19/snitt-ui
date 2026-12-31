@@ -5,9 +5,9 @@
   "title": "Pieces kit: canvas",
   "description": "Already scaled: draw in CSS pixels.",
   "registryDependencies": [
-    "@snitt/pieces-color",
-    "@snitt/pieces-live",
-    "@snitt/pieces-pointer"
+    "@snitt-ui/pieces-color",
+    "@snitt-ui/pieces-live",
+    "@snitt-ui/pieces-pointer"
   ],
   "files": [
     {

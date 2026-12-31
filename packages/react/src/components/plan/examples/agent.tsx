@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { Plan, type PlanStatus } from '@snitt/react/plan';
+import { Button } from '@snitt-ui/react/button';
+import { Plan, type PlanStatus } from '@snitt-ui/react/plan';
 import { useState } from 'react';
 
 const titles = ['Find unpaid invoices', 'Check what has been paid since', 'Write reminders', 'Ask you before sending'];

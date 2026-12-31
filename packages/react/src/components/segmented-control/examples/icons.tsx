@@ -1,5 +1,5 @@
 import { LayoutGridIcon, ListIcon, TableIcon } from 'lucide-react';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 
 export default function SegmentedControlIcons() {
   return (

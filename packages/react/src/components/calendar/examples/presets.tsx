@@ -1,5 +1,5 @@
-import { Calendar, type CalendarPreset } from '@snitt/react/calendar';
-import { addDays } from '@snitt/react/lib/dates';
+import { Calendar, type CalendarPreset } from '@snitt-ui/react/calendar';
+import { addDays } from '@snitt-ui/react/lib/dates';
 import { useState } from 'react';
 
 export default function CalendarPresets() {

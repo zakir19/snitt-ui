@@ -12,7 +12,7 @@
     "@fontsource-variable/jetbrains-mono": "catalog:",
     "@internationalized/date": "catalog:",
     "@react-router/node": "catalog:",
-    "@snitt/react": "workspace:*",
+    "@snitt-ui/react": "workspace:*",
     "@tanstack/react-table": "catalog:",
     "@tanstack/react-virtual": "catalog:",
     "lucide-react": "catalog:",

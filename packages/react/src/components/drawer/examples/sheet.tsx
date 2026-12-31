@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Field, FieldGroup, FieldLabel } from '@snitt/react/field';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
 import {
   Sheet,
   SheetBody,
@@ -10,8 +10,8 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@snitt/react/drawer';
-import { Input } from '@snitt/react/input';
+} from '@snitt-ui/react/drawer';
+import { Input } from '@snitt-ui/react/input';
 
 export default function DrawerSheet() {
   return (

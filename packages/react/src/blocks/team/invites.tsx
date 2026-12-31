@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Badge } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
-import { Empty, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt/react/empty';
-import { useListMotion } from '@snitt/react/hooks/use-list-motion';
-import { announce, prepareAnnouncer } from '@snitt/react/lib/announce';
-import { relativeTimeFormat } from '@snitt/react/lib/intl';
-import { cn } from '@snitt/react/lib/utils';
-import { useLocale } from '@snitt/react/locale-provider';
-import { TextMorph } from '@snitt/react/text-morph';
-import { toast } from '@snitt/react/toast';
+import { Badge } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
+import { Empty, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt-ui/react/empty';
+import { useListMotion } from '@snitt-ui/react/hooks/use-list-motion';
+import { announce, prepareAnnouncer } from '@snitt-ui/react/lib/announce';
+import { relativeTimeFormat } from '@snitt-ui/react/lib/intl';
+import { cn } from '@snitt-ui/react/lib/utils';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { TextMorph } from '@snitt-ui/react/text-morph';
+import { toast } from '@snitt-ui/react/toast';
 import { LASTS, ROLES, TODAY, type Invite } from './data.ts';
 
 export interface InvitesProps {

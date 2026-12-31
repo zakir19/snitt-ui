@@ -9,7 +9,7 @@ const lines = (...body) => `${body.join('\n')}\n`;
 const source = (version, hash, body) =>
   lines(
     "'use client';",
-    `// snitt button ${version} ${hash}. Keep this line: \`npx @snitt/cli upgrade\` reads it.`,
+    `// snitt button ${version} ${hash}. Keep this line: \`npx @snitt-ui/cli upgrade\` reads it.`,
     '',
     "import { cn } from '@/registry/snitt/lib/utils';",
     "import { Spinner } from '@/registry/snitt/ui/spinner';",
@@ -25,13 +25,13 @@ const item = (version, hash, content) => ({
   name: 'button',
   meta: { version, hash },
   dependencies: ['@base-ui/react@^1.10.0'],
-  registryDependencies: ['@snitt/core', '@snitt/spinner'],
+  registryDependencies: ['@snitt-ui/core', '@snitt-ui/spinner'],
   files: [{ content }],
 });
 
 const registry = {
   latest: async (name) => {
-    if (name === 'core') return { name, dependencies: ['@snitt/tailwind@^0.2.0'] };
+    if (name === 'core') return { name, dependencies: ['@snitt-ui/tailwind@^0.2.0'] };
     return name === 'button' ? item('0.2.0', 'bbbbbbbbbb', NEW) : undefined;
   },
   at: async (name, version) => (name === 'button' && version === '0.1.0' ? item(version, 'aaaaaaaaaa', OLD) : undefined),
@@ -61,7 +61,7 @@ describe('upgrade', () => {
 
   it('names the packages to update, with the shared styles among them', async () => {
     await upgrade(context());
-    assert.match(printed.join('\n'), /@base-ui\/react@\^1\.10\.0 @snitt\/tailwind@\^0\.2\.0/);
+    assert.match(printed.join('\n'), /@base-ui\/react@\^1\.10\.0 @snitt-ui\/tailwind@\^0\.2\.0/);
   });
 
   it('keeps your change and brings in ours', async () => {
@@ -112,7 +112,7 @@ describe('upgrade', () => {
 
   it('mentions components the new version needs', async () => {
     await upgrade(context());
-    assert.match(printed.join('\n'), /npx shadcn@latest add @snitt\/spinner/);
+    assert.match(printed.join('\n'), /npx shadcn@latest add @snitt-ui\/spinner/);
   });
 
   it('explains when a name is not there', async () => {
@@ -121,7 +121,7 @@ describe('upgrade', () => {
 });
 
 describe('components with several files', () => {
-  const part = (version, hash, body) => lines(`// snitt button/icons ${version} ${hash}. Keep this line: \`npx @snitt/cli upgrade\` reads it.`, body);
+  const part = (version, hash, body) => lines(`// snitt button/icons ${version} ${hash}. Keep this line: \`npx @snitt-ui/cli upgrade\` reads it.`, body);
   const both = {
     latest: async () => ({ ...item('0.2.0', 'bbbbbbbbbb', NEW), files: [{ content: NEW }, { content: part('0.2.0', 'dddddddddd', 'export const size = 5;') }] }),
     at: async () => ({ ...item('0.1.0', 'aaaaaaaaaa', OLD), files: [{ content: OLD }, { content: part('0.1.0', 'cccccccccc', 'export const size = 4;') }] }),
@@ -138,7 +138,7 @@ describe('components with several files', () => {
 
   it('says so when a new version has a file you do not have', async () => {
     await upgrade(context({ registry: both }));
-    assert.match(printed.join('\n'), /npx shadcn@latest add .*@snitt\/button/);
+    assert.match(printed.join('\n'), /npx shadcn@latest add .*@snitt-ui\/button/);
   });
 });
 

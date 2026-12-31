@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { CopyButton } from '@snitt/react/copy-button';
-import { SPRINGS, spring, travel, type SpringName, type SpringSettings } from '@snitt/react/lib/motion';
-import { Slider } from '@snitt/react/slider';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { CopyButton } from '@snitt-ui/react/copy-button';
+import { SPRINGS, spring, travel, type SpringName, type SpringSettings } from '@snitt-ui/react/lib/motion';
+import { Slider } from '@snitt-ui/react/slider';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import { pageMeta } from '../lib/meta.ts';
 import { FrameScrubber } from '../ui/frame-scrubber.tsx';
 import { LiveExample } from '../ui/live-example.tsx';

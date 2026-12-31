@@ -1,4 +1,4 @@
-import { AttachmentFile, AttachmentGroup } from '@snitt/react/attachment';
+import { AttachmentFile, AttachmentGroup } from '@snitt-ui/react/attachment';
 
 // Two small drawings, so the example works without a server.
 const picture = (sky: string, hill: string) =>

@@ -1,5 +1,5 @@
-import { Field, FieldError, FieldLabel } from '@snitt/react/field';
-import { MentionInput } from '@snitt/react/mention-input';
+import { Field, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { MentionInput } from '@snitt-ui/react/mention-input';
 
 const triggers = [{ trigger: '@', items: [{ id: 'maja', label: 'Maja Lindqvist' }] }];
 const note = 'Checked by @[Maja Lindqvist](maja).';

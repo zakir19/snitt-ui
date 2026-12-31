@@ -52,8 +52,8 @@ async function componentPage(component) {
     ...rest,
     keyboard: component.keyboard?.map(({ keys, does }) => ({ keys: readKeys(keys).map((key) => key.replace(/^Control\b/, 'ctrl')), does })),
     install: {
-      copied: [await block(`npx shadcn@latest add @snitt/${component.name}`, 'sh'), await block(importLine('@/components/ui'), 'tsx')],
-      package: [await block(['npm install @snitt/react', ...component.peers].join(' '), 'sh'), await block(importLine('@snitt/react'), 'tsx')],
+      copied: [await block(`npx shadcn@latest add @snitt-ui/${component.name}`, 'sh'), await block(importLine('@/components/ui'), 'tsx')],
+      package: [await block(['npm install @snitt-ui/react', ...component.peers].join(' '), 'sh'), await block(importLine('@snitt-ui/react'), 'tsx')],
     },
     anatomy: { code: anatomy, lines: await highlight(anatomy) },
     examples: await Promise.all(examples.map(async (example) => ({ ...example, lines: await highlight(example.code) }))),
@@ -105,14 +105,14 @@ const intro = `# Snitt
 
 > React components for real products, cut from one block. Built on Base UI and Tailwind CSS 4, for React 19.2 and later. Version ${manifest.version}.
 
-- Import each component from its own entry: \`import { Button } from '@snitt/react/button'\`. Copied components are in \`@/components/ui/button\`.
+- Import each component from its own entry: \`import { Button } from '@snitt-ui/react/button'\`. Copied components are in \`@/components/ui/button\`.
 - Part names, props and tokens follow shadcn/ui where it has the same component.
 - State props follow Base UI: \`value\`, \`defaultValue\`, \`onValueChange\`, \`open\`, \`onOpenChange\`.
 - Dates are ISO text: \`'2026-06-10'\`. Never a \`Date\`.
 - Use token colours only. No \`dark:\` classes: tokens change with the mode.
 - Read the page of a component before you use it. Do not guess props.
-- To copy instead of install: tell the shadcn CLI once per project where Snitt is, with \`npx shadcn@latest registry add "@snitt=${HOMEPAGE}/r/{name}.json"\`, then \`npx shadcn@latest add @snitt/<name>\`.
-- \`@snitt/pieces\` is the second collection: animated parts, one idea each. Its lists are in ${HOMEPAGE}/pieces/<category>.md, for the categories ${[...new Set(listPieces().map((id) => id.split('/')[0]))].join(', ')}.`;
+- To copy instead of install: tell the shadcn CLI once per project where Snitt is, with \`npx shadcn@latest registry add "@snitt-ui=${HOMEPAGE}/r/{name}.json"\`, then \`npx shadcn@latest add @snitt-ui/<name>\`.
+- \`@snitt-ui/pieces\` is the second collection: animated parts, one idea each. Its lists are in ${HOMEPAGE}/pieces/<category>.md, for the categories ${[...new Set(listPieces().map((id) => id.split('/')[0]))].join(', ')}.`;
 
 const byCategory = Object.entries(categories)
   .map(([key, title]) => ({ title, items: catalog.filter(({ category }) => category === key) }))
@@ -128,7 +128,7 @@ ${guides.map(({ name, title, summary }) => `- [${title}](${HOMEPAGE}/docs/${name
 
 ## Blocks
 
-Whole screens to start from. Copy one with \`npx shadcn@latest add @snitt/block-<name>\`.
+Whole screens to start from. Copy one with \`npx shadcn@latest add @snitt-ui/block-<name>\`.
 
 ${blocks.map(({ name, title, summary }) => `- ${title} (\`block-${name}\`): ${summary}`).join('\n')}
 

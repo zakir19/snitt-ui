@@ -1,6 +1,6 @@
 'use client';
 
-import { Autonomy, type AutonomyValue } from '@snitt/react/autonomy';
+import { Autonomy, type AutonomyValue } from '@snitt-ui/react/autonomy';
 import { useState } from 'react';
 
 const actions = [

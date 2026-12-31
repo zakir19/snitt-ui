@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Prose } from '@snitt/react/prose';
+import { Button } from '@snitt-ui/react/button';
+import { Prose } from '@snitt-ui/react/prose';
 
 export default function ProseSkip() {
   return (

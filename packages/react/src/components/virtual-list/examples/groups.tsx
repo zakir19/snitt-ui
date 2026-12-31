@@ -1,4 +1,4 @@
-import { VirtualList } from '@snitt/react/virtual-list';
+import { VirtualList } from '@snitt-ui/react/virtual-list';
 
 const months = ['December 2026', 'November 2026', 'October 2026', 'September 2026'];
 const things = ['Shell jacket', 'Wool base layer', 'Hiking trousers', 'Down vest', 'Merino socks', 'Trail shoes'];

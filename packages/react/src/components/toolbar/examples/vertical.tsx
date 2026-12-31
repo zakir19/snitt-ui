@@ -1,6 +1,6 @@
 import { CircleIcon, HandIcon, MousePointer2Icon, SquareIcon, TypeIcon } from 'lucide-react';
-import { ToggleGroup, ToggleGroupItem } from '@snitt/react/toggle-group';
-import { Toolbar, ToolbarButton, ToolbarSeparator } from '@snitt/react/toolbar';
+import { ToggleGroup, ToggleGroupItem } from '@snitt-ui/react/toggle-group';
+import { Toolbar, ToolbarButton, ToolbarSeparator } from '@snitt-ui/react/toolbar';
 
 export default function ToolbarVertical() {
   return (

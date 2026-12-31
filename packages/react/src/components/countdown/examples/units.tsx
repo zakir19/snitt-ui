@@ -1,4 +1,4 @@
-import { Countdown } from '@snitt/react/countdown';
+import { Countdown } from '@snitt-ui/react/countdown';
 
 // A fixed "now" keeps the example still. Leave it out in your app.
 const now = '2026-06-10T14:00:00Z';

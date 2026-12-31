@@ -1,7 +1,7 @@
-import { Button } from '@snitt/react/button';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@snitt/react/collapsible';
-import { Field, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
+import { Button } from '@snitt-ui/react/button';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@snitt-ui/react/collapsible';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
 import { PlusIcon } from 'lucide-react';
 
 export default function CollapsibleOptions() {

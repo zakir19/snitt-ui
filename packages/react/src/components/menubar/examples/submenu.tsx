@@ -7,7 +7,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-} from '@snitt/react/menubar';
+} from '@snitt-ui/react/menubar';
 
 export default function MenubarSubmenu() {
   return (

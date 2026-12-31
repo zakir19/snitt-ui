@@ -1,4 +1,4 @@
-import { Item, ItemContent, ItemDescription, ItemTitle } from '@snitt/react/item';
+import { Item, ItemContent, ItemDescription, ItemTitle } from '@snitt-ui/react/item';
 
 export default function ItemSingle() {
   return (

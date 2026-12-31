@@ -1,14 +1,14 @@
 import { CheckIcon, XIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { CodeBlock, type CodeToken } from '@snitt/react/code-block';
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
-import { Button } from '@snitt/react/button';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { Slider } from '@snitt/react/slider';
-import { Switch } from '@snitt/react/switch';
-import { contrast, createTheme, parseColor, themeToCss, toHex, type ColorToken, type ThemeMode } from '@snitt/react/theme';
-import { cn } from '@snitt/react/lib/utils';
+import { CodeBlock, type CodeToken } from '@snitt-ui/react/code-block';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
+import { Button } from '@snitt-ui/react/button';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { Slider } from '@snitt-ui/react/slider';
+import { Switch } from '@snitt-ui/react/switch';
+import { contrast, createTheme, parseColor, themeToCss, toHex, type ColorToken, type ThemeMode } from '@snitt-ui/react/theme';
+import { cn } from '@snitt-ui/react/lib/utils';
 import { DEFAULT_DIALS, resetDials, setDials, useDials, type Dials } from '../lib/theme-dials.ts';
 import { pageMeta } from '../lib/meta.ts';
 import { PreviewBoard } from '../ui/preview-board.tsx';
@@ -145,7 +145,7 @@ export default function ThemesPage() {
   const css = useMemo(() => themeToCss(createTheme(dials)), [dials]);
   const changed = (Object.keys(DEFAULT_DIALS) as (keyof Dials)[]).filter((key) => dials[key] !== DEFAULT_DIALS[key]);
   const given = changed.length ? changed : (['brand'] as const);
-  const code = `import { createTheme, themeToCss } from '@snitt/react/theme';
+  const code = `import { createTheme, themeToCss } from '@snitt-ui/react/theme';
 
 const css = themeToCss(
   createTheme({ ${given.map((key) => `${key}: ${JSON.stringify(key === 'brand' ? toHex(parseColor(dials.brand)) : dials[key]).replaceAll('"', "'")}`).join(', ')} }),

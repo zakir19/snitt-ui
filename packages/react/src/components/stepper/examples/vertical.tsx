@@ -1,4 +1,4 @@
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   Stepper,
   StepperContent,
@@ -7,7 +7,7 @@ import {
   StepperList,
   StepperTitle,
   StepperTrigger,
-} from '@snitt/react/stepper';
+} from '@snitt-ui/react/stepper';
 import { useState } from 'react';
 
 const steps = [

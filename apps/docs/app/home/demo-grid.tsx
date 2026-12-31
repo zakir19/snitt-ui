@@ -1,5 +1,5 @@
-import { DataGrid, dataGridColumns } from '@snitt/react/data-grid';
-import { LocaleProvider } from '@snitt/react/locale-provider';
+import { DataGrid, dataGridColumns } from '@snitt-ui/react/data-grid';
+import { LocaleProvider } from '@snitt-ui/react/locale-provider';
 
 interface Movement {
   number: number;

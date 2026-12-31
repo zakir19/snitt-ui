@@ -2,14 +2,14 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { RotateCcwIcon, SquarePenIcon } from 'lucide-react';
-import { Approval, ApprovalActions, ApprovalDetails, type ApprovalDecision } from '@snitt/react/approval';
-import { AttachmentFile, AttachmentGroup } from '@snitt/react/attachment';
-import { Button } from '@snitt/react/button';
-import { Conversation, ConversationContent, ConversationScrollButton } from '@snitt/react/conversation';
-import { CopyButton } from '@snitt/react/copy-button';
-import { glideFrom } from '@snitt/react/lib/motion';
-import { Markdown } from '@snitt/react/markdown';
-import { Message, MessageAction, MessageActions, MessageContent } from '@snitt/react/message';
+import { Approval, ApprovalActions, ApprovalDetails, type ApprovalDecision } from '@snitt-ui/react/approval';
+import { AttachmentFile, AttachmentGroup } from '@snitt-ui/react/attachment';
+import { Button } from '@snitt-ui/react/button';
+import { Conversation, ConversationContent, ConversationScrollButton } from '@snitt-ui/react/conversation';
+import { CopyButton } from '@snitt-ui/react/copy-button';
+import { glideFrom } from '@snitt-ui/react/lib/motion';
+import { Markdown } from '@snitt-ui/react/markdown';
+import { Message, MessageAction, MessageActions, MessageContent } from '@snitt-ui/react/message';
 import {
   PromptInput,
   PromptInputAttachButton,
@@ -18,11 +18,11 @@ import {
   PromptInputTextarea,
   PromptInputToolbar,
   PromptInputTools,
-} from '@snitt/react/prompt-input';
-import { InlineCitation, Source, Sources, SourcesList, SourcesTrigger } from '@snitt/react/sources';
-import { Spinner } from '@snitt/react/spinner';
-import { Suggestion, Suggestions } from '@snitt/react/suggestions';
-import { ToolCall, ToolCallGroup } from '@snitt/react/tool-call';
+} from '@snitt-ui/react/prompt-input';
+import { InlineCitation, Source, Sources, SourcesList, SourcesTrigger } from '@snitt-ui/react/sources';
+import { Spinner } from '@snitt-ui/react/spinner';
+import { Suggestion, Suggestions } from '@snitt-ui/react/suggestions';
+import { ToolCall, ToolCallGroup } from '@snitt-ui/react/tool-call';
 import { answer, openers, play, renderers, replyText, TICK, type Progress, type Reply } from './script.ts';
 
 interface Question {

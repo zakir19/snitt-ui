@@ -1,4 +1,4 @@
-import { Badge } from '@snitt/react/badge';
+import { Badge } from '@snitt-ui/react/badge';
 import { ArrowUpRightIcon } from 'lucide-react';
 
 export default function BadgeLink() {

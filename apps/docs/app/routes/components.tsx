@@ -1,8 +1,8 @@
 import { useDeferredValue, useState } from 'react';
 import { Link } from 'react-router';
-import { Badge } from '@snitt/react/badge';
-import { Empty, EmptyDescription, EmptyTitle } from '@snitt/react/empty';
-import { SearchField } from '@snitt/react/search-field';
+import { Badge } from '@snitt-ui/react/badge';
+import { Empty, EmptyDescription, EmptyTitle } from '@snitt-ui/react/empty';
+import { SearchField } from '@snitt-ui/react/search-field';
 import type { Route } from './+types/components.ts';
 import { getCatalog, getComponent } from '../lib/data.server.ts';
 import { pageMeta } from '../lib/meta.ts';

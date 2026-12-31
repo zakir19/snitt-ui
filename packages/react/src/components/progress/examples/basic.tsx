@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Progress, ProgressLabel, ProgressValue } from '@snitt/react/progress';
+import { Button } from '@snitt-ui/react/button';
+import { Progress, ProgressLabel, ProgressValue } from '@snitt-ui/react/progress';
 import { useEffect, useState } from 'react';
 
 export default function ProgressBasic() {

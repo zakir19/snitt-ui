@@ -1,4 +1,4 @@
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   Dialog,
   DialogBody,
@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@snitt/react/dialog';
+} from '@snitt-ui/react/dialog';
 
 const TERMS = [
   ['Returns', 'Send anything back within 30 days, unworn and with the tag still on. We refund the card you paid with.'],

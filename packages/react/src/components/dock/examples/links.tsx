@@ -1,4 +1,4 @@
-import { Dock, DockItem } from '@snitt/react/dock';
+import { Dock, DockItem } from '@snitt-ui/react/dock';
 import { HouseIcon, MapPinIcon, PhoneIcon, ShoppingBagIcon } from 'lucide-react';
 
 const places = [

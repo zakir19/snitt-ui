@@ -1,12 +1,12 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@snitt/react/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { NumberField } from '@snitt/react/number-field';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt/react/select';
+import { Button } from '@snitt-ui/react/button';
+import { DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@snitt-ui/react/dialog';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { NumberField } from '@snitt-ui/react/number-field';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt-ui/react/select';
 import { products } from './data.ts';
 
 export interface Draft {

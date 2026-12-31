@@ -1,5 +1,5 @@
-import { Alert, AlertClose, AlertDescription, AlertTitle } from '@snitt/react/alert';
-import { Button } from '@snitt/react/button';
+import { Alert, AlertClose, AlertDescription, AlertTitle } from '@snitt-ui/react/alert';
+import { Button } from '@snitt-ui/react/button';
 import { useState } from 'react';
 
 export default function AlertAppearing() {

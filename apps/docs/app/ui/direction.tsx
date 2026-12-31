@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { LocaleProvider, useLocale } from '@snitt/react/locale-provider';
+import { LocaleProvider, useLocale } from '@snitt-ui/react/locale-provider';
 
 /** Only the direction changes, not the language, so the text stays readable. */
 export function DirectionProviderLike({ rtl, children }: { rtl: boolean; children: ReactNode }) {

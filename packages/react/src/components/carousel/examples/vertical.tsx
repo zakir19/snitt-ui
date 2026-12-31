@@ -1,4 +1,4 @@
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@snitt/react/carousel';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@snitt-ui/react/carousel';
 
 const notes = [
   'Order 1042 is packed and waiting for the courier.',

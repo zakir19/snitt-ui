@@ -1,4 +1,4 @@
-import { BarGraph } from '@snitt/react/chart';
+import { BarGraph } from '@snitt-ui/react/chart';
 
 const products = [
   { product: 'Fjäll shell jacket', revenue: 248000 },

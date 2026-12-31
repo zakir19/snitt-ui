@@ -1,6 +1,6 @@
 /* Only our own files. The generated documentation next to them is full of class names as text. */
 @import 'tailwindcss' source(none);
-@import '@snitt/react/snitt.css';
+@import '@snitt-ui/react/snitt.css';
 
 @source './';
 @source not './home';

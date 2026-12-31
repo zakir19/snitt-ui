@@ -1,4 +1,4 @@
-import { QRCode, type QRCodeShape } from '@snitt/react/qr-code';
+import { QRCode, type QRCodeShape } from '@snitt-ui/react/qr-code';
 
 const styles: { shape: QRCodeShape; name: string; color?: string }[] = [
   { shape: 'square', name: 'Square' },

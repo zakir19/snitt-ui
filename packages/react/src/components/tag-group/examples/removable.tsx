@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Tag, TagGroup } from '@snitt/react/tag-group';
+import { Button } from '@snitt-ui/react/button';
+import { Tag, TagGroup } from '@snitt-ui/react/tag-group';
 import { useState } from 'react';
 
 const all = ['Jackets', 'Base layers', 'Rain gear', 'Wool socks', 'Gloves'];

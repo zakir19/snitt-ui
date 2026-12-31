@@ -1,6 +1,6 @@
-import { Field, FieldError } from '@snitt/react/field';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { SignaturePad, SignaturePadArea, SignaturePadClear, SignaturePadModes, SignaturePadToolbar, SignaturePadUndo } from '@snitt/react/signature-pad';
+import { Field, FieldError } from '@snitt-ui/react/field';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { SignaturePad, SignaturePadArea, SignaturePadClear, SignaturePadModes, SignaturePadToolbar, SignaturePadUndo } from '@snitt-ui/react/signature-pad';
 import { useState } from 'react';
 
 export default function InAForm() {

@@ -1,6 +1,6 @@
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormErrorSummary, FormSubmit, type FormErrors } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormErrorSummary, FormSubmit, type FormErrors } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
 import { useState } from 'react';
 
 export default function FormSignUp() {

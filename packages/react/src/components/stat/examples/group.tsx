@@ -1,4 +1,4 @@
-import { Stat, StatDelta, StatGroup, StatLabel, StatValue } from '@snitt/react/stat';
+import { Stat, StatDelta, StatGroup, StatLabel, StatValue } from '@snitt-ui/react/stat';
 
 export default function StatGroupExample() {
   return (

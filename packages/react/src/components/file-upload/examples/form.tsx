@@ -1,8 +1,8 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { Field, FieldLabel } from '@snitt/react/field';
-import { FileUploader } from '@snitt/react/file-upload';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { FileUploader } from '@snitt-ui/react/file-upload';
 import { useState } from 'react';
 
 export default function FileUploadInForm() {

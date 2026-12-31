@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Slider } from '@snitt/react/slider';
+import { Button } from '@snitt-ui/react/button';
+import { Slider } from '@snitt-ui/react/slider';
 import { useRef, useState, type ReactNode } from 'react';
 
 /**

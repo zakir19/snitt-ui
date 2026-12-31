@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt/react/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt-ui/react/tabs';
 
 export default function TabsVertical() {
   return (

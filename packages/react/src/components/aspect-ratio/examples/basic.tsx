@@ -1,4 +1,4 @@
-import { AspectRatio } from '@snitt/react/aspect-ratio';
+import { AspectRatio } from '@snitt-ui/react/aspect-ratio';
 
 export default function AspectRatioBasic() {
   return (

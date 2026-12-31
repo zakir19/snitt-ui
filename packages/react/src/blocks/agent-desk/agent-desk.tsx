@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Autonomy, levelOf, type AutonomyValue } from '@snitt/react/autonomy';
-import { DecisionDeck, type Verdict } from '@snitt/react/decision-deck';
-import { UndoTrail } from '@snitt/react/undo-trail';
+import { Autonomy, levelOf, type AutonomyValue } from '@snitt-ui/react/autonomy';
+import { DecisionDeck, type Verdict } from '@snitt-ui/react/decision-deck';
+import { UndoTrail } from '@snitt-ui/react/undo-trail';
 import { actions, earlier, questions } from './desk.ts';
 
 const start: AutonomyValue = { alone: ['read'], ask: ['reply', 'refund', 'order', 'price'], never: ['delete'] };

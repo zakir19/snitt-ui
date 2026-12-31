@@ -1,4 +1,4 @@
-import { Source, Sources, SourcesList, SourcesTrigger, type SourceData } from '@snitt/react/sources';
+import { Source, Sources, SourcesList, SourcesTrigger, type SourceData } from '@snitt-ui/react/sources';
 
 const sources: SourceData[] = [
   { sourceId: 'a', title: 'Returns and exchanges', url: 'https://nordlund.example/help/returns' },

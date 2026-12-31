@@ -1,19 +1,19 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Button } from '@snitt/react/button';
-import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt/react/choice-card';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@snitt/react/input-group';
-import { useLocale } from '@snitt/react/locale-provider';
-import { numberFormat } from '@snitt/react/lib/intl';
-import { NumberField } from '@snitt/react/number-field';
-import { Stepper, StepperContent, StepperItem, StepperList, StepperTitle, StepperTrigger } from '@snitt/react/stepper';
-import { StatusIcon } from '@snitt/react/status-icon';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Button } from '@snitt-ui/react/button';
+import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt-ui/react/choice-card';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@snitt-ui/react/input-group';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { numberFormat } from '@snitt-ui/react/lib/intl';
+import { NumberField } from '@snitt-ui/react/number-field';
+import { Stepper, StepperContent, StepperItem, StepperList, StepperTitle, StepperTrigger } from '@snitt-ui/react/stepper';
+import { StatusIcon } from '@snitt-ui/react/status-icon';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import { ShopPreview, type Part, type Shop } from './preview.tsx';
 
 const STEPS = ['Shop', 'Look', 'Product', 'Delivery'];

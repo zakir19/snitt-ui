@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt/react/choice-card';
+import { Button } from '@snitt-ui/react/button';
+import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt-ui/react/choice-card';
 import { useState, type FormEvent } from 'react';
 
 export default function ChoiceCardForm() {

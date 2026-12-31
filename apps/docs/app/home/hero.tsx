@@ -1,9 +1,9 @@
 import { ChevronRightIcon, HouseIcon } from 'lucide-react';
 import { useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Avatar } from '@snitt/react/avatar';
-import { cn } from '@snitt/react/lib/utils';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { createTheme, themeColors } from '@snitt/react/theme';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { cn } from '@snitt-ui/react/lib/utils';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { createTheme, themeColors } from '@snitt-ui/react/theme';
 import { DEFAULT_DIALS } from '../lib/theme-dials.ts';
 import { ColourPicker } from './colour.tsx';
 import { Desk } from './desk.tsx';

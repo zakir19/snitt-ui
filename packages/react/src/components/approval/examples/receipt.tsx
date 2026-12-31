@@ -1,4 +1,4 @@
-import { Approval } from '@snitt/react/approval';
+import { Approval } from '@snitt-ui/react/approval';
 
 export default function ApprovalReceipt() {
   return (

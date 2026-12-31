@@ -1,5 +1,5 @@
-import { Avatar } from '@snitt/react/avatar';
-import { Message, MessageAvatar, MessageContent, MessageGroup } from '@snitt/react/message';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Message, MessageAvatar, MessageContent, MessageGroup } from '@snitt-ui/react/message';
 
 export default function MessageGroupExample() {
   return (

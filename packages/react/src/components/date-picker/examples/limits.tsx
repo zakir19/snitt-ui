@@ -1,8 +1,8 @@
-import { Button } from '@snitt/react/button';
-import { DatePicker } from '@snitt/react/date-picker';
-import { Field, FieldDescription, FieldError, FieldLabel } from '@snitt/react/field';
-import { Form } from '@snitt/react/form';
-import { dayOfWeek } from '@snitt/react/lib/dates';
+import { Button } from '@snitt-ui/react/button';
+import { DatePicker } from '@snitt-ui/react/date-picker';
+import { Field, FieldDescription, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { Form } from '@snitt-ui/react/form';
+import { dayOfWeek } from '@snitt-ui/react/lib/dates';
 
 const weekend = (day: string) => dayOfWeek(day, 'sv-SE') > 4;
 

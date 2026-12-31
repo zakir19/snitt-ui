@@ -1,6 +1,6 @@
-import { Button } from '@snitt/react/button';
-import { Field, FieldError, FieldLabel } from '@snitt/react/field';
-import { MentionInput, parseMentions } from '@snitt/react/mention-input';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { MentionInput, parseMentions } from '@snitt-ui/react/mention-input';
 import { useState } from 'react';
 
 const staff = [

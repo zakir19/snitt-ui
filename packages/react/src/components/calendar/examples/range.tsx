@@ -1,4 +1,4 @@
-import { Calendar } from '@snitt/react/calendar';
+import { Calendar } from '@snitt-ui/react/calendar';
 
 export default function CalendarRange() {
   return (

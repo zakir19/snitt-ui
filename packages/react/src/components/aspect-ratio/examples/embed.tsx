@@ -1,4 +1,4 @@
-import { AspectRatio } from '@snitt/react/aspect-ratio';
+import { AspectRatio } from '@snitt-ui/react/aspect-ratio';
 
 // A frame stands in for a map service. It brings its own colours, as a real one does.
 const map = `<body style="margin:0;background:whitesmoke">

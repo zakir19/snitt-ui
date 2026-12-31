@@ -1,4 +1,4 @@
-import { Carousel, CarouselContent, CarouselDots, CarouselItem } from '@snitt/react/carousel';
+import { Carousel, CarouselContent, CarouselDots, CarouselItem } from '@snitt-ui/react/carousel';
 
 const offers = ['Free delivery over 500 kr', 'Returns are open for 60 days', 'Winter boots are back in stock'];
 

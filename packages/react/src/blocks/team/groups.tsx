@@ -2,16 +2,16 @@
 
 import { PlusIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@snitt/react/accordion';
-import { Avatar, AvatarGroup, AvatarGroupCount } from '@snitt/react/avatar';
-import { Button } from '@snitt/react/button';
-import { Checkbox } from '@snitt/react/checkbox';
-import { Dialog, DialogBody, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@snitt/react/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit, type FormErrors } from '@snitt/react/form';
-import { useListMotion } from '@snitt/react/hooks/use-list-motion';
-import { Input } from '@snitt/react/input';
-import { NumberTicker } from '@snitt/react/number-ticker';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@snitt-ui/react/accordion';
+import { Avatar, AvatarGroup, AvatarGroupCount } from '@snitt-ui/react/avatar';
+import { Button } from '@snitt-ui/react/button';
+import { Checkbox } from '@snitt-ui/react/checkbox';
+import { Dialog, DialogBody, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@snitt-ui/react/dialog';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit, type FormErrors } from '@snitt-ui/react/form';
+import { useListMotion } from '@snitt-ui/react/hooks/use-list-motion';
+import { Input } from '@snitt-ui/react/input';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
 import type { Group, Member } from './data.ts';
 
 export interface GroupsProps {

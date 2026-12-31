@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { cn } from '@snitt/react/lib/utils';
+import { cn } from '@snitt-ui/react/lib/utils';
 import { Head } from './head.tsx';
 import { Later } from './later.tsx';
 import { Pattern, Plates } from './offcut.tsx';

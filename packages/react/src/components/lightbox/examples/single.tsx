@@ -1,4 +1,4 @@
-import { Lightbox, LightboxContent, LightboxTrigger } from '@snitt/react/lightbox';
+import { Lightbox, LightboxContent, LightboxTrigger } from '@snitt-ui/react/lightbox';
 
 /** Stands in for a photo, so the example works without any files. */
 function photo([sky, sun, far, near]: string[], width: number, height: number) {

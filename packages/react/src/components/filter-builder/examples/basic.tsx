@@ -1,6 +1,6 @@
 'use client';
 
-import { emptyFilter, FilterBuilder, matchesFilter, type FilterField, type FilterGroup } from '@snitt/react/filter-builder';
+import { emptyFilter, FilterBuilder, matchesFilter, type FilterField, type FilterGroup } from '@snitt-ui/react/filter-builder';
 import { useState } from 'react';
 
 const fields: FilterField[] = [

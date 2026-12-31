@@ -7,7 +7,7 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from '@snitt/react/attachment';
+} from '@snitt-ui/react/attachment';
 
 export default function AttachmentParts() {
   return (

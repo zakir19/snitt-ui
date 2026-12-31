@@ -1,4 +1,4 @@
-import { Badge, BadgeDot } from '@snitt/react/badge';
+import { Badge, BadgeDot } from '@snitt-ui/react/badge';
 import { CheckIcon, ClockIcon } from 'lucide-react';
 
 export default function BadgeStatuses() {

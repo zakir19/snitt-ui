@@ -2,7 +2,7 @@
 
 import { FileTextIcon, MailIcon, PrinterIcon, RotateCcwIcon, TruckIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Command, CommandEmpty, CommandInput, CommandList, type CommandEntry } from '@snitt/react/command';
+import { Command, CommandEmpty, CommandInput, CommandList, type CommandEntry } from '@snitt-ui/react/command';
 
 const commands: CommandEntry[] = [
   { value: 'invoice', label: 'Create invoice', group: 'Order 1042', icon: <FileTextIcon /> },

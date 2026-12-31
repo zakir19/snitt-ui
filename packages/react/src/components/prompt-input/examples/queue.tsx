@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { PromptInput, PromptInputSubmit, PromptInputTextarea, PromptInputToolbar } from '@snitt/react/prompt-input';
+import { Button } from '@snitt-ui/react/button';
+import { PromptInput, PromptInputSubmit, PromptInputTextarea, PromptInputToolbar } from '@snitt-ui/react/prompt-input';
 
 export default function PromptInputQueue() {
   const [running, setRunning] = useState(true);

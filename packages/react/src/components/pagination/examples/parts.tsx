@@ -4,7 +4,7 @@ import {
   PaginationItem,
   PaginationNext,
   PaginationPrevious,
-} from '@snitt/react/pagination';
+} from '@snitt-ui/react/pagination';
 
 export default function PaginationParts() {
   return (

@@ -1,4 +1,4 @@
-import { Marquee, MarqueeItem } from '@snitt/react/marquee';
+import { Marquee, MarqueeItem } from '@snitt-ui/react/marquee';
 
 const reviews = [
   { who: 'Maja', text: 'Dry after six hours of rain' },

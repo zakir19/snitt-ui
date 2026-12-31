@@ -1,4 +1,4 @@
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import { setSpeed, SPEEDS, useSpeed, type Speed } from '../lib/slow-motion.ts';
 
 const NAMES: Record<Speed, string> = { 1: 'Normal', 0.25: 'Slow', 0.1: 'Slowest' };

@@ -1,5 +1,5 @@
-import { Field, FieldError, FieldLabel } from '@snitt/react/field';
-import { InputOTP } from '@snitt/react/input-otp';
+import { Field, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { InputOTP } from '@snitt-ui/react/input-otp';
 import { useState } from 'react';
 
 export default function InputOTPVerify() {

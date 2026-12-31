@@ -1,4 +1,4 @@
-import { createTheme, DEFAULT_THEME, themeToCss, type ThemeOptions } from '@snitt/react/theme';
+import { createTheme, DEFAULT_THEME, themeToCss, type ThemeOptions } from '@snitt-ui/react/theme';
 import { useSyncExternalStore } from 'react';
 import { CSS_KEY, ELEMENT } from './dials-script.ts';
 

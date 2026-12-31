@@ -10,7 +10,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from '@snitt/react/sidebar';
+} from '@snitt-ui/react/sidebar';
 import { ArchiveIcon, FileTextIcon, InboxIcon, TruckIcon } from 'lucide-react';
 import { useState } from 'react';
 

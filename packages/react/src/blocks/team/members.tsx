@@ -12,18 +12,18 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@snitt/react/alert-dialog';
-import { Avatar } from '@snitt/react/avatar';
-import { Badge } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@snitt/react/dropdown-menu';
-import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt/react/empty';
-import { useListMotion } from '@snitt/react/hooks/use-list-motion';
-import { dateFormat, relativeTimeFormat } from '@snitt/react/lib/intl';
-import { useLocale } from '@snitt/react/locale-provider';
-import { SearchField } from '@snitt/react/search-field';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt/react/select';
-import { toast } from '@snitt/react/toast';
+} from '@snitt-ui/react/alert-dialog';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Badge } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@snitt-ui/react/dropdown-menu';
+import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt-ui/react/empty';
+import { useListMotion } from '@snitt-ui/react/hooks/use-list-motion';
+import { dateFormat, relativeTimeFormat } from '@snitt-ui/react/lib/intl';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { SearchField } from '@snitt-ui/react/search-field';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt-ui/react/select';
+import { toast } from '@snitt-ui/react/toast';
 import { GIVEN, ROLES, TODAY, YOU, type Member, type Role } from './data.ts';
 
 const FILTERS = [{ value: 'all', label: 'All roles' }, ...ROLES.map(({ value, label }) => ({ value, label }))];

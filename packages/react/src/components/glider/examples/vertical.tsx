@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Glider } from '@snitt/react/glider';
+import { Glider } from '@snitt-ui/react/glider';
 
 const SECTIONS = ['Profile', 'Notifications', 'Shipping zones', 'Taxes and invoices'];
 

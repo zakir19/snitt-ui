@@ -1,5 +1,5 @@
-import { DateRangePicker } from '@snitt/react/date-picker';
-import { Field, FieldLabel } from '@snitt/react/field';
+import { DateRangePicker } from '@snitt-ui/react/date-picker';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
 
 export default function ShopHoliday() {
   return (

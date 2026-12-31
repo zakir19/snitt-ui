@@ -1,4 +1,4 @@
-import { CompareSlider, CompareSliderAfter, CompareSliderBefore } from '@snitt/react/compare-slider';
+import { CompareSlider, CompareSliderAfter, CompareSliderBefore } from '@snitt-ui/react/compare-slider';
 
 // A drawing stands in for a photo here. Use two <img> elements of the same size.
 function Jacket({ label, className }: { label: string; className: string }) {

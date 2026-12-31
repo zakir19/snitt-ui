@@ -1,4 +1,4 @@
-import { Plan } from '@snitt/react/plan';
+import { Plan } from '@snitt-ui/react/plan';
 
 export default function PlanNested() {
   return (

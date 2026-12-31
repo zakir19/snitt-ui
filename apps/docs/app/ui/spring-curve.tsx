@@ -1,4 +1,4 @@
-import { restTime, springAt, type SpringSettings } from '@snitt/react/lib/motion';
+import { restTime, springAt, type SpringSettings } from '@snitt-ui/react/lib/motion';
 
 const WIDTH = 240;
 const HEIGHT = 120;

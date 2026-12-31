@@ -1,4 +1,4 @@
-import { Timer, TimerDisplay, TimerReset, TimerSegments, TimerToggle } from '@snitt/react/countdown';
+import { Timer, TimerDisplay, TimerReset, TimerSegments, TimerToggle } from '@snitt-ui/react/countdown';
 
 export default function PackingTimer() {
   return (

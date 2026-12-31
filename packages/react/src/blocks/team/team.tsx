@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Tabs, TabsContent, TabsCount, TabsList, TabsTrigger } from '@snitt/react/tabs';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { toast, Toaster } from '@snitt/react/toast';
+import { Tabs, TabsContent, TabsCount, TabsList, TabsTrigger } from '@snitt-ui/react/tabs';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { toast, Toaster } from '@snitt-ui/react/toast';
 import { GROUPS, INVITES, MEMBERS, TODAY, YOU, type Invite, type Role } from './data.ts';
 import { Groups } from './groups.tsx';
 import { InviteDialog } from './invite.tsx';

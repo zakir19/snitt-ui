@@ -1,4 +1,4 @@
-import { Prose } from '@snitt/react/prose';
+import { Prose } from '@snitt-ui/react/prose';
 
 export default function ProseSizes() {
   return (

@@ -1,4 +1,4 @@
-import { Carousel, CarouselContent, CarouselItem, CarouselThumbnails } from '@snitt/react/carousel';
+import { Carousel, CarouselContent, CarouselItem, CarouselThumbnails } from '@snitt-ui/react/carousel';
 
 const views = [
   { name: 'Front', fill: 'bg-primary text-primary-foreground' },

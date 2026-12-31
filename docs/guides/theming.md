@@ -7,7 +7,7 @@ order: 3
 ## From one colour
 
 ```ts
-import { createTheme, themeToCss } from '@snitt/react/theme';
+import { createTheme, themeToCss } from '@snitt-ui/react/theme';
 
 const css = themeToCss(createTheme({ brand: '#0f766e', radius: 6 }));
 ```
@@ -28,7 +28,7 @@ A light yellow and a dark navy need different treatment, so the engine does not 
 ## One part of the page
 
 ```tsx
-import { Theme } from '@snitt/react/theme-provider';
+import { Theme } from '@snitt-ui/react/theme-provider';
 
 <Theme brand="#b45309" density="compact">
   <Invoice />
@@ -85,4 +85,4 @@ Every part has a `data-slot`, so you can also reach it from CSS:
 
 ## Coming from shadcn/ui
 
-Token names are the same. Paste your existing theme after `snitt.css`, or leave out `@snitt/theme` when you copy components, and they take on your colours. Tokens your theme does not have, such as `success`, are worked out from the ones it does. If your page is as white as your cards, blocks on it are a light grey, so they can still be seen.
+Token names are the same. Paste your existing theme after `snitt.css`, or leave out `@snitt-ui/theme` when you copy components, and they take on your colours. Tokens your theme does not have, such as `success`, are worked out from the ones it does. If your page is as white as your cards, blocks on it are a light grey, so they can still be seen.

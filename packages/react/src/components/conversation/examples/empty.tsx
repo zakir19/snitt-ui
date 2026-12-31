@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Conversation, ConversationContent, ConversationEmpty } from '@snitt/react/conversation';
-import { Message, MessageContent } from '@snitt/react/message';
-import { Suggestion, Suggestions } from '@snitt/react/suggestions';
+import { Conversation, ConversationContent, ConversationEmpty } from '@snitt-ui/react/conversation';
+import { Message, MessageContent } from '@snitt-ui/react/message';
+import { Suggestion, Suggestions } from '@snitt-ui/react/suggestions';
 
 export default function ConversationEmptyExample() {
   const [question, setQuestion] = useState<string>();

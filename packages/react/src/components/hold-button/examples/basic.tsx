@@ -2,7 +2,7 @@
 
 import { Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
-import { HoldButton } from '@snitt/react/hold-button';
+import { HoldButton } from '@snitt-ui/react/hold-button';
 
 export default function HoldButtonBasic() {
   const [count, setCount] = useState(0);

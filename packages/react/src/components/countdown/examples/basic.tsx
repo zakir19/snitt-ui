@@ -1,4 +1,4 @@
-import { Countdown } from '@snitt/react/countdown';
+import { Countdown } from '@snitt-ui/react/countdown';
 import { useState } from 'react';
 
 export default function SaleEnds() {

@@ -1,7 +1,7 @@
 'use client';
 
-import { DecisionDeck } from '@snitt/react/decision-deck';
-import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt/react/description-list';
+import { DecisionDeck } from '@snitt-ui/react/decision-deck';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt-ui/react/description-list';
 
 const items = [
   {

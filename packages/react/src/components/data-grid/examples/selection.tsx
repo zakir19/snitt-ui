@@ -1,5 +1,5 @@
-import { ActionBarButton } from '@snitt/react/action-bar';
-import { DataGrid, dataGridColumns } from '@snitt/react/data-grid';
+import { ActionBarButton } from '@snitt-ui/react/action-bar';
+import { DataGrid, dataGridColumns } from '@snitt-ui/react/data-grid';
 import { useState } from 'react';
 
 interface Invoice {

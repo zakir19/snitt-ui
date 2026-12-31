@@ -1,4 +1,4 @@
-import { Highlight } from '@snitt/react/highlight';
+import { Highlight } from '@snitt-ui/react/highlight';
 
 export default function HighlightWords() {
   return (

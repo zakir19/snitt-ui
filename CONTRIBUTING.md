@@ -8,7 +8,7 @@ You need Node 22.18 or later and pnpm 10.
 
 ```sh
 pnpm install
-pnpm --filter @snitt/react exec playwright install chromium
+pnpm --filter @snitt-ui/react exec playwright install chromium
 pnpm workbench
 ```
 
@@ -39,7 +39,7 @@ Fixing a bug starts with a test that fails.
 
 Pieces are the easiest way in. A piece is one file with one idea, and we would love to have yours.
 
-1. Look through the [gallery](https://snitt.example/pieces) first. A piece needs an idea nobody could have guessed from another one. A new colour or direction is a prop.
+1. Look through the [gallery](https://snitt-ui.vercel.app/pieces) first. A piece needs an idea nobody could have guessed from another one. A new colour or direction is a prop.
 2. Read [`packages/pieces/AGENTS.md`](packages/pieces/AGENTS.md). It is short.
 3. Run `pnpm pieces` and leave it running. Start with `pnpm piece new text/ink-drop`, which writes the two files.
 4. `pnpm piece film text/ink-drop` shows how it moves, frame by frame. `pnpm piece check text/ink-drop` tries it with a keyboard, without scripts, with less motion, on a small phone, off screen and in high contrast.
@@ -60,6 +60,6 @@ New dependencies are rare. Each one has to earn its place in [a decision record]
 2. `pnpm verify` runs everything.
 3. `pnpm build` writes the package, the registry and the website. The registry keeps every earlier version. Never remove one: updating copied code depends on them.
 4. `node tools/check-site.mjs --release` refuses a site that still has a made-up address. `node tools/set-address.mjs` sets the real one everywhere.
-5. `pnpm -r publish` sends every package with a new version to npm. Use pnpm, not npm: only pnpm swaps in the exports for the built files. Publish `@snitt/tailwind` and the registry together, because copied code needs both.
+5. `pnpm -r publish` sends every package with a new version to npm. Use pnpm, not npm: only pnpm swaps in the exports for the built files. Publish `@snitt-ui/tailwind` and the registry together, because copied code needs both.
 
 Once the packages exist on npm, move this to CI with trusted publishing, so no token exists that can be stolen.

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sortable, SortableItem } from '@snitt/react/sortable';
+import { Sortable, SortableItem } from '@snitt-ui/react/sortable';
 
 export default function SortableHorizontal() {
   const [order, setOrder] = useState(['Order', 'Customer', 'Total', 'Status', 'Date']);

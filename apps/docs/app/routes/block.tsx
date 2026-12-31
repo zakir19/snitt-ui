@@ -1,9 +1,9 @@
 import { MonitorIcon, SmartphoneIcon, TabletIcon } from 'lucide-react';
 import { useState } from 'react';
 import { data, Link } from 'react-router';
-import { CodeBlock, CodeBlockTabs } from '@snitt/react/code-block';
-import { LinkButton } from '@snitt/react/button';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { CodeBlock, CodeBlockTabs } from '@snitt-ui/react/code-block';
+import { LinkButton } from '@snitt-ui/react/button';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import type { Route } from './+types/block.ts';
 import { getBlock, getCatalog } from '../lib/data.server.ts';
 import { pageMeta } from '../lib/meta.ts';
@@ -62,7 +62,7 @@ export default function BlockPage({ loaderData }: Route.ComponentProps) {
           <h2 id="code" className="text-2xl font-semibold tracking-tight">
             Take it
           </h2>
-          <CodeBlock code={`npx shadcn@latest add @snitt/block-${block.name}`} />
+          <CodeBlock code={`npx shadcn@latest add @snitt-ui/block-${block.name}`} />
           {block.files.length > 1 ? (
             <CodeBlockTabs label="Files" items={block.files.map((file) => ({ value: file.name, label: file.name, code: file.code, lines: file.lines, maxLines: 40 }))} />
           ) : (

@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Tour, TourTrigger } from '@snitt/react/tour';
+import { Button } from '@snitt-ui/react/button';
+import { Tour, TourTrigger } from '@snitt-ui/react/tour';
 import { useRef } from 'react';
 
 export default function TourWelcome() {

@@ -1,4 +1,4 @@
-import { TableOfContents } from '@snitt/react/table-of-contents';
+import { TableOfContents } from '@snitt-ui/react/table-of-contents';
 
 const headings = [
   { id: 'care-washing', title: 'Washing' },

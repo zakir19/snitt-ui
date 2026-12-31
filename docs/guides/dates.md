@@ -30,7 +30,7 @@ A JavaScript `Date` is a moment, not a day. `new Date('2026-06-10')` is midnight
 ## Helpers
 
 ```ts
-import { addDays, daysBetween, formatDay, today } from '@snitt/react/lib/dates';
+import { addDays, daysBetween, formatDay, today } from '@snitt-ui/react/lib/dates';
 
 addDays('2026-12-31', 1); // '2027-01-01'
 daysBetween('2026-06-10', '2026-06-18'); // 8

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { Markdown } from '@snitt/react/markdown';
+import { Button } from '@snitt-ui/react/button';
+import { Markdown } from '@snitt-ui/react/markdown';
 
 const reply = `The **three late orders** wait for the same jacket. See the [delivery note](https://supplier.example/note/88).
 

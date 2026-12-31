@@ -1,4 +1,4 @@
-import { Avatar, AvatarImage } from '@snitt/react/avatar';
+import { Avatar, AvatarImage } from '@snitt-ui/react/avatar';
 
 const portrait = (skin: string, back: string) =>
   `data:image/svg+xml,${encodeURIComponent(

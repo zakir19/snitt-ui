@@ -1,5 +1,5 @@
-import { Avatar } from '@snitt/react/avatar';
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@snitt/react/item';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@snitt-ui/react/item';
 import { ChevronRightIcon } from 'lucide-react';
 
 const staff = [

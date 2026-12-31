@@ -1,4 +1,4 @@
-import { DonutGraph } from '@snitt/react/chart';
+import { DonutGraph } from '@snitt-ui/react/chart';
 
 const stock = [
   { category: 'Jackets', units: 1240 },

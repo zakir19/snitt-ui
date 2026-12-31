@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
-import { MentionInput } from '@snitt/react/mention-input';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
+import { MentionInput } from '@snitt-ui/react/mention-input';
 
 const customers = [
   { id: 'c1', label: 'Elin Sjöberg', description: 'elin@sjoberg.example' },

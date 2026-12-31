@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { prefersReducedMotion } from '@snitt/react/lib/motion';
+import { prefersReducedMotion } from '@snitt-ui/react/lib/motion';
 
 /** Something the hand does: finds a control, goes there and presses it. */
 export interface Move {

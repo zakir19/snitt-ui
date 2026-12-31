@@ -1,4 +1,4 @@
-import { Markdown } from '@snitt/react/markdown';
+import { Markdown } from '@snitt-ui/react/markdown';
 
 const untrusted = `A review from a stranger:
 

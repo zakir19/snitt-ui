@@ -1,4 +1,4 @@
-import { Spinner } from '@snitt/react/spinner';
+import { Spinner } from '@snitt-ui/react/spinner';
 
 export default function SpinnerSizes() {
   return (

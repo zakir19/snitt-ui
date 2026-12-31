@@ -1,4 +1,4 @@
-import { Heatmap } from '@snitt/react/heatmap';
+import { Heatmap } from '@snitt-ui/react/heatmap';
 
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const hours = ['09', '11', '13', '15', '17'];

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   createPopoverHandle,
   Popover,
@@ -8,7 +8,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from '@snitt/react/popover';
+} from '@snitt-ui/react/popover';
 
 const people = {
   Maja: { name: 'Maja Lindqvist', role: 'Store manager. Works Monday to Thursday.', orders: 'Handles returns and refunds.' },

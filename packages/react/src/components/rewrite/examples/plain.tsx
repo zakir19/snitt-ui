@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { RewriteText } from '@snitt/react/rewrite';
+import { Button } from '@snitt-ui/react/button';
+import { RewriteText } from '@snitt-ui/react/rewrite';
 import { useState } from 'react';
 
 const texts = [

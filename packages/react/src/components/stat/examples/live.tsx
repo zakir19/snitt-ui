@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Stat, StatDelta, StatLabel, StatValue } from '@snitt/react/stat';
+import { Button } from '@snitt-ui/react/button';
+import { Stat, StatDelta, StatLabel, StatValue } from '@snitt-ui/react/stat';
 import { useState } from 'react';
 
 const days = [

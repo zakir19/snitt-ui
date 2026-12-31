@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   Dialog,
   DialogBody,
@@ -8,9 +8,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@snitt/react/dialog';
-import { Field, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
+} from '@snitt-ui/react/dialog';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
 
 export default function DialogControlled() {
   const [open, setOpen] = useState(false);

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { Input } from '@snitt/react/input';
-import { Suggestion, Suggestions } from '@snitt/react/suggestions';
+import { Input } from '@snitt-ui/react/input';
+import { Suggestion, Suggestions } from '@snitt-ui/react/suggestions';
 
 export default function SuggestionsFill() {
   const [text, setText] = useState('');

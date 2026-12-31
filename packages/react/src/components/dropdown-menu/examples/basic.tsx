@@ -1,12 +1,12 @@
 import { CopyIcon, PencilIcon, PrinterIcon, Trash2Icon } from 'lucide-react';
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@snitt/react/dropdown-menu';
+} from '@snitt-ui/react/dropdown-menu';
 
 export default function DropdownMenuBasic() {
   return (

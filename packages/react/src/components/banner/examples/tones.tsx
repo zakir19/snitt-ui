@@ -1,4 +1,4 @@
-import { Banner, BannerContent } from '@snitt/react/banner';
+import { Banner, BannerContent } from '@snitt-ui/react/banner';
 
 const TONES = [
   ['neutral', 'You are viewing a draft of the shop.'],

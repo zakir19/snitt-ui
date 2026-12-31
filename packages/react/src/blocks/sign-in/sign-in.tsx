@@ -2,15 +2,15 @@
 
 import { useRef, useState } from 'react';
 import { KeyRoundIcon, MailIcon, MountainIcon } from 'lucide-react';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Button } from '@snitt/react/button';
-import { Checkbox } from '@snitt/react/checkbox';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit, type FormErrors } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { Link } from '@snitt/react/link';
-import { PasswordField } from '@snitt/react/password-field';
-import { toast, Toaster } from '@snitt/react/toast';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Button } from '@snitt-ui/react/button';
+import { Checkbox } from '@snitt-ui/react/checkbox';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit, type FormErrors } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { Link } from '@snitt-ui/react/link';
+import { PasswordField } from '@snitt-ui/react/password-field';
+import { toast, Toaster } from '@snitt-ui/react/toast';
 
 /** Stands in for your own sign-in. It accepts anything with eight characters. */
 const signIn = (password: string): Promise<boolean> => new Promise((resolve) => setTimeout(() => resolve(password.length >= 8), 900));

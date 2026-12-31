@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TransferList, type TransferItem } from '@snitt/react/transfer-list';
+import { TransferList, type TransferItem } from '@snitt-ui/react/transfer-list';
 
 const staff: TransferItem[] = [
   { value: 'maja', label: 'Maja Lindqvist' },

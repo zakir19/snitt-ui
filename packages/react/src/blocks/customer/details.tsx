@@ -1,11 +1,11 @@
 'use client';
 
-import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt/react/description-list';
-import { Editable, EditableActions, EditableArea, EditableError, EditableInput, EditablePreview, EditableTrigger } from '@snitt/react/editable';
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
-import { Switch } from '@snitt/react/switch';
-import { TagsInput } from '@snitt/react/tags-input';
-import { toast } from '@snitt/react/toast';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt-ui/react/description-list';
+import { Editable, EditableActions, EditableArea, EditableError, EditableInput, EditablePreview, EditableTrigger } from '@snitt-ui/react/editable';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
+import { Switch } from '@snitt-ui/react/switch';
+import { TagsInput } from '@snitt-ui/react/tags-input';
+import { toast } from '@snitt-ui/react/toast';
 import { tagIdeas } from './data.ts';
 
 export interface Contact {

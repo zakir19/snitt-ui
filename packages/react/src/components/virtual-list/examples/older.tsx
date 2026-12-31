@@ -1,4 +1,4 @@
-import { VirtualList } from '@snitt/react/virtual-list';
+import { VirtualList } from '@snitt-ui/react/virtual-list';
 import { useCallback, useEffect, useState } from 'react';
 
 const notes = ['Counted the winter range', 'Ordered more ski wax', 'Moved the down vests to the front', 'Sent the catalogue to print'];

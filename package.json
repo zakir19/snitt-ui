@@ -21,8 +21,8 @@
     "check:home": "node tools/check-home.mjs",
     "lint": "node tools/lint.mjs --links && node tools/lint.mjs --block && node tools/build-styles.mjs --check && node tools/pieces.mjs lint && oxlint",
     "typecheck": "pnpm -r run typecheck",
-    "test:unit": "pnpm --filter @snitt/react exec vitest run --project node && pnpm --filter @snitt/cli test",
-    "test:browser": "pnpm --filter @snitt/react exec vitest run --project browser",
+    "test:unit": "pnpm --filter @snitt-ui/react exec vitest run --project node && pnpm --filter @snitt-ui/cli test",
+    "test:browser": "pnpm --filter @snitt-ui/react exec vitest run --project browser",
     "build:styles": "node tools/build-styles.mjs",
     "build": "node packages/react/build.mjs && publint packages/react && publint packages/tailwind && pnpm --filter docs build && node tools/check-site.mjs",
     "verify": "pnpm lint && pnpm typecheck && pnpm test:unit && pnpm test:browser && pnpm build"

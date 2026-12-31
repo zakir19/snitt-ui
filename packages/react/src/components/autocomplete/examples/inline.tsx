@@ -7,8 +7,8 @@ import {
   AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
-} from '@snitt/react/autocomplete';
-import { Field, FieldLabel } from '@snitt/react/field';
+} from '@snitt-ui/react/autocomplete';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
 
 const domains = ['nordlund.example', 'fjallsport.example', 'vildmarken.example'];
 

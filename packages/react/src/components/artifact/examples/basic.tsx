@@ -1,4 +1,4 @@
-import { Artifact } from '@snitt/react/artifact';
+import { Artifact } from '@snitt-ui/react/artifact';
 
 const page = `<style>
   body { margin: 0; padding: 24px; font: 15px/1.5 system-ui, sans-serif; }

@@ -1,7 +1,7 @@
 'use client';
 
-import { Artifact, ArtifactLayout } from '@snitt/react/artifact';
-import { Button } from '@snitt/react/button';
+import { Artifact, ArtifactLayout } from '@snitt-ui/react/artifact';
+import { Button } from '@snitt-ui/react/button';
 import { useState } from 'react';
 
 const versions = [

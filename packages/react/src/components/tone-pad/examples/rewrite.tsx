@@ -1,7 +1,7 @@
 'use client';
 
-import { RewriteText } from '@snitt/react/rewrite';
-import { TonePad, type ToneValue } from '@snitt/react/tone-pad';
+import { RewriteText } from '@snitt-ui/react/rewrite';
+import { TonePad, type ToneValue } from '@snitt-ui/react/tone-pad';
 import { useState } from 'react';
 
 // Your model writes these. Here they are ready, so you can feel the pad.

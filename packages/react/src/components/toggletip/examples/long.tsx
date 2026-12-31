@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Toggletip, ToggletipContent, ToggletipTrigger } from '@snitt/react/toggletip';
+import { Button } from '@snitt-ui/react/button';
+import { Toggletip, ToggletipContent, ToggletipTrigger } from '@snitt-ui/react/toggletip';
 
 export default function ToggletipLong() {
   return (

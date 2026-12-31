@@ -1,6 +1,6 @@
-import { Field, FieldLabel } from '@snitt/react/field';
-import { LocaleProvider } from '@snitt/react/locale-provider';
-import { TimeField } from '@snitt/react/time-field';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { LocaleProvider } from '@snitt-ui/react/locale-provider';
+import { TimeField } from '@snitt-ui/react/time-field';
 
 export default function Clocks() {
   return (

@@ -2,20 +2,20 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode, type SyntheticEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Button } from '@snitt/react/button';
-import { Calendar } from '@snitt/react/calendar';
-import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt/react/choice-card';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { announce, prepareAnnouncer } from '@snitt/react/lib/announce';
-import { formatDay } from '@snitt/react/lib/dates';
-import { travel } from '@snitt/react/lib/motion';
-import { useLocale } from '@snitt/react/locale-provider';
-import { StatusIcon } from '@snitt/react/status-icon';
-import { TextMorph } from '@snitt/react/text-morph';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Button } from '@snitt-ui/react/button';
+import { Calendar } from '@snitt-ui/react/calendar';
+import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt-ui/react/choice-card';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { announce, prepareAnnouncer } from '@snitt-ui/react/lib/announce';
+import { formatDay } from '@snitt-ui/react/lib/dates';
+import { travel } from '@snitt-ui/react/lib/motion';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { StatusIcon } from '@snitt-ui/react/status-icon';
+import { TextMorph } from '@snitt-ui/react/text-morph';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 
 const SERVICES = [
   { id: 'jacket', name: 'Jacket fitting', minutes: 30, price: 'Free', who: 'Noor Haddad' },

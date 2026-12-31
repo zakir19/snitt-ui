@@ -1,6 +1,6 @@
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
-import { Button } from '@snitt/react/button';
-import { ButtonGroup, ButtonGroupText } from '@snitt/react/button-group';
+import { Button } from '@snitt-ui/react/button';
+import { ButtonGroup, ButtonGroupText } from '@snitt-ui/react/button-group';
 
 export default function ButtonGroupNested() {
   return (

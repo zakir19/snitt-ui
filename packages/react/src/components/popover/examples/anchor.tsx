@@ -1,4 +1,4 @@
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   Popover,
   PopoverAnchor,
@@ -6,7 +6,7 @@ import {
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
-} from '@snitt/react/popover';
+} from '@snitt-ui/react/popover';
 
 export default function PopoverAnchored() {
   return (

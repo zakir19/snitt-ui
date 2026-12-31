@@ -50,7 +50,7 @@ export async function status({ cwd, registry, print }) {
     print(`${row.name.padEnd(width)}  ${state}${row.isEdited ? ', edited by you' : ''}`);
   }
   const waiting = rows.filter((row) => row.isOutdated && !row.problem).length;
-  print(waiting ? `\n${waiting} can be upgraded. Run: npx @snitt/cli upgrade` : '\nEverything is up to date.');
+  print(waiting ? `\n${waiting} can be upgraded. Run: npx @snitt-ui/cli upgrade` : '\nEverything is up to date.');
   return 0;
 }
 
@@ -89,11 +89,11 @@ export async function upgrade({ cwd, registry, print, names, dryRun }) {
 
     for (const dependency of row.source.dependencies ?? []) packages.add(dependency);
     for (const dependency of row.source.registryDependencies ?? []) {
-      const name = dependency.replace(/^@snitt\//, '');
+      const name = dependency.replace(/^@snitt-ui\//, '');
       if (!present.has(name) && name !== 'core') missing.add(dependency);
     }
     // A component can be split into more files later on.
-    if (filesOf(row.source).some((file) => !present.has(file.name))) missing.add(`@snitt/${row.item}`);
+    if (filesOf(row.source).some((file) => !present.has(file.name))) missing.add(`@snitt-ui/${row.item}`);
   }
 
   if (missing.size) print(`\nNow also needed: npx shadcn@latest add ${[...missing].join(' ')}`);

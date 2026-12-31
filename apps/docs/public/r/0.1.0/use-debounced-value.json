@@ -10,7 +10,7 @@
     {
       "path": "registry/snitt/hooks/use-debounced-value.ts",
       "type": "registry:hook",
-      "content": "'use client';\n// snitt use-debounced-value 0.1.0 c9da658753. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { useEffect, useState } from 'react';\n\n/** The value once it has stopped changing for `delay` milliseconds. */\nexport function useDebouncedValue<T>(value: T, delay = 250): T {\n  const [settled, setSettled] = useState(value);\n  useEffect(() => {\n    const timer = setTimeout(() => setSettled(() => value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n  return settled;\n}\n"
+      "content": "'use client';\n// snitt use-debounced-value 0.1.0 c9da658753. Keep this line: `npx @snitt-ui/cli upgrade` reads it.\n\nimport { useEffect, useState } from 'react';\n\n/** The value once it has stopped changing for `delay` milliseconds. */\nexport function useDebouncedValue<T>(value: T, delay = 250): T {\n  const [settled, setSettled] = useState(value);\n  useEffect(() => {\n    const timer = setTimeout(() => setSettled(() => value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n  return settled;\n}\n"
     }
   ],
   "meta": {

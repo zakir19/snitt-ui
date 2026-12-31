@@ -1,8 +1,8 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { Checkbox } from '@snitt/react/checkbox';
-import { Field, FieldError, FieldLabel } from '@snitt/react/field';
+import { Button } from '@snitt-ui/react/button';
+import { Checkbox } from '@snitt-ui/react/checkbox';
+import { Field, FieldError, FieldLabel } from '@snitt-ui/react/field';
 import { Form } from '@base-ui/react/form';
 import { useState } from 'react';
 

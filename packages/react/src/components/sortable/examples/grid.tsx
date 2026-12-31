@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sortable, SortableItem, SortableMenu } from '@snitt/react/sortable';
+import { Sortable, SortableItem, SortableMenu } from '@snitt-ui/react/sortable';
 
 const categories = ['Jackets', 'Trousers', 'Boots', 'Base layers', 'Hats', 'Gloves', 'Packs', 'Tents'];
 

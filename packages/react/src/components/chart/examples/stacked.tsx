@@ -1,4 +1,4 @@
-import { AreaGraph, BarGraph } from '@snitt/react/chart';
+import { AreaGraph, BarGraph } from '@snitt-ui/react/chart';
 
 const visits = [
   { week: '2026-05-04', search: 4200, direct: 2100, email: 900 },

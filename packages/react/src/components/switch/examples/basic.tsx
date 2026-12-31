@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Switch } from '@snitt/react/switch';
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Switch } from '@snitt-ui/react/switch';
 
 export default function SwitchBasic() {
   return (

@@ -1,4 +1,4 @@
-import { ShimmerText } from '@snitt/react/shimmer-text';
+import { ShimmerText } from '@snitt-ui/react/shimmer-text';
 
 export default function Basic() {
   return (

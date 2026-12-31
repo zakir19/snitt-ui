@@ -2,11 +2,11 @@
 
 import { BookmarkPlusIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { Field, FieldError, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit, type FormErrors } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@snitt/react/popover';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit, type FormErrors } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@snitt-ui/react/popover';
 
 /** Keeps the search and filters on screen as a tab of their own. */
 export function SaveView({ taken, onSave }: { taken: string[]; onSave: (name: string) => void }) {

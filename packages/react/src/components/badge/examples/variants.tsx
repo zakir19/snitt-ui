@@ -1,4 +1,4 @@
-import { Badge } from '@snitt/react/badge';
+import { Badge } from '@snitt-ui/react/badge';
 
 const tones = ['neutral', 'primary', 'success', 'warning', 'info', 'destructive'] as const;
 const names = { neutral: 'Draft', primary: 'New', success: 'Paid', warning: 'Low stock', info: 'Preorder', destructive: 'Overdue' };

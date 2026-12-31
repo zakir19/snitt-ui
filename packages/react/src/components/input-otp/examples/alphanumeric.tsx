@@ -1,5 +1,5 @@
-import { Field, FieldLabel } from '@snitt/react/field';
-import { InputOTP } from '@snitt/react/input-otp';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { InputOTP } from '@snitt-ui/react/input-otp';
 
 export default function InputOTPAlphanumeric() {
   return (

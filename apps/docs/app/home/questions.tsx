@@ -1,7 +1,7 @@
 import { ArrowUpRightIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@snitt/react/accordion';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@snitt-ui/react/accordion';
 
 const QUESTIONS: { ask: string; answer: ReactNode }[] = [
   { ask: 'What does it cost?', answer: 'Nothing. All of it is MIT, and there is no paid tier. Use it at work, change it, sell what you build with it.' },

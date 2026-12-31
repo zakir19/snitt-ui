@@ -1,4 +1,4 @@
-import { EmojiPicker, EmojiPickerFooter, EmojiPickerList, type Emoji } from '@snitt/react/emoji-picker';
+import { EmojiPicker, EmojiPickerFooter, EmojiPickerList, type Emoji } from '@snitt-ui/react/emoji-picker';
 
 const reactions: Emoji[] = [
   { emoji: '👍', name: 'agreed', group: 'Team reactions', tones: true },

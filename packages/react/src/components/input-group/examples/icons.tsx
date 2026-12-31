@@ -1,4 +1,4 @@
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@snitt/react/input-group';
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@snitt-ui/react/input-group';
 import { CopyIcon, MailIcon, PackageIcon } from 'lucide-react';
 
 export default function InputGroupIcons() {

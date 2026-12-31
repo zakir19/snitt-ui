@@ -1,4 +1,4 @@
-import { ScrollProgress } from '@snitt/react/scroll-progress';
+import { ScrollProgress } from '@snitt-ui/react/scroll-progress';
 
 const chapters = [
   { id: 'trip-pack', title: 'What to pack' },

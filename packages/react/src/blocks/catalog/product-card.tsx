@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Badge } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
-import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from '@snitt/react/popover';
+import { Badge } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
+import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from '@snitt-ui/react/popover';
 import { colourOf, ONE_SIZE, type Product } from './data.ts';
 import { Garment } from './garment.tsx';
 

@@ -1,4 +1,4 @@
-import { VirtualList } from '@snitt/react/virtual-list';
+import { VirtualList } from '@snitt-ui/react/virtual-list';
 
 const first = ['Maja', 'Aksel', 'Noor', 'Jonas', 'Elin', 'Omar', 'Sara', 'Liv'];
 const last = ['Lindqvist', 'Berg', 'Haddad', 'Ek', 'Sjöberg', 'Nilsson', 'Holm'];

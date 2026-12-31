@@ -1,4 +1,4 @@
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   FloatingPanel,
   FloatingPanelArrange,
@@ -9,7 +9,7 @@ import {
   FloatingPanelMinimize,
   FloatingPanelTitle,
   FloatingPanelTrigger,
-} from '@snitt/react/floating-panel';
+} from '@snitt-ui/react/floating-panel';
 
 export default function FloatingPanelBasic() {
   return (

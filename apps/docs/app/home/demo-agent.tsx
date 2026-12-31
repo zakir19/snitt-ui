@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Approval, ApprovalActions, ApprovalDetails, type ApprovalDecision } from '@snitt/react/approval';
-import { Button } from '@snitt/react/button';
-import { Message, MessageContent } from '@snitt/react/message';
-import { ToolCallGroup, type ToolPart } from '@snitt/react/tool-call';
+import { Approval, ApprovalActions, ApprovalDetails, type ApprovalDecision } from '@snitt-ui/react/approval';
+import { Button } from '@snitt-ui/react/button';
+import { Message, MessageContent } from '@snitt-ui/react/message';
+import { ToolCallGroup, type ToolPart } from '@snitt-ui/react/tool-call';
 
 const STEPS = [
   { name: 'findOrder', title: 'Find order', input: { order: 'NL-1042' }, output: { customer: 'Maja Lindqvist' }, duration: 640 },

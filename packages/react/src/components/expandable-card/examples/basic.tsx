@@ -7,7 +7,7 @@ import {
   ExpandableCardMedia,
   ExpandableCardTitle,
   ExpandableCardTrigger,
-} from '@snitt/react/expandable-card';
+} from '@snitt-ui/react/expandable-card';
 
 /** Stands in for a product photo, so the example works without any files. */
 function photo(sky: string, far: string, near: string) {

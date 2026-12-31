@@ -1,6 +1,6 @@
 # Working on pieces
 
-Pieces are Snitt's second collection: more than a thousand animated styles, each a single file with nothing to install beside React. `@snitt/react` is the quiet, accessible set you build a product with. Pieces are where people come for something they have not seen before. The rules in the main `AGENTS.md` about writing, languages and accessibility hold here too. Its rules about looks do not: a piece may loop, glow or fill the screen when that is its idea.
+Pieces are Snitt's second collection: more than a thousand animated styles, each a single file with nothing to install beside React. `@snitt-ui/react` is the quiet, accessible set you build a product with. Pieces are where people come for something they have not seen before. The rules in the main `AGENTS.md` about writing, languages and accessibility hold here too. Its rules about looks do not: a piece may loop, glow or fill the screen when that is its idea.
 
 ## What makes it a piece
 

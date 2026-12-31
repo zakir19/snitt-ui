@@ -1,4 +1,4 @@
-import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt/react/choice-card';
+import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt-ui/react/choice-card';
 
 export default function ChoiceCardMultiple() {
   return (

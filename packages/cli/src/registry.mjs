@@ -1,6 +1,6 @@
 import { readStamp, UserError } from './project.mjs';
 
-export const DEFAULT_REGISTRY = 'https://snitt.example/r';
+export const DEFAULT_REGISTRY = 'https://snitt-ui.vercel.app/r';
 
 /** Reads items from the registry. Each one is fetched once. */
 export function createRegistry(base) {

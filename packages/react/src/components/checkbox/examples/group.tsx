@@ -1,5 +1,5 @@
-import { Checkbox, CheckboxGroup } from '@snitt/react/checkbox';
-import { Field, FieldLabel, FieldLegend, FieldSet } from '@snitt/react/field';
+import { Checkbox, CheckboxGroup } from '@snitt-ui/react/checkbox';
+import { Field, FieldLabel, FieldLegend, FieldSet } from '@snitt-ui/react/field';
 
 export default function CheckboxGroupExample() {
   return (

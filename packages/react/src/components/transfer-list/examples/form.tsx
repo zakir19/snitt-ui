@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { TransferList, type TransferItem } from '@snitt/react/transfer-list';
+import { Button } from '@snitt-ui/react/button';
+import { TransferList, type TransferItem } from '@snitt-ui/react/transfer-list';
 
 const products: TransferItem[] = [
   { value: 'shell', label: 'Shell jacket' },

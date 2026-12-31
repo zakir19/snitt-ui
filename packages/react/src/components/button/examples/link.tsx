@@ -1,5 +1,5 @@
 import { ArrowUpRightIcon } from 'lucide-react';
-import { LinkButton } from '@snitt/react/button';
+import { LinkButton } from '@snitt-ui/react/button';
 
 export default function ButtonAsLink() {
   return (

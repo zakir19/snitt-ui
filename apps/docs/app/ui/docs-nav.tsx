@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
-import { Glider } from '@snitt/react/glider';
-import { cn } from '@snitt/react/lib/utils';
+import { Glider } from '@snitt-ui/react/glider';
+import { cn } from '@snitt-ui/react/lib/utils';
 import type { SiteData } from '../routes/site.tsx';
 
 function Group({ title, items, pathname }: { title: string; items: { to: string; title: string }[]; pathname: string }) {

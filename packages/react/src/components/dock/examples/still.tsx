@@ -1,4 +1,4 @@
-import { Dock, DockItem } from '@snitt/react/dock';
+import { Dock, DockItem } from '@snitt-ui/react/dock';
 import { BoldIcon, ItalicIcon, LinkIcon, ListIcon } from 'lucide-react';
 
 export default function DockStill() {

@@ -1,4 +1,4 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt/react/select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt-ui/react/select';
 
 const times = Array.from({ length: 33 }, (_, index) => {
   const minutes = 8 * 60 + index * 15;

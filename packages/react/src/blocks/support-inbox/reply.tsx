@@ -1,10 +1,10 @@
 'use client';
 
 import { useLayoutEffect, useRef, type RefObject } from 'react';
-import { Button } from '@snitt/react/button';
-import { Kbd } from '@snitt/react/kbd';
-import { WorkingText } from '@snitt/react/working-text';
-import { Textarea } from '@snitt/react/textarea';
+import { Button } from '@snitt-ui/react/button';
+import { Kbd } from '@snitt-ui/react/kbd';
+import { WorkingText } from '@snitt-ui/react/working-text';
+import { Textarea } from '@snitt-ui/react/textarea';
 import type { Draft } from './data.ts';
 
 export interface ReplyState {

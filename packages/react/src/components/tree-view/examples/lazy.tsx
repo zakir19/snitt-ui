@@ -1,4 +1,4 @@
-import { TreeView, type TreeNode } from '@snitt/react/tree-view';
+import { TreeView, type TreeNode } from '@snitt-ui/react/tree-view';
 
 const regions: TreeNode[] = [
   { id: 'se', label: 'Sweden', hasChildren: true },

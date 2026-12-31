@@ -16,13 +16,13 @@
     "class-variance-authority@^0.7.1"
   ],
   "registryDependencies": [
-    "@snitt/core"
+    "@snitt-ui/core"
   ],
   "files": [
     {
       "path": "registry/snitt/ui/input.tsx",
       "type": "registry:ui",
-      "content": "'use client';\n// snitt input 0.1.0 5644483d89. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { Input as InputPrimitive } from '@base-ui/react/input';\nimport { cva } from 'class-variance-authority';\nimport { cn } from '@/registry/snitt/lib/utils';\n\nexport type InputSize = 'sm' | 'default' | 'lg';\n\n// 16px text on touch screens: iOS zooms the page when a smaller field gets focus.\nconst inputVariants = cva(\n  'sn-well w-full min-w-0 text-sm placeholder:text-muted-foreground pointer-coarse:text-base',\n  {\n    variants: {\n      size: {\n        sm: 'h-8 rounded-md px-2.5',\n        default: 'h-9 px-3',\n        lg: 'h-11 px-3.5 text-base',\n      } satisfies Record<InputSize, string>,\n    },\n    defaultVariants: { size: 'default' },\n  },\n);\n\nexport interface InputProps extends Omit<InputPrimitive.Props, 'className' | 'size'> {\n  /**\n   * Height of the field. Match it to the buttons on the same row.\n   * @default 'default'\n   */\n  size?: InputSize;\n  className?: string;\n}\n\n/** A single line of text. Inside a `Field` it gets its label, hint and error by itself. */\nfunction Input({ size, className, ...props }: InputProps) {\n  return <InputPrimitive data-slot=\"input\" className={cn(inputVariants({ size }), className)} {...props} />;\n}\n\nexport { Input, inputVariants };\n"
+      "content": "'use client';\n// snitt input 0.1.0 5644483d89. Keep this line: `npx @snitt-ui/cli upgrade` reads it.\n\nimport { Input as InputPrimitive } from '@base-ui/react/input';\nimport { cva } from 'class-variance-authority';\nimport { cn } from '@/registry/snitt/lib/utils';\n\nexport type InputSize = 'sm' | 'default' | 'lg';\n\n// 16px text on touch screens: iOS zooms the page when a smaller field gets focus.\nconst inputVariants = cva(\n  'sn-well w-full min-w-0 text-sm placeholder:text-muted-foreground pointer-coarse:text-base',\n  {\n    variants: {\n      size: {\n        sm: 'h-8 rounded-md px-2.5',\n        default: 'h-9 px-3',\n        lg: 'h-11 px-3.5 text-base',\n      } satisfies Record<InputSize, string>,\n    },\n    defaultVariants: { size: 'default' },\n  },\n);\n\nexport interface InputProps extends Omit<InputPrimitive.Props, 'className' | 'size'> {\n  /**\n   * Height of the field. Match it to the buttons on the same row.\n   * @default 'default'\n   */\n  size?: InputSize;\n  className?: string;\n}\n\n/** A single line of text. Inside a `Field` it gets its label, hint and error by itself. */\nfunction Input({ size, className, ...props }: InputProps) {\n  return <InputPrimitive data-slot=\"input\" className={cn(inputVariants({ size }), className)} {...props} />;\n}\n\nexport { Input, inputVariants };\n"
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { Switch } from '@snitt/react/switch';
+import { Switch } from '@snitt-ui/react/switch';
 
 export default function SwitchStates() {
   return (

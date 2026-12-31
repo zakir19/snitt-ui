@@ -1,7 +1,7 @@
 import './tailwind.css';
 import './home.css';
 import { useEffect } from 'react';
-import { SkipLink } from '@snitt/react/visually-hidden';
+import { SkipLink } from '@snitt-ui/react/visually-hidden';
 import { Checked } from './checked.tsx';
 import { End } from './end.tsx';
 import { Hero } from './hero.tsx';

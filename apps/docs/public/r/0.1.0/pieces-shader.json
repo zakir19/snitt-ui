@@ -5,10 +5,10 @@
   "title": "Pieces kit: shader",
   "description": "Runs a fragment shader. Browsers allow about sixteen WebGL contexts on a page and drop the oldest after that, so all shaders share one: each draws in turn and copies its picture to a canvas of its own. A page can hold as many as you like.",
   "registryDependencies": [
-    "@snitt/pieces-color",
-    "@snitt/pieces-live",
-    "@snitt/pieces-pointer",
-    "@snitt/pieces-spring"
+    "@snitt-ui/pieces-color",
+    "@snitt-ui/pieces-live",
+    "@snitt-ui/pieces-pointer",
+    "@snitt-ui/pieces-spring"
   ],
   "files": [
     {

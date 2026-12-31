@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { FileUpload, FileUploadList, FileUploadTrigger, type FileUploadTools } from '@snitt/react/file-upload';
+import { Button } from '@snitt-ui/react/button';
+import { FileUpload, FileUploadList, FileUploadTrigger, type FileUploadTools } from '@snitt-ui/react/file-upload';
 import { useState } from 'react';
 
 /** Stands in for your request. */

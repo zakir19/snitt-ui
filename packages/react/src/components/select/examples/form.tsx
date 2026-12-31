@@ -2,9 +2,9 @@
 
 import { Form } from '@base-ui/react/form';
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt/react/select';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt-ui/react/select';
 
 const reasons = [
   { value: null, label: 'No reason' },

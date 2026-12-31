@@ -1,4 +1,4 @@
-import { NumberField } from '@snitt/react/number-field';
+import { NumberField } from '@snitt-ui/react/number-field';
 
 export default function NumberFieldSizes() {
   return (

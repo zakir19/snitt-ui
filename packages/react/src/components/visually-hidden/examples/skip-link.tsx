@@ -1,4 +1,4 @@
-import { SkipLink } from '@snitt/react/visually-hidden';
+import { SkipLink } from '@snitt-ui/react/visually-hidden';
 
 export default function SkipLinkExample() {
   return (

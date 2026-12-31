@@ -1,5 +1,5 @@
-import { DatePickerButton, DateRangePickerButton } from '@snitt/react/date-picker';
-import { Field, FieldLabel } from '@snitt/react/field';
+import { DatePickerButton, DateRangePickerButton } from '@snitt-ui/react/date-picker';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
 
 export default function InvoiceDates() {
   return (

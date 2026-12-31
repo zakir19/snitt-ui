@@ -1,6 +1,6 @@
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormErrorSummary, FormSubmit, type StandardSchema } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormErrorSummary, FormSubmit, type StandardSchema } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
 import { useState } from 'react';
 
 interface Invoice {

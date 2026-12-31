@@ -1,6 +1,6 @@
-import { Badge } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
-import { OverflowList, OverflowListCount, OverflowListItem } from '@snitt/react/overflow-list';
+import { Badge } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
+import { OverflowList, OverflowListCount, OverflowListItem } from '@snitt-ui/react/overflow-list';
 
 const tags = ['Waterproof', 'Recycled', 'New for 2027', 'Lightweight', 'Unisex', 'Made in Sweden', 'Repairable'];
 

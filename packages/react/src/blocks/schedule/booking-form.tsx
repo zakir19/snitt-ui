@@ -2,16 +2,16 @@
 
 import { useRef, useState } from 'react';
 import { CircleAlertIcon } from 'lucide-react';
-import { Button } from '@snitt/react/button';
-import { DatePicker } from '@snitt/react/date-picker';
-import { DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@snitt/react/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@snitt/react/field';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { dateFormat } from '@snitt/react/lib/intl';
-import { useLocale } from '@snitt/react/locale-provider';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { Button } from '@snitt-ui/react/button';
+import { DatePicker } from '@snitt-ui/react/date-picker';
+import { DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@snitt-ui/react/dialog';
+import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@snitt-ui/react/field';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { dateFormat } from '@snitt-ui/react/lib/intl';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import { NOW, staff, type Booking } from './data.ts';
 
 const LENGTHS = [

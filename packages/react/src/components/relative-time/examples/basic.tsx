@@ -1,4 +1,4 @@
-import { RelativeTime } from '@snitt/react/relative-time';
+import { RelativeTime } from '@snitt-ui/react/relative-time';
 import { useState } from 'react';
 
 export default function LastSaved() {

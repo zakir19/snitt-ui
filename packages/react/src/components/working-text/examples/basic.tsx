@@ -1,4 +1,4 @@
-import { WorkingText } from '@snitt/react/working-text';
+import { WorkingText } from '@snitt-ui/react/working-text';
 
 export default function WorkingTextBasic() {
   return (

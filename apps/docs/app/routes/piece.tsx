@@ -1,11 +1,11 @@
 import { MoonIcon, PilcrowRightIcon, RotateCcwIcon, SmartphoneIcon, SunIcon } from 'lucide-react';
 import { useState } from 'react';
 import { data, Link } from 'react-router';
-import { Button } from '@snitt/react/button';
-import { CodeBlock } from '@snitt/react/code-block';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt/react/tabs';
-import { useTheme } from '@snitt/react/theme-provider';
-import { cn } from '@snitt/react/lib/utils';
+import { Button } from '@snitt-ui/react/button';
+import { CodeBlock } from '@snitt-ui/react/code-block';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt-ui/react/tabs';
+import { useTheme } from '@snitt-ui/react/theme-provider';
+import { cn } from '@snitt-ui/react/lib/utils';
 import type { Route } from './+types/piece.ts';
 import { getPiece, getPieces } from '../lib/data.server.ts';
 import { pageMeta } from '../lib/meta.ts';

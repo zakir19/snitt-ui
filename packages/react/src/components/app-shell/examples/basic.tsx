@@ -1,5 +1,5 @@
-import { AppShell, AppShellAside, AppShellFooter, AppShellHeader, AppShellMain, AppShellSidebar, AppShellTrigger } from '@snitt/react/app-shell';
-import { Button } from '@snitt/react/button';
+import { AppShell, AppShellAside, AppShellFooter, AppShellHeader, AppShellMain, AppShellSidebar, AppShellTrigger } from '@snitt-ui/react/app-shell';
+import { Button } from '@snitt-ui/react/button';
 import {
   SidebarContent,
   SidebarGroup,
@@ -7,7 +7,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from '@snitt/react/sidebar';
+} from '@snitt-ui/react/sidebar';
 import { ChartColumnIcon, HouseIcon, InboxIcon, MountainIcon, SettingsIcon, ShirtIcon, UsersIcon } from 'lucide-react';
 import { useState } from 'react';
 

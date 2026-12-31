@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
-import { TagsInput } from '@snitt/react/tags-input';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
+import { TagsInput } from '@snitt-ui/react/tags-input';
 
 export default function BasicTagsInput() {
   return (

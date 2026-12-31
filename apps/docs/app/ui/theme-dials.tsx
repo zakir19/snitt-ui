@@ -1,8 +1,8 @@
-import { toHex, parseColor } from '@snitt/react/theme';
-import { Button } from '@snitt/react/button';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { Slider } from '@snitt/react/slider';
-import { cn } from '@snitt/react/lib/utils';
+import { toHex, parseColor } from '@snitt-ui/react/theme';
+import { Button } from '@snitt-ui/react/button';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { Slider } from '@snitt-ui/react/slider';
+import { cn } from '@snitt-ui/react/lib/utils';
 import { CheckIcon } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
 import { DEFAULT_DIALS, resetDials, setDials, useDials, type Dials } from '../lib/theme-dials.ts';

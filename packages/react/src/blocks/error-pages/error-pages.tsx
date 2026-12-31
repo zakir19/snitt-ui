@@ -2,11 +2,11 @@
 
 import { useEffect, useState, type MouseEvent } from 'react';
 import { MountainIcon } from 'lucide-react';
-import { Button, LinkButton } from '@snitt/react/button';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { Swap } from '@snitt/react/swap';
-import { announce, prepareAnnouncer } from '@snitt/react/lib/announce';
-import { cn } from '@snitt/react/lib/utils';
+import { Button, LinkButton } from '@snitt-ui/react/button';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { Swap } from '@snitt-ui/react/swap';
+import { announce, prepareAnnouncer } from '@snitt-ui/react/lib/announce';
+import { cn } from '@snitt-ui/react/lib/utils';
 import { Drawing, type Scene } from './drawing.tsx';
 
 interface Page {

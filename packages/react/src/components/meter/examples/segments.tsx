@@ -1,4 +1,4 @@
-import { Meter, MeterLabel, MeterValue } from '@snitt/react/meter';
+import { Meter, MeterLabel, MeterValue } from '@snitt-ui/react/meter';
 
 export default function MeterSegments() {
   return (

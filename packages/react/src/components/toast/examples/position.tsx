@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { toast, Toaster, type ToastPosition } from '@snitt/react/toast';
+import { Button } from '@snitt-ui/react/button';
+import { toast, Toaster, type ToastPosition } from '@snitt-ui/react/toast';
 import { useState } from 'react';
 
 const POSITIONS: { value: ToastPosition; label: string }[] = [

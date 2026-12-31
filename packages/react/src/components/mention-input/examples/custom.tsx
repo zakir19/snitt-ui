@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { MentionHighlights, MentionList, useMentionInput } from '@snitt/react/mention-input';
+import { Button } from '@snitt-ui/react/button';
+import { MentionHighlights, MentionList, useMentionInput } from '@snitt-ui/react/mention-input';
 import { AtSignIcon } from 'lucide-react';
 
 const staff = [

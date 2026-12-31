@@ -1,4 +1,4 @@
-import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt/react/choice-card';
+import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt-ui/react/choice-card';
 
 const plans = [
   { id: 'stall', name: 'Market stall', text: 'One till and 100 products.', price: '0 kr' },

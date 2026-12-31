@@ -1,6 +1,6 @@
-import { Button } from '@snitt/react/button';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@snitt/react/collapsible';
-import { TextMorph } from '@snitt/react/text-morph';
+import { Button } from '@snitt-ui/react/button';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@snitt-ui/react/collapsible';
+import { TextMorph } from '@snitt-ui/react/text-morph';
 import { useState } from 'react';
 
 export default function CollapsibleShowMore() {

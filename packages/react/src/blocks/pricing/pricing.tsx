@@ -2,17 +2,17 @@
 
 import { useState } from 'react';
 import { CheckIcon, MinusIcon } from 'lucide-react';
-import { Badge } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
-import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@snitt/react/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { Glider } from '@snitt/react/glider';
-import { Input } from '@snitt/react/input';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { RadioGroup, RadioGroupItem } from '@snitt/react/radio-group';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt/react/table';
+import { Badge } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
+import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@snitt-ui/react/dialog';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { Glider } from '@snitt-ui/react/glider';
+import { Input } from '@snitt-ui/react/input';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { RadioGroup, RadioGroupItem } from '@snitt-ui/react/radio-group';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt-ui/react/table';
 
 type Billing = 'month' | 'year';
 

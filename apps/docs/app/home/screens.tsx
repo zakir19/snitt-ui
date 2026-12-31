@@ -1,9 +1,9 @@
 import { ArrowUpRightIcon, GlobeIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { useInView } from '@snitt/react/hooks/use-in-view';
-import { useMediaQuery } from '@snitt/react/hooks/use-media-query';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { useInView } from '@snitt-ui/react/hooks/use-in-view';
+import { useMediaQuery } from '@snitt-ui/react/hooks/use-media-query';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import { BlockPreview, type PreviewWidth } from '../ui/block-preview.tsx';
 import { Head } from './head.tsx';
 import type { HomeProps } from './page.tsx';

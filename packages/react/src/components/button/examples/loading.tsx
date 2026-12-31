@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 
 export default function ButtonLoading() {
   const [saving, setSaving] = useState(false);

@@ -1,7 +1,7 @@
 'use client';
 
-import { Checkbox, CheckboxGroup } from '@snitt/react/checkbox';
-import { Field, FieldLabel } from '@snitt/react/field';
+import { Checkbox, CheckboxGroup } from '@snitt-ui/react/checkbox';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
 import { useState } from 'react';
 
 const orders = [

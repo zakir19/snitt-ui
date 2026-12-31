@@ -3,9 +3,9 @@
  * only needs to know which step is at work, what it has printed and what it is
  * waiting for.
  */
-import type { DiffDecision } from '@snitt/react/diff-view';
-import type { PlanStep } from '@snitt/react/plan';
-import type { ToolPart } from '@snitt/react/tool-call';
+import type { DiffDecision } from '@snitt-ui/react/diff-view';
+import type { PlanStep } from '@snitt-ui/react/plan';
+import type { ToolPart } from '@snitt-ui/react/tool-call';
 
 /** How often the run moves on, in milliseconds. */
 export const TICK = 50;

@@ -1,4 +1,4 @@
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@snitt/react/resizable';
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@snitt-ui/react/resizable';
 
 const folders = ['Inbox', 'Returns', 'Suppliers', 'Sent'];
 

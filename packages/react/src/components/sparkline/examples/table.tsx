@@ -1,5 +1,5 @@
-import { Sparkline } from '@snitt/react/sparkline';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt/react/table';
+import { Sparkline } from '@snitt-ui/react/sparkline';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt-ui/react/table';
 
 const products = [
   { name: 'Fjäll shell jacket', sold: 71, trend: [40, 44, 52, 49, 61, 66, 71] },

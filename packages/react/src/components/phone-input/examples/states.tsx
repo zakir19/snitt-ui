@@ -1,5 +1,5 @@
-import { Field, FieldError, FieldLabel } from '@snitt/react/field';
-import { PhoneInput } from '@snitt/react/phone-input';
+import { Field, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { PhoneInput } from '@snitt-ui/react/phone-input';
 
 export default function PhoneInputStates() {
   return (

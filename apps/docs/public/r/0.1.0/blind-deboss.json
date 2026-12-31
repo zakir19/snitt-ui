@@ -9,11 +9,11 @@
     "backgrounds"
   ],
   "registryDependencies": [
-    "@snitt/pieces-hold",
-    "@snitt/pieces-live",
-    "@snitt/pieces-shader",
-    "@snitt/pieces-spring",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-hold",
+    "@snitt-ui/pieces-live",
+    "@snitt-ui/pieces-shader",
+    "@snitt-ui/pieces-spring",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

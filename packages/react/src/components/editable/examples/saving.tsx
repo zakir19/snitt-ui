@@ -1,6 +1,6 @@
 'use client';
 
-import { Editable } from '@snitt/react/editable';
+import { Editable } from '@snitt-ui/react/editable';
 import { useState } from 'react';
 
 /** Stands in for your request. It refuses a name that is already taken. */

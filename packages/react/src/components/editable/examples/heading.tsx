@@ -1,6 +1,6 @@
 'use client';
 
-import { Editable } from '@snitt/react/editable';
+import { Editable } from '@snitt-ui/react/editable';
 
 export default function HeadingEditable() {
   return (

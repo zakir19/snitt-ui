@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { BarGraph } from '@snitt/react/chart';
-import { LocaleProvider } from '@snitt/react/locale-provider';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { BarGraph } from '@snitt-ui/react/chart';
+import { LocaleProvider } from '@snitt-ui/react/locale-provider';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 
 const WEEKS = ['2026-05-04', '2026-05-11', '2026-05-18', '2026-05-25', '2026-06-01', '2026-06-08'];
 const visits = {

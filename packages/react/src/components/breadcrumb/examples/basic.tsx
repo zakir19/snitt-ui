@@ -5,7 +5,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@snitt/react/breadcrumb';
+} from '@snitt-ui/react/breadcrumb';
 
 export default function BreadcrumbBasic() {
   return (

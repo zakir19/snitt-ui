@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Checkbox } from '@snitt/react/checkbox';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit, type FormErrors } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
+import { Checkbox } from '@snitt-ui/react/checkbox';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit, type FormErrors } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
 
 const TAKEN = 'This address already has an account. Sign in instead.';
 

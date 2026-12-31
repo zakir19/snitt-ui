@@ -1,4 +1,4 @@
-import { Kbd } from '@snitt/react/kbd';
+import { Kbd } from '@snitt-ui/react/kbd';
 
 export default function KbdBasic() {
   return (

@@ -11,20 +11,20 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@snitt/react/alert-dialog';
-import { Avatar } from '@snitt/react/avatar';
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@snitt/react/breadcrumb';
-import { Button, ButtonIcon } from '@snitt/react/button';
-import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@snitt/react/dialog';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@snitt/react/dropdown-menu';
-import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyTitle } from '@snitt/react/empty';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { Stat, StatGroup, StatLabel, StatValue } from '@snitt/react/stat';
-import { TextMorph } from '@snitt/react/text-morph';
-import { Textarea } from '@snitt/react/textarea';
-import { toast, Toaster } from '@snitt/react/toast';
+} from '@snitt-ui/react/alert-dialog';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@snitt-ui/react/breadcrumb';
+import { Button, ButtonIcon } from '@snitt-ui/react/button';
+import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@snitt-ui/react/dialog';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@snitt-ui/react/dropdown-menu';
+import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyTitle } from '@snitt-ui/react/empty';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { Stat, StatGroup, StatLabel, StatValue } from '@snitt-ui/react/stat';
+import { TextMorph } from '@snitt-ui/react/text-morph';
+import { Textarea } from '@snitt-ui/react/textarea';
+import { toast, Toaster } from '@snitt-ui/react/toast';
 import { history, NOW, orders, starting, totalOf, type Entry } from './data.ts';
 import { Details, type Contact } from './details.tsx';
 import { History } from './history.tsx';

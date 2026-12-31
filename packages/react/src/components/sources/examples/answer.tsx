@@ -1,4 +1,4 @@
-import { InlineCitation, type SourceData } from '@snitt/react/sources';
+import { InlineCitation, type SourceData } from '@snitt-ui/react/sources';
 
 const returns: SourceData = {
   sourceId: 'returns',

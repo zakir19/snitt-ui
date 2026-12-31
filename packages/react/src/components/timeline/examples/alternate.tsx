@@ -5,7 +5,7 @@ import {
   TimelineMarker,
   TimelineTime,
   TimelineTitle,
-} from '@snitt/react/timeline';
+} from '@snitt-ui/react/timeline';
 
 const years = [
   { year: '1998', title: 'A shop in Lund', text: 'Two rooms, one sewing machine and a queue for repairs.' },

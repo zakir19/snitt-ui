@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Suggestion, Suggestions } from '@snitt/react/suggestions';
+import { Suggestion, Suggestions } from '@snitt-ui/react/suggestions';
 
 export default function SuggestionsList() {
   const [asked, setAsked] = useState<string>();

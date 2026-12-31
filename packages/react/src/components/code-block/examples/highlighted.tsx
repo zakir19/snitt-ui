@@ -1,4 +1,4 @@
-import { CodeBlock, type CodeToken } from '@snitt/react/code-block';
+import { CodeBlock, type CodeToken } from '@snitt-ui/react/code-block';
 
 // What Shiki returns with createCssVariablesTheme(): one list per line, each
 // piece with the colour variable of its kind. Run it on the server.

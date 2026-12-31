@@ -2,10 +2,10 @@
 
 import { useRef, useState } from 'react';
 import { PlusIcon } from 'lucide-react';
-import { Button, ButtonIcon } from '@snitt/react/button';
-import { Calendar } from '@snitt/react/calendar';
-import { Checkbox, CheckboxGroup } from '@snitt/react/checkbox';
-import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt/react/description-list';
+import { Button, ButtonIcon } from '@snitt-ui/react/button';
+import { Calendar } from '@snitt-ui/react/calendar';
+import { Checkbox, CheckboxGroup } from '@snitt-ui/react/checkbox';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt-ui/react/description-list';
 import {
   Dialog,
   DialogBody,
@@ -15,13 +15,13 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@snitt/react/dialog';
-import { EventCalendar, type CalendarEvent } from '@snitt/react/event-calendar';
-import { Field, FieldLabel } from '@snitt/react/field';
-import { addDays, formatDay, startOfWeek } from '@snitt/react/lib/dates';
-import { useLocale } from '@snitt/react/locale-provider';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { toast, Toaster } from '@snitt/react/toast';
+} from '@snitt-ui/react/dialog';
+import { EventCalendar, type CalendarEvent } from '@snitt-ui/react/event-calendar';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { addDays, formatDay, startOfWeek } from '@snitt-ui/react/lib/dates';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { toast, Toaster } from '@snitt-ui/react/toast';
 import { BookingForm, clashes, useTime, type Draft } from './booking-form.tsx';
 import { NOW, bookings, staff, type Booking } from './data.ts';
 

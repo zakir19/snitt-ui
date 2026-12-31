@@ -2,7 +2,7 @@
 
 import { PackageIcon, ReceiptIcon, UserPlusIcon } from 'lucide-react';
 import { useState } from 'react';
-import { SpeedDial, SpeedDialContent, SpeedDialItem, SpeedDialTrigger } from '@snitt/react/speed-dial';
+import { SpeedDial, SpeedDialContent, SpeedDialItem, SpeedDialTrigger } from '@snitt-ui/react/speed-dial';
 
 export default function SpeedDialBasic() {
   const [last, setLast] = useState('');

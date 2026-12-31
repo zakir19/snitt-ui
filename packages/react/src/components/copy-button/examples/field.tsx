@@ -1,5 +1,5 @@
-import { CopyField } from '@snitt/react/copy-button';
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
+import { CopyField } from '@snitt-ui/react/copy-button';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
 
 export default function CopyFieldExample() {
   return (

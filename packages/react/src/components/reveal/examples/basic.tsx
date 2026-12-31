@@ -1,4 +1,4 @@
-import { Reveal } from '@snitt/react/reveal';
+import { Reveal } from '@snitt-ui/react/reveal';
 
 const chapters = [
   {

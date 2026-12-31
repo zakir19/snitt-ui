@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { Button } from '@snitt/react/button';
-import { Listbox, ListboxItem } from '@snitt/react/listbox';
+import { Button } from '@snitt-ui/react/button';
+import { Listbox, ListboxItem } from '@snitt-ui/react/listbox';
 
 export default function ListboxForm() {
   const [saved, setSaved] = useState('');

@@ -1,4 +1,4 @@
-import { Marquee, MarqueeItem } from '@snitt/react/marquee';
+import { Marquee, MarqueeItem } from '@snitt-ui/react/marquee';
 
 const stockists = ['Abisko', 'Borås', 'Göteborg', 'Kiruna', 'Malmö', 'Östersund', 'Umeå'];
 

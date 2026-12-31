@@ -9,9 +9,9 @@
     "frames"
   ],
   "registryDependencies": [
-    "@snitt/pieces-random",
-    "@snitt/pieces-split",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-random",
+    "@snitt-ui/pieces-split",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

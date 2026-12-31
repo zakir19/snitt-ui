@@ -1,4 +1,4 @@
-import { CodeBlock } from '@snitt/react/code-block';
+import { CodeBlock } from '@snitt-ui/react/code-block';
 
 const code = `export function reorder(stock: number, sold: number) {
   const weeks = stock / Math.max(sold, 1);

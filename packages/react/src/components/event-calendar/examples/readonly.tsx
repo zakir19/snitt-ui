@@ -1,4 +1,4 @@
-import { EventCalendar, EventCalendarContent, type CalendarEvent } from '@snitt/react/event-calendar';
+import { EventCalendar, EventCalendarContent, type CalendarEvent } from '@snitt-ui/react/event-calendar';
 
 const hours: CalendarEvent[] = [
   { id: 'open', title: 'Shop open', start: '2026-06-10T10:00', end: '2026-06-10T18:00', tone: 4 },

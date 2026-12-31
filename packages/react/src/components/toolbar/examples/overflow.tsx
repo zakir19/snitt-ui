@@ -1,9 +1,9 @@
 'use client';
 
 import { CopyIcon, DownloadIcon, MoreHorizontalIcon, PrinterIcon, SendIcon, Trash2Icon } from 'lucide-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@snitt/react/dropdown-menu';
-import { useMediaQuery } from '@snitt/react/hooks/use-media-query';
-import { Toolbar, ToolbarButton, ToolbarSeparator } from '@snitt/react/toolbar';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@snitt-ui/react/dropdown-menu';
+import { useMediaQuery } from '@snitt-ui/react/hooks/use-media-query';
+import { Toolbar, ToolbarButton, ToolbarSeparator } from '@snitt-ui/react/toolbar';
 
 export default function ToolbarOverflow() {
   const wide = useMediaQuery('(min-width: 40rem)', true);

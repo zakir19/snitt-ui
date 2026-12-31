@@ -1,12 +1,26 @@
 {
-  "name": "@snitt/tailwind",
+  "name": "@snitt-ui/tailwind",
   "version": "0.1.0",
   "description": "The styles behind copied Snitt components: shared utilities, springs and keyframes for Tailwind CSS 4.",
-  "keywords": ["tailwindcss", "shadcn", "react", "components", "animation"],
-  "homepage": "https://snitt.example",
+  "keywords": [
+    "tailwindcss",
+    "shadcn",
+    "react",
+    "components",
+    "animation"
+  ],
+  "homepage": "https://snitt-ui.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zakir19/snitt-ui.git",
+    "directory": "packages/tailwind"
+  },
+  "bugs": "https://github.com/zakir19/snitt-ui/issues",
   "license": "MIT",
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": {
       "style": "./index.css",
@@ -15,7 +29,9 @@
     "./package.json": "./package.json"
   },
   "style": "./index.css",
-  "files": ["index.css"],
+  "files": [
+    "index.css"
+  ],
   "publishConfig": {
     "access": "public"
   },

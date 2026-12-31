@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { StatusIcon, type StatusIconStatus } from '@snitt/react/status-icon';
-import { Swap } from '@snitt/react/swap';
+import { Button } from '@snitt-ui/react/button';
+import { StatusIcon, type StatusIconStatus } from '@snitt-ui/react/status-icon';
+import { Swap } from '@snitt-ui/react/swap';
 
 const TEXT: Record<StatusIconStatus, string> = {
   idle: 'Ready to upload',

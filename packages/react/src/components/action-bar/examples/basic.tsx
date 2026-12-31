@@ -2,8 +2,8 @@
 
 import { ArchiveIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
-import { ActionBar, ActionBarButton, ActionBarCount } from '@snitt/react/action-bar';
-import { Checkbox } from '@snitt/react/checkbox';
+import { ActionBar, ActionBarButton, ActionBarCount } from '@snitt-ui/react/action-bar';
+import { Checkbox } from '@snitt-ui/react/checkbox';
 
 const orders = [
   { id: 'NL-1042', customer: 'Maja Lindqvist' },

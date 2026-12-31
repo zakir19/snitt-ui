@@ -1,11 +1,11 @@
 import { ArrowRightIcon, FileTextIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { Button } from '@snitt/react/button';
-import { dateFormat, numberFormat } from '@snitt/react/lib/intl';
-import { LocaleProvider } from '@snitt/react/locale-provider';
-import { Progress, ProgressLabel, ProgressValue } from '@snitt/react/progress';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { Button } from '@snitt-ui/react/button';
+import { dateFormat, numberFormat } from '@snitt-ui/react/lib/intl';
+import { LocaleProvider } from '@snitt-ui/react/locale-provider';
+import { Progress, ProgressLabel, ProgressValue } from '@snitt-ui/react/progress';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import { Head } from './head.tsx';
 
 const LINES: { code: string; from?: 'yours' | 'ours' }[] = [
@@ -92,7 +92,7 @@ export function Own() {
     <section className="hm-section" data-tone="light" aria-labelledby="own">
       <div className="hm-wide">
         <Head id="own" title="Take the code, keep the updates">
-          Copied code is yours to change, and usually that is where the updates end. Ours has a way back: <code>npx @snitt/cli upgrade</code> brings the next version
+          Copied code is yours to change, and usually that is where the updates end. Ours has a way back: <code>npx @snitt-ui/cli upgrade</code> brings the next version
           into the files you made your own.
         </Head>
         <div className="hm-pair">
@@ -116,7 +116,7 @@ export function Own() {
                 <i className="hm-stream" />
                 <p className="hm-file hm-file-whole">
                   <FileTextIcon />
-                  @snitt/react/docs/components/dialog.md
+                  @snitt-ui/react/docs/components/dialog.md
                 </p>
               </div>
               <div>
@@ -147,7 +147,7 @@ export function Own() {
                 <p>Where shadcn/ui has the same component, the parts and the colour names are the same. The theme you have works as it is.</p>
               </div>
               <pre className="hm-snippet">
-                <code>{"import {\n  Dialog, DialogTrigger,\n  DialogContent, DialogTitle,\n} from '@snitt/react/dialog';"}</code>
+                <code>{"import {\n  Dialog, DialogTrigger,\n  DialogContent, DialogTitle,\n} from '@snitt-ui/react/dialog';"}</code>
               </pre>
             </article>
           </div>

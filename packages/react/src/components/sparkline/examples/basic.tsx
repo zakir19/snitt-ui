@@ -1,4 +1,4 @@
-import { Sparkline } from '@snitt/react/sparkline';
+import { Sparkline } from '@snitt-ui/react/sparkline';
 
 export default function Example() {
   return (

@@ -1,4 +1,4 @@
-import { Sparkline } from '@snitt/react/sparkline';
+import { Sparkline } from '@snitt-ui/react/sparkline';
 
 const signups = [12, 18, 15, 22, 19, 26, 31, 28, 35, 33, 39, 44];
 const returns = [9, 7, 8, 6, 7, 5, 6, 4, 5, 3, 4, 3];

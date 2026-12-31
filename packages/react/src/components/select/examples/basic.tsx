@@ -1,5 +1,5 @@
-import { Field, FieldLabel } from '@snitt/react/field';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt/react/select';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt-ui/react/select';
 
 const carriers = [
   { value: 'postnord', label: 'PostNord' },

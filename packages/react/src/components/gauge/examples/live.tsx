@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { Gauge } from '@snitt/react/gauge';
+import { Button } from '@snitt-ui/react/button';
+import { Gauge } from '@snitt-ui/react/gauge';
 
 const readings = [17, 9, 24, 31, 19];
 

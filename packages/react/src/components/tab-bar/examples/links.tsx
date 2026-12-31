@@ -1,4 +1,4 @@
-import { TabBar, TabBarItem } from '@snitt/react/tab-bar';
+import { TabBar, TabBarItem } from '@snitt-ui/react/tab-bar';
 import { ChartColumnIcon, PackageIcon, ScanBarcodeIcon, SettingsIcon, TruckIcon } from 'lucide-react';
 import { useState, type MouseEvent } from 'react';
 

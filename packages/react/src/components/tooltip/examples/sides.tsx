@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@snitt/react/tooltip';
+import { Button } from '@snitt-ui/react/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@snitt-ui/react/tooltip';
 
 const sides = [
   ['top', 'Above'],

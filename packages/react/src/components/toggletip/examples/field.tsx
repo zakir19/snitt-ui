@@ -1,6 +1,6 @@
-import { Field, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
-import { Toggletip, ToggletipContent, ToggletipTrigger } from '@snitt/react/toggletip';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
+import { Toggletip, ToggletipContent, ToggletipTrigger } from '@snitt-ui/react/toggletip';
 
 export default function ToggletipField() {
   return (

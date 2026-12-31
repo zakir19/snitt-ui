@@ -45,7 +45,7 @@ To try it without changing your system, use the rendering tab in your browser’
 They are ordinary variables, so you can replace them:
 
 ```ts
-import { spring } from '@snitt/react/lib/motion';
+import { spring } from '@snitt-ui/react/lib/motion';
 
 const { duration, easing } = spring({ bounce: 0.1, duration: 260 });
 document.documentElement.style.setProperty('--spring-move', `${duration}ms ${easing}`);
@@ -70,7 +70,7 @@ The pieces our components are made of are there for yours too:
 For lists, `useListMotion` moves rows when you add, remove or reorder them:
 
 ```tsx
-import { useListMotion } from '@snitt/react/hooks/use-list-motion';
+import { useListMotion } from '@snitt-ui/react/hooks/use-list-motion';
 
 const list = useListMotion<HTMLUListElement>();
 return <ul ref={list} className="relative">…</ul>;

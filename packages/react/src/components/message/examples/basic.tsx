@@ -1,7 +1,7 @@
 import { RotateCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from 'lucide-react';
 import { useState } from 'react';
-import { CopyButton } from '@snitt/react/copy-button';
-import { Message, MessageAction, MessageActions, MessageContent } from '@snitt/react/message';
+import { CopyButton } from '@snitt-ui/react/copy-button';
+import { Message, MessageAction, MessageActions, MessageContent } from '@snitt-ui/react/message';
 
 const answer = 'Order 4821 left the warehouse this morning. PostNord expects to deliver it to Aksel Berg on Thursday.';
 

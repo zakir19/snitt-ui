@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { AttachmentFile, AttachmentGroup } from '@snitt/react/attachment';
-import { Button } from '@snitt/react/button';
+import { AttachmentFile, AttachmentGroup } from '@snitt-ui/react/attachment';
+import { Button } from '@snitt-ui/react/button';
 
 const all = [
   { name: 'Invoice 2041.pdf', size: 84_000, mediaType: 'application/pdf' },

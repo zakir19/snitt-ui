@@ -1,6 +1,6 @@
 import { PencilIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Message, MessageAction, MessageActions, MessageBranch, MessageContent, MessageEditor } from '@snitt/react/message';
+import { Message, MessageAction, MessageActions, MessageBranch, MessageContent, MessageEditor } from '@snitt-ui/react/message';
 
 const first = {
   question: 'Which boots sold best in November?',

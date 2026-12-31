@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { cn } from '@snitt/react/lib/utils';
+import { cn } from '@snitt-ui/react/lib/utils';
 
 export const WIDTHS = { phone: 390, tablet: 820, desktop: 1280 } as const;
 export type PreviewWidth = keyof typeof WIDTHS;

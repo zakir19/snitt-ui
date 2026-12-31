@@ -9,10 +9,10 @@
     "text"
   ],
   "registryDependencies": [
-    "@snitt/pieces-random",
-    "@snitt/pieces-spring",
-    "@snitt/pieces-split",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-random",
+    "@snitt-ui/pieces-spring",
+    "@snitt-ui/pieces-split",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

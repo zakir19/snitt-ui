@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Navbar, NavbarActions, NavbarBrand } from '@snitt/react/navbar';
+import { Button } from '@snitt-ui/react/button';
+import { Navbar, NavbarActions, NavbarBrand } from '@snitt-ui/react/navbar';
 import { useState } from 'react';
 
 const paragraphs = [

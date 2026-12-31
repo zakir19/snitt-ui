@@ -1,6 +1,6 @@
 'use client';
 
-import { Editable, EditableActions, EditableArea, EditableError, EditablePreview, EditableTextarea, EditableTrigger } from '@snitt/react/editable';
+import { Editable, EditableActions, EditableArea, EditableError, EditablePreview, EditableTextarea, EditableTrigger } from '@snitt-ui/react/editable';
 
 export default function TextareaEditable() {
   return (

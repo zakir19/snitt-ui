@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AttachmentFile, AttachmentGroup } from '@snitt/react/attachment';
+import { AttachmentFile, AttachmentGroup } from '@snitt-ui/react/attachment';
 
 export default function AttachmentUpload() {
   const [sent, setSent] = useState(20);

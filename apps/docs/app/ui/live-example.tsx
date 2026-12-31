@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useRef, type ComponentType, type ReactNode } from 'react';
-import { useInView } from '@snitt/react/hooks/use-in-view';
+import { useInView } from '@snitt-ui/react/hooks/use-in-view';
 
 const modules = import.meta.glob<{ default: ComponentType }>('../../../../packages/react/src/components/*/examples/*.tsx');
 

@@ -1,4 +1,4 @@
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 
 export const MOODS = { all: 'All', quiet: 'Quiet', loud: 'Loud' } as const;
 export type Mood = keyof typeof MOODS;

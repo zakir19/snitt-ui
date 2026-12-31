@@ -1,11 +1,11 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { NativeSelect, NativeSelectOption } from '@snitt/react/native-select';
-import { PhoneInput } from '@snitt/react/phone-input';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { NativeSelect, NativeSelectOption } from '@snitt-ui/react/native-select';
+import { PhoneInput } from '@snitt-ui/react/phone-input';
 
 export const COUNTRIES = { SE: 'Sweden', NO: 'Norway', DK: 'Denmark', FI: 'Finland' };
 

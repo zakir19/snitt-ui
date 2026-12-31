@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { Link } from '@snitt/react/link';
+import { Link } from '@snitt-ui/react/link';
 
 /** Stands in for the link of your router. */
 function RouterLink({ to, ...props }: ComponentProps<'a'> & { to: string }) {

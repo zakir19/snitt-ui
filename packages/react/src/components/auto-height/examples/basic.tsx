@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 
 const LINES = {
   short: ['Fjäll shell jacket, size M'],

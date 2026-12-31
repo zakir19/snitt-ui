@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldError, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
+import { Field, FieldDescription, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
 
 const TAKEN = ['nordlund', 'fjall', 'skog'];
 

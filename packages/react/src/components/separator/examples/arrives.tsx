@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Separator } from '@snitt/react/separator';
+import { Button } from '@snitt-ui/react/button';
+import { Separator } from '@snitt-ui/react/separator';
 import { useState } from 'react';
 
 export default function SeparatorArrives() {

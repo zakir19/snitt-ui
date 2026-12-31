@@ -6,7 +6,7 @@ import {
   ExpandableCardHeader,
   ExpandableCardTitle,
   ExpandableCardTrigger,
-} from '@snitt/react/expandable-card';
+} from '@snitt-ui/react/expandable-card';
 
 export default function ExpandableCardText() {
   return (

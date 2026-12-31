@@ -1,4 +1,4 @@
-import { DiffView } from '@snitt/react/diff-view';
+import { DiffView } from '@snitt-ui/react/diff-view';
 
 const before = `{
   "name": "Fjäll shell jacket",

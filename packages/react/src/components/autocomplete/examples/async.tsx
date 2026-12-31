@@ -8,9 +8,9 @@ import {
   AutocompleteItem,
   AutocompleteList,
   AutocompleteStatus,
-} from '@snitt/react/autocomplete';
-import { Field, FieldLabel } from '@snitt/react/field';
-import { Spinner } from '@snitt/react/spinner';
+} from '@snitt-ui/react/autocomplete';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { Spinner } from '@snitt-ui/react/spinner';
 
 const addresses = [
   'Storgatan 12, 411 24 Göteborg',

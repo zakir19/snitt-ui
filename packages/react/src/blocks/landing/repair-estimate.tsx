@@ -1,17 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt/react/choice-card';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@snitt/react/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { StatusIcon } from '@snitt/react/status-icon';
-import { useListMotion } from '@snitt/react/hooks/use-list-motion';
+import { Button } from '@snitt-ui/react/button';
+import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardTitle } from '@snitt-ui/react/choice-card';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@snitt-ui/react/dialog';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { StatusIcon } from '@snitt-ui/react/status-icon';
+import { useListMotion } from '@snitt-ui/react/hooks/use-list-motion';
 
 /** The price list. The estimate and the table further down read the same one. */
 export const GARMENTS = [

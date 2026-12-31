@@ -1,6 +1,6 @@
-import { Field, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
-import { QRCode } from '@snitt/react/qr-code';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
+import { QRCode } from '@snitt-ui/react/qr-code';
 import { useState } from 'react';
 
 export default function QRCodeLive() {

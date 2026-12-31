@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { VirtualList } from '@snitt/react/virtual-list';
+import { Button } from '@snitt-ui/react/button';
+import { VirtualList } from '@snitt-ui/react/virtual-list';
 import { useState } from 'react';
 
 const events = [

@@ -1,4 +1,4 @@
-import { LineGraph } from '@snitt/react/chart';
+import { LineGraph } from '@snitt-ui/react/chart';
 
 const sales = [
   { month: '2026-01', stores: 412000, online: 268000 },

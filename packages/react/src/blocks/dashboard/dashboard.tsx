@@ -15,17 +15,17 @@ import {
   Undo2Icon,
   UsersIcon,
 } from 'lucide-react';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@snitt/react/accordion';
-import { AppShell, AppShellHeader, AppShellMain, AppShellSidebar, AppShellTrigger } from '@snitt/react/app-shell';
-import { Avatar } from '@snitt/react/avatar';
-import { Badge } from '@snitt/react/badge';
-import { Button, ButtonIcon } from '@snitt/react/button';
-import { BarGraph } from '@snitt/react/chart';
-import { Checkbox } from '@snitt/react/checkbox';
-import { Empty, EmptyArt, EmptyDescription, EmptyTitle } from '@snitt/react/empty';
-import { Meter, MeterLabel, MeterValue } from '@snitt/react/meter';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@snitt-ui/react/accordion';
+import { AppShell, AppShellHeader, AppShellMain, AppShellSidebar, AppShellTrigger } from '@snitt-ui/react/app-shell';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Badge } from '@snitt-ui/react/badge';
+import { Button, ButtonIcon } from '@snitt-ui/react/button';
+import { BarGraph } from '@snitt-ui/react/chart';
+import { Checkbox } from '@snitt-ui/react/checkbox';
+import { Empty, EmptyArt, EmptyDescription, EmptyTitle } from '@snitt-ui/react/empty';
+import { Meter, MeterLabel, MeterValue } from '@snitt-ui/react/meter';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import {
   SidebarContent,
   SidebarGroup,
@@ -33,15 +33,15 @@ import {
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
-} from '@snitt/react/sidebar';
-import { StatDelta, StatValue } from '@snitt/react/stat';
-import { StatusIcon } from '@snitt/react/status-icon';
-import { TextMorph } from '@snitt/react/text-morph';
-import { Timeline, TimelineContent, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle } from '@snitt/react/timeline';
-import { toast, Toaster } from '@snitt/react/toast';
-import { useListMotion } from '@snitt/react/hooks/use-list-motion';
-import { useLocale } from '@snitt/react/locale-provider';
-import { dateFormat } from '@snitt/react/lib/intl';
+} from '@snitt-ui/react/sidebar';
+import { StatDelta, StatValue } from '@snitt-ui/react/stat';
+import { StatusIcon } from '@snitt-ui/react/status-icon';
+import { TextMorph } from '@snitt-ui/react/text-morph';
+import { Timeline, TimelineContent, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle } from '@snitt-ui/react/timeline';
+import { toast, Toaster } from '@snitt-ui/react/toast';
+import { useListMotion } from '@snitt-ui/react/hooks/use-list-motion';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { dateFormat } from '@snitt-ui/react/lib/intl';
 import { changes, low, periods, salesOf, toPack, type Change, type Kind, type Low, type PackOrder, type Period } from './data.ts';
 
 const money: Intl.NumberFormatOptions = { style: 'currency', currency: 'SEK', maximumFractionDigits: 0 };

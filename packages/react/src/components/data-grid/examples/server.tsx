@@ -1,4 +1,4 @@
-import { DataGrid, dataGridColumns, type DataGridState } from '@snitt/react/data-grid';
+import { DataGrid, dataGridColumns, type DataGridState } from '@snitt-ui/react/data-grid';
 import { useEffect, useState } from 'react';
 
 interface Customer {

@@ -2,7 +2,7 @@
 
 import { StarIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Toggle } from '@snitt/react/toggle';
+import { Toggle } from '@snitt-ui/react/toggle';
 
 export default function ToggleControlled() {
   const [starred, setStarred] = useState(false);

@@ -1,4 +1,4 @@
-import { Stepper, StepperItem, StepperList, StepperTitle, StepperTrigger } from '@snitt/react/stepper';
+import { Stepper, StepperItem, StepperList, StepperTitle, StepperTrigger } from '@snitt-ui/react/stepper';
 
 export default function StepperBasic() {
   return (

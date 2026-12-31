@@ -1,4 +1,4 @@
-import { TableOfContents } from '@snitt/react/table-of-contents';
+import { TableOfContents } from '@snitt-ui/react/table-of-contents';
 
 const sections = [
   { id: 'returns-window', title: 'How long you have', text: 'You can return anything within 60 days of delivery.' },

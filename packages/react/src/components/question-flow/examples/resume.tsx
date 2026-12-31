@@ -1,6 +1,6 @@
 'use client';
 
-import { QuestionFlow, type QuestionAnswers } from '@snitt/react/question-flow';
+import { QuestionFlow, type QuestionAnswers } from '@snitt-ui/react/question-flow';
 import { useState } from 'react';
 
 export default function QuestionFlowResume() {

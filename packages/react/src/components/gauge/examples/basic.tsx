@@ -1,4 +1,4 @@
-import { Gauge } from '@snitt/react/gauge';
+import { Gauge } from '@snitt-ui/react/gauge';
 
 export default function GaugeBasic() {
   return (

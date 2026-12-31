@@ -1,5 +1,5 @@
-import { Field, FieldError, FieldLabel } from '@snitt/react/field';
-import { Textarea } from '@snitt/react/textarea';
+import { Field, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { Textarea } from '@snitt-ui/react/textarea';
 
 export default function TextareaStates() {
   return (

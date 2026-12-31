@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Conversation, ConversationContent, ConversationScrollButton } from '@snitt/react/conversation';
-import { Message, MessageContent } from '@snitt/react/message';
-import { PromptInput, PromptInputSubmit, PromptInputTextarea, PromptInputToolbar } from '@snitt/react/prompt-input';
+import { Conversation, ConversationContent, ConversationScrollButton } from '@snitt-ui/react/conversation';
+import { Message, MessageContent } from '@snitt-ui/react/message';
+import { PromptInput, PromptInputSubmit, PromptInputTextarea, PromptInputToolbar } from '@snitt-ui/react/prompt-input';
 
 const start = [
   { id: 1, from: 'user' as const, text: 'Which orders are late?' },

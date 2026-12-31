@@ -1,4 +1,4 @@
-import { SignaturePad, SignaturePadArea, SignaturePadClear, SignaturePadToolbar, SignaturePadUndo, type Signature } from '@snitt/react/signature-pad';
+import { SignaturePad, SignaturePadArea, SignaturePadClear, SignaturePadToolbar, SignaturePadUndo, type Signature } from '@snitt-ui/react/signature-pad';
 
 const signed: Signature = {
   kind: 'drawn',

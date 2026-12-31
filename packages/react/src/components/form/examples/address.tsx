@@ -1,6 +1,6 @@
-import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@snitt/react/field';
-import { Form, FormSubmit, type FormErrors } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
+import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@snitt-ui/react/field';
+import { Form, FormSubmit, type FormErrors } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
 import { useActionState } from 'react';
 
 interface State {

@@ -1,4 +1,4 @@
-import { QRCode } from '@snitt/react/qr-code';
+import { QRCode } from '@snitt-ui/react/qr-code';
 
 export default function QRCodeBasic() {
   return (

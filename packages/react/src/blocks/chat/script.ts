@@ -3,8 +3,8 @@
  * Swap `answer` and `play` for your own model: the screen only needs the parts
  * of each reply and whether it is still coming.
  */
-import type { SourceData } from '@snitt/react/sources';
-import type { ToolPart, ToolRenderers } from '@snitt/react/tool-call';
+import type { SourceData } from '@snitt-ui/react/sources';
+import type { ToolPart, ToolRenderers } from '@snitt-ui/react/tool-call';
 
 /** How often the script moves on, in milliseconds. A word arrives each time. */
 export const TICK = 40;

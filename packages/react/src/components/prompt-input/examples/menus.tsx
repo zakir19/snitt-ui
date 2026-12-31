@@ -1,4 +1,4 @@
-import { PromptInput, PromptInputSubmit, PromptInputTextarea, PromptInputToolbar, type PromptInputMenu } from '@snitt/react/prompt-input';
+import { PromptInput, PromptInputSubmit, PromptInputTextarea, PromptInputToolbar, type PromptInputMenu } from '@snitt-ui/react/prompt-input';
 
 const menus: PromptInputMenu[] = [
   {

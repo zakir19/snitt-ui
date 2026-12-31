@@ -1,5 +1,5 @@
-import { BarGraph } from '@snitt/react/chart';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { BarGraph } from '@snitt-ui/react/chart';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import { useState } from 'react';
 
 const years = {

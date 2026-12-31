@@ -1,4 +1,4 @@
-import { CodeBlock } from '@snitt/react/code-block';
+import { CodeBlock } from '@snitt-ui/react/code-block';
 
 const code = `const shipping = {
   freeFrom: 599,

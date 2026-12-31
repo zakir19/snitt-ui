@@ -1,6 +1,6 @@
 'use client';
 
-import { ModelPicker, type Model } from '@snitt/react/model-picker';
+import { ModelPicker, type Model } from '@snitt-ui/react/model-picker';
 import { useState } from 'react';
 
 const efforts = [

@@ -1,4 +1,4 @@
-import { TabBar, TabBarItem } from '@snitt/react/tab-bar';
+import { TabBar, TabBarItem } from '@snitt-ui/react/tab-bar';
 import { HouseIcon, InboxIcon, ShirtIcon, UserIcon } from 'lucide-react';
 import { useState } from 'react';
 

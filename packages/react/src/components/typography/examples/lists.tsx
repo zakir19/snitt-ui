@@ -1,4 +1,4 @@
-import { Heading, InlineCode, List, ListItem, Text } from '@snitt/react/typography';
+import { Heading, InlineCode, List, ListItem, Text } from '@snitt-ui/react/typography';
 
 export default function TypographyLists() {
   return (

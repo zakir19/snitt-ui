@@ -1,5 +1,5 @@
 import { data, Link, useRouteLoaderData } from 'react-router';
-import { TableOfContents } from '@snitt/react/table-of-contents';
+import { TableOfContents } from '@snitt-ui/react/table-of-contents';
 import type { Route } from './+types/guide.ts';
 import type { SiteData } from './site.tsx';
 import { getGuide } from '../lib/data.server.ts';

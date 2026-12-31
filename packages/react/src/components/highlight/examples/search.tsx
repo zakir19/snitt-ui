@@ -1,6 +1,6 @@
-import { Field, FieldLabel } from '@snitt/react/field';
-import { Highlight } from '@snitt/react/highlight';
-import { Input } from '@snitt/react/input';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { Highlight } from '@snitt-ui/react/highlight';
+import { Input } from '@snitt-ui/react/input';
 import { useState } from 'react';
 
 const customers = ['Maja Lindqvist, Malmö', 'Aksel Berg, Tromsø', 'Noor Haddad, Göteborg', 'Jonas Ek, Malmö'];

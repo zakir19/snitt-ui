@@ -1,7 +1,7 @@
 import { PauseIcon, PlayIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { Swap } from '@snitt/react/swap';
+import { Button } from '@snitt-ui/react/button';
+import { Swap } from '@snitt-ui/react/swap';
 
 export default function SwapIcon() {
   const [playing, setPlaying] = useState(false);

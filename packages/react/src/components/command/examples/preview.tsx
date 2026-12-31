@@ -1,4 +1,4 @@
-import { Command, CommandBody, CommandEmpty, CommandInput, CommandList, CommandPreview, type CommandEntry } from '@snitt/react/command';
+import { Command, CommandBody, CommandEmpty, CommandInput, CommandList, CommandPreview, type CommandEntry } from '@snitt-ui/react/command';
 
 const products: CommandEntry[] = [
   { value: 'jacket', label: 'Storm jacket', group: 'Jackets', description: '2 190 kr' },

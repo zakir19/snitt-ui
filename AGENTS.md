@@ -193,7 +193,7 @@ The floor is WCAG 2.2 AA. On top of that:
 
 Examples are what people copy, so they are written the way we would write an app:
 
-- Import from `@snitt/react/<name>`, never a relative path.
+- Import from `@snitt-ui/react/<name>`, never a relative path.
 - Real content from one small world: Nordlund & Co, a Swedish shop for outdoor clothes, with orders, customers, products, invoices and staff (Maja Lindqvist, Aksel Berg, Noor Haddad, Jonas Ek). Email addresses end in `.example`.
 - Every example works by itself: a label for every field, a name for every group, nothing that throws or does nothing.
 - They have to fit a 320 pixel screen.

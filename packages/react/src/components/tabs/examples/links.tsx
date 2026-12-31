@@ -1,4 +1,4 @@
-import { Tabs, TabsList, TabsTrigger } from '@snitt/react/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@snitt-ui/react/tabs';
 import { useState } from 'react';
 
 const pages = [

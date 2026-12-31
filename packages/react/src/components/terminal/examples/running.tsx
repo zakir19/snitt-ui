@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { Terminal } from '@snitt/react/terminal';
+import { Button } from '@snitt-ui/react/button';
+import { Terminal } from '@snitt-ui/react/terminal';
 import { useEffect, useState } from 'react';
 
 const total = 60;

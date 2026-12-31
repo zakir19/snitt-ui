@@ -11,9 +11,9 @@ A copied component needs more than its own file: shared utilities such as `sn-pr
 
 ## Decision
 
-`@snitt/tailwind` is a package with one CSS file: everything the components share, without colours. The `core` item in the registry installs it and adds `@import '@snitt/tailwind'`. Every component depends on `core`, so this happens by itself.
+`@snitt-ui/tailwind` is a package with one CSS file: everything the components share, without colours. The `core` item in the registry installs it and adds `@import '@snitt-ui/tailwind'`. Every component depends on `core`, so this happens by itself.
 
-Colours stay out. They belong to the project’s theme, and `@snitt/theme` writes ours there for people who want them.
+Colours stay out. They belong to the project’s theme, and `@snitt-ui/theme` writes ours there for people who want them.
 
 ## Why
 
@@ -24,4 +24,4 @@ Colours stay out. They belong to the project’s theme, and `@snitt/theme` write
 ## Consequences
 
 - Copied components have one Snitt package as a dependency. It has no JavaScript.
-- Components and styles have the same version number, and `@snitt/cli upgrade` names the one to install.
+- Components and styles have the same version number, and `@snitt-ui/cli upgrade` names the one to install.

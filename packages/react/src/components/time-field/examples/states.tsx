@@ -1,5 +1,5 @@
-import { Field, FieldLabel } from '@snitt/react/field';
-import { TimeField, TimePicker } from '@snitt/react/time-field';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { TimeField, TimePicker } from '@snitt-ui/react/time-field';
 
 export default function States() {
   return (

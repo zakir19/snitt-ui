@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt/react/select';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt-ui/react/select';
 
 const staff = [
   { value: 'maja', label: 'Maja Lindqvist' },

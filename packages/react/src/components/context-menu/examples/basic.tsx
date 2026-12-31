@@ -1,14 +1,14 @@
 import { CopyIcon, EllipsisIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@snitt/react/context-menu';
+import { Button } from '@snitt-ui/react/button';
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@snitt-ui/react/context-menu';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@snitt/react/dropdown-menu';
+} from '@snitt-ui/react/dropdown-menu';
 
 export default function ContextMenuBasic() {
   const [last, setLast] = useState('');

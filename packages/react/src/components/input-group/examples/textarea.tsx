@@ -1,4 +1,4 @@
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from '@snitt/react/input-group';
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from '@snitt-ui/react/input-group';
 import { useState } from 'react';
 
 export default function InputGroupMessage() {

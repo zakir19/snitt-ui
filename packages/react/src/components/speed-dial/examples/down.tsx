@@ -1,5 +1,5 @@
 import { MailIcon, PhoneIcon, ShareIcon } from 'lucide-react';
-import { SpeedDial, SpeedDialContent, SpeedDialItem, SpeedDialTrigger } from '@snitt/react/speed-dial';
+import { SpeedDial, SpeedDialContent, SpeedDialItem, SpeedDialTrigger } from '@snitt-ui/react/speed-dial';
 import { useState } from 'react';
 
 export default function SpeedDialDown() {

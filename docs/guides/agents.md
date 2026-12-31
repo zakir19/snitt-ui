@@ -14,10 +14,10 @@ The package brings its own documentation as Markdown. Add this to your `AGENTS.m
 ## UI
 
 This project uses Snitt. Before you use a component, read its page in
-`node_modules/@snitt/react/docs/components/<name>.md`. The list is in
-`node_modules/@snitt/react/docs/README.md`. Do not guess props.
+`node_modules/@snitt-ui/react/docs/components/<name>.md`. The list is in
+`node_modules/@snitt-ui/react/docs/README.md`. Do not guess props.
 
-- Import each component from its own entry: `@snitt/react/button`.
+- Import each component from its own entry: `@snitt-ui/react/button`.
 - Use token colours only: `bg-card`, `text-muted-foreground`. No hex values, no `dark:`.
 - Dates are text: `'2026-06-10'`.
 - One primary button per view. Icon-only buttons need an `aria-label`.

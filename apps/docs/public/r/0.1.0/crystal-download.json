@@ -9,8 +9,8 @@
     "buttons"
   ],
   "registryDependencies": [
-    "@snitt/pieces-random",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-random",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

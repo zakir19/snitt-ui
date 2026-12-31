@@ -1,6 +1,6 @@
 'use client';
 
-import { FileUploader } from '@snitt/react/file-upload';
+import { FileUploader } from '@snitt-ui/react/file-upload';
 
 const catalogue = new File(['Nordlund & Co, autumn catalogue'], 'autumn-catalogue-2026-final-print-version.pdf', { type: 'application/pdf' });
 const prices = new File(['sku,price'], 'prices.csv', { type: 'text/csv' });

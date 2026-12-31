@@ -7,7 +7,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@snitt/react/table';
+} from '@snitt-ui/react/table';
 
 const invoices = [
   { number: 'INV-1042', customer: 'Aksel Berg', status: 'Paid', amount: '2 450 kr' },

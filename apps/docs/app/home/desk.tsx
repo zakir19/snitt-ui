@@ -1,15 +1,15 @@
 import { useReducer, useState, type ReactNode } from 'react';
-import { Avatar } from '@snitt/react/avatar';
-import { Badge } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
-import { Field, FieldLabel } from '@snitt/react/field';
-import { useListMotion } from '@snitt/react/hooks/use-list-motion';
-import { LocaleProvider } from '@snitt/react/locale-provider';
-import { NumberField } from '@snitt/react/number-field';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { TextMorph } from '@snitt/react/text-morph';
-import { cn } from '@snitt/react/lib/utils';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Badge } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { useListMotion } from '@snitt-ui/react/hooks/use-list-motion';
+import { LocaleProvider } from '@snitt-ui/react/locale-provider';
+import { NumberField } from '@snitt-ui/react/number-field';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { TextMorph } from '@snitt-ui/react/text-morph';
+import { cn } from '@snitt-ui/react/lib/utils';
 import { Garment } from '../../../../packages/react/src/blocks/catalog/garment.tsx';
 
 /** One block, cut in three. Each part works, and they know about each other. */

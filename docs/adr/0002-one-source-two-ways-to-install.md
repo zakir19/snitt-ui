@@ -8,7 +8,7 @@ Some teams want a version number. Others want the code. Copying has won a lot of
 
 ## Decision
 
-Components live once in `packages/react/src`. The npm package is compiled from there. The registry is generated from there. Every copied file starts with a comment that holds its name, version and a hash, and every published version stays available in the registry. `@snitt/cli upgrade` uses that for a three-way merge.
+Components live once in `packages/react/src`. The npm package is compiled from there. The registry is generated from there. Every copied file starts with a comment that holds its name, version and a hash, and every published version stays available in the registry. `@snitt-ui/cli upgrade` uses that for a three-way merge.
 
 ## Why
 

@@ -1,5 +1,5 @@
-import { InfiniteScroll } from '@snitt/react/infinite-scroll';
-import { Skeleton } from '@snitt/react/skeleton';
+import { InfiniteScroll } from '@snitt-ui/react/infinite-scroll';
+import { Skeleton } from '@snitt-ui/react/skeleton';
 import { useState } from 'react';
 
 const staff = ['Maja Lindqvist', 'Aksel Berg', 'Noor Haddad', 'Jonas Ek', 'Elin Sjöberg', 'Omar Nilsson'];

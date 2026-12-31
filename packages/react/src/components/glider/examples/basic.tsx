@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Glider } from '@snitt/react/glider';
+import { Glider } from '@snitt-ui/react/glider';
 
 const PAGES = ['Orders', 'Customers', 'Products', 'Staff'];
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { data, Link } from 'react-router';
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import type { Route } from './+types/piece-category.ts';
 import { getPieces } from '../lib/data.server.ts';
 import { pageMeta } from '../lib/meta.ts';

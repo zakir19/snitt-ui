@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { cn } from '@snitt/react/lib/utils';
+import { cn } from '@snitt-ui/react/lib/utils';
 
 export interface HorizonProps {
   /** Where the edge is in the middle, as a share of the height. */

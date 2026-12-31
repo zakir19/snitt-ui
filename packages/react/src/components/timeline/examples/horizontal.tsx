@@ -1,4 +1,4 @@
-import { Timeline, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle } from '@snitt/react/timeline';
+import { Timeline, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle } from '@snitt-ui/react/timeline';
 import { CheckIcon } from 'lucide-react';
 
 export default function TimelineHorizontal() {

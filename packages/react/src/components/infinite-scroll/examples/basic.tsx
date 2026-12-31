@@ -1,4 +1,4 @@
-import { InfiniteScroll } from '@snitt/react/infinite-scroll';
+import { InfiniteScroll } from '@snitt-ui/react/infinite-scroll';
 import { useState } from 'react';
 
 const things = ['Shell jacket', 'Wool base layer', 'Hiking trousers', 'Down vest', 'Merino socks', 'Trail shoes'];

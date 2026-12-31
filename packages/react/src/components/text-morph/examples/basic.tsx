@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { TextMorph } from '@snitt/react/text-morph';
+import { Button } from '@snitt-ui/react/button';
+import { TextMorph } from '@snitt-ui/react/text-morph';
 
 export default function TextMorphBasic() {
   const [following, setFollowing] = useState(false);

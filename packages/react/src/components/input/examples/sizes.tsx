@@ -1,4 +1,4 @@
-import { Input } from '@snitt/react/input';
+import { Input } from '@snitt-ui/react/input';
 
 export default function InputSizes() {
   return (

@@ -1,4 +1,4 @@
-import { TransferList, type TransferItem } from '@snitt/react/transfer-list';
+import { TransferList, type TransferItem } from '@snitt-ui/react/transfer-list';
 
 const columns: TransferItem[] = [
   { value: 'order', label: 'Order number', description: 'Always shown', disabled: true },

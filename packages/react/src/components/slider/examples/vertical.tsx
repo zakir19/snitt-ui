@@ -1,4 +1,4 @@
-import { Slider } from '@snitt/react/slider';
+import { Slider } from '@snitt-ui/react/slider';
 
 export default function SliderVertical() {
   return (

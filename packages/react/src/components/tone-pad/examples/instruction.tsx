@@ -1,6 +1,6 @@
 'use client';
 
-import { toneInstruction, TonePad, type ToneValue } from '@snitt/react/tone-pad';
+import { toneInstruction, TonePad, type ToneValue } from '@snitt-ui/react/tone-pad';
 import { useState } from 'react';
 
 const ends = { x: ['Plainer', 'More technical'], y: ['Shorter', 'Longer'] } as const;

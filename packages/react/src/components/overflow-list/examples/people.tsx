@@ -1,7 +1,7 @@
-import { Avatar } from '@snitt/react/avatar';
-import { Button } from '@snitt/react/button';
-import { DropdownMenuItem } from '@snitt/react/dropdown-menu';
-import { OverflowList, OverflowListCount, OverflowListItem } from '@snitt/react/overflow-list';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Button } from '@snitt-ui/react/button';
+import { DropdownMenuItem } from '@snitt-ui/react/dropdown-menu';
+import { OverflowList, OverflowListCount, OverflowListItem } from '@snitt-ui/react/overflow-list';
 
 const people = [
   'Maja Lindqvist',

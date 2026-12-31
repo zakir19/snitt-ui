@@ -1,5 +1,5 @@
-import { AspectRatio } from '@snitt/react/aspect-ratio';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { AspectRatio } from '@snitt-ui/react/aspect-ratio';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import { useState } from 'react';
 
 const ratios = { Square: 1, Portrait: 4 / 5, Wide: 16 / 9 };

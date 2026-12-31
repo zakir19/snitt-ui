@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { ShimmerText } from '@snitt/react/shimmer-text';
+import { Button } from '@snitt-ui/react/button';
+import { ShimmerText } from '@snitt-ui/react/shimmer-text';
 import { useState } from 'react';
 
 const steps = ['Reading order 1042', 'Checking stock in Malmö', 'Writing a reply to Elin', 'Reply ready'];

@@ -1,5 +1,5 @@
-import { DatePicker } from '@snitt/react/date-picker';
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
+import { DatePicker } from '@snitt-ui/react/date-picker';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
 
 export default function DeliveryDay() {
   return (

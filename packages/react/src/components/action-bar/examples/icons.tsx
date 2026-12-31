@@ -2,8 +2,8 @@
 
 import { DownloadIcon, PrinterIcon, TagIcon } from 'lucide-react';
 import { useState } from 'react';
-import { ActionBar, ActionBarButton, ActionBarCount } from '@snitt/react/action-bar';
-import { Button } from '@snitt/react/button';
+import { ActionBar, ActionBarButton, ActionBarCount } from '@snitt-ui/react/action-bar';
+import { Button } from '@snitt-ui/react/button';
 
 export default function ActionBarIcons() {
   const [count, setCount] = useState(12);

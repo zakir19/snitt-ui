@@ -1,4 +1,4 @@
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   ExpandableCard,
   ExpandableCardBody,
@@ -7,7 +7,7 @@ import {
   ExpandableCardHeader,
   ExpandableCardTitle,
   ExpandableCardTrigger,
-} from '@snitt/react/expandable-card';
+} from '@snitt-ui/react/expandable-card';
 import { useState } from 'react';
 
 export default function ExpandableCardControlled() {

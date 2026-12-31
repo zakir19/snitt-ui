@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
-import { NativeSelect, NativeSelectOption } from '@snitt/react/native-select';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
+import { NativeSelect, NativeSelectOption } from '@snitt-ui/react/native-select';
 
 export default function NativeSelectBasic() {
   return (

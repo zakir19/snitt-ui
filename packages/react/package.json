@@ -1,8 +1,14 @@
 {
-  "name": "@snitt/react",
+  "name": "@snitt-ui/react",
   "version": "0.1.0",
   "description": "A complete React component library you can install or own. Built on Base UI and Tailwind CSS.",
-  "homepage": "https://snitt.example",
+  "homepage": "https://snitt-ui.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zakir19/snitt-ui.git",
+    "directory": "packages/react"
+  },
+  "bugs": "https://github.com/zakir19/snitt-ui/issues",
   "keywords": [
     "react",
     "components",

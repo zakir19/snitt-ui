@@ -2,13 +2,13 @@
 
 import { UserPlusIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { Button, ButtonIcon } from '@snitt/react/button';
-import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@snitt/react/dialog';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit, type FormErrors } from '@snitt/react/form';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt/react/select';
-import { TagsInput } from '@snitt/react/tags-input';
-import { TextMorph } from '@snitt/react/text-morph';
+import { Button, ButtonIcon } from '@snitt-ui/react/button';
+import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@snitt-ui/react/dialog';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit, type FormErrors } from '@snitt-ui/react/form';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt-ui/react/select';
+import { TagsInput } from '@snitt-ui/react/tags-input';
+import { TextMorph } from '@snitt-ui/react/text-morph';
 import { GIVEN, ROLES, type Role } from './data.ts';
 
 export interface InviteDialogProps {

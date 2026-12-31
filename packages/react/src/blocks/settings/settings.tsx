@@ -2,24 +2,24 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { ActionBar, ActionBarButton } from '@snitt/react/action-bar';
-import { Badge } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Form } from '@snitt/react/form';
-import { HoldButton } from '@snitt/react/hold-button';
-import { Input } from '@snitt/react/input';
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@snitt/react/item';
-import { NativeSelect, NativeSelectOption } from '@snitt/react/native-select';
-import { NumberField } from '@snitt/react/number-field';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { PhoneInput } from '@snitt/react/phone-input';
-import { StatusIcon } from '@snitt/react/status-icon';
-import { Swap } from '@snitt/react/swap';
-import { Switch } from '@snitt/react/switch';
-import { TableOfContents } from '@snitt/react/table-of-contents';
-import { Textarea } from '@snitt/react/textarea';
-import { TextMorph } from '@snitt/react/text-morph';
+import { ActionBar, ActionBarButton } from '@snitt-ui/react/action-bar';
+import { Badge } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Form } from '@snitt-ui/react/form';
+import { HoldButton } from '@snitt-ui/react/hold-button';
+import { Input } from '@snitt-ui/react/input';
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@snitt-ui/react/item';
+import { NativeSelect, NativeSelectOption } from '@snitt-ui/react/native-select';
+import { NumberField } from '@snitt-ui/react/number-field';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { PhoneInput } from '@snitt-ui/react/phone-input';
+import { StatusIcon } from '@snitt-ui/react/status-icon';
+import { Swap } from '@snitt-ui/react/swap';
+import { Switch } from '@snitt-ui/react/switch';
+import { TableOfContents } from '@snitt-ui/react/table-of-contents';
+import { Textarea } from '@snitt-ui/react/textarea';
+import { TextMorph } from '@snitt-ui/react/text-morph';
 
 const SHOP = {
   name: 'Nordlund & Co',

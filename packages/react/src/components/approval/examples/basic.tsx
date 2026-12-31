@@ -1,7 +1,7 @@
 'use client';
 
-import { Approval, ApprovalActions, ApprovalDetails, type ApprovalDecision } from '@snitt/react/approval';
-import { Button } from '@snitt/react/button';
+import { Approval, ApprovalActions, ApprovalDetails, type ApprovalDecision } from '@snitt-ui/react/approval';
+import { Button } from '@snitt-ui/react/button';
 import { useState } from 'react';
 
 export default function ApprovalBasic() {

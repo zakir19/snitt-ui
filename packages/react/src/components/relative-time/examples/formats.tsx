@@ -1,5 +1,5 @@
-import { LocaleProvider } from '@snitt/react/locale-provider';
-import { RelativeTime } from '@snitt/react/relative-time';
+import { LocaleProvider } from '@snitt-ui/react/locale-provider';
+import { RelativeTime } from '@snitt-ui/react/relative-time';
 
 const now = '2026-06-10T14:00:00Z';
 const date = '2026-06-07T14:00:00Z';

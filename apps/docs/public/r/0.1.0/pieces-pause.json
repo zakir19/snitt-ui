@@ -5,7 +5,7 @@
   "title": "Pieces kit: pause",
   "description": "Name of the button while things move.",
   "registryDependencies": [
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

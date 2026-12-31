@@ -1,13 +1,13 @@
-# @snitt/pieces
+# @snitt-ui/pieces
 
 Animated parts for React, each with one idea of its own: a button that zips shut, a chart you can cut in two, birds that take your pointer for a hawk. Text, buttons, backgrounds, charts, loaders and small machines.
 
 ```sh
-npm install @snitt/pieces
+npm install @snitt-ui/pieces
 ```
 
 ```tsx
-import { ZipButton } from '@snitt/pieces/buttons/zip-button';
+import { ZipButton } from '@snitt-ui/pieces/buttons/zip-button';
 
 <ZipButton>Pack the order</ZipButton>;
 ```
@@ -17,6 +17,6 @@ import { ZipButton } from '@snitt/pieces/buttons/zip-button';
 - **It rests.** Nothing is drawn off screen or in a hidden tab, and somebody who asked for less motion gets a finished picture that stands still.
 - **It works from the keyboard** wherever it works with a pointer.
 
-[See them all, and play with them](https://snitt.example/pieces). Rather own the code? Each one is a single file you can copy with the shadcn CLI. The page of a piece shows how.
+[See them all, and play with them](https://snitt-ui.vercel.app/pieces). Rather own the code? Each one is a single file you can copy with the shadcn CLI. The page of a piece shows how.
 
 MIT licence.

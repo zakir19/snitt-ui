@@ -1,4 +1,4 @@
-import { Slider, SliderLabel } from '@snitt/react/slider';
+import { Slider, SliderLabel } from '@snitt-ui/react/slider';
 
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 

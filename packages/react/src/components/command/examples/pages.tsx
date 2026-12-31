@@ -1,5 +1,5 @@
 import { PackageIcon, PaletteIcon, UserIcon } from 'lucide-react';
-import { Command, CommandEmpty, CommandFooter, CommandInput, CommandList, type CommandEntry } from '@snitt/react/command';
+import { Command, CommandEmpty, CommandFooter, CommandInput, CommandList, type CommandEntry } from '@snitt-ui/react/command';
 
 const staff = ['Maja Lindqvist', 'Aksel Berg', 'Noor Haddad', 'Jonas Ek'];
 

@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
 
 export default function FieldBasic() {
   return (

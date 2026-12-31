@@ -1,5 +1,5 @@
-import { ColorPicker, ColorPickerContent, ColorPickerTrigger } from '@snitt/react/color-picker';
-import { Field, FieldError, FieldLabel } from '@snitt/react/field';
+import { ColorPicker, ColorPickerContent, ColorPickerTrigger } from '@snitt-ui/react/color-picker';
+import { Field, FieldError, FieldLabel } from '@snitt-ui/react/field';
 
 const colors = {
   fjord: '#1f55d6',

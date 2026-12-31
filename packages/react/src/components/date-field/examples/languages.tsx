@@ -1,6 +1,6 @@
-import { DateField } from '@snitt/react/date-field';
-import { Field, FieldLabel } from '@snitt/react/field';
-import { LocaleProvider } from '@snitt/react/locale-provider';
+import { DateField } from '@snitt-ui/react/date-field';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { LocaleProvider } from '@snitt-ui/react/locale-provider';
 
 export default function Languages() {
   return (

@@ -1,4 +1,4 @@
-import { JsonViewer, JsonViewerSearch } from '@snitt/react/json-viewer';
+import { JsonViewer, JsonViewerSearch } from '@snitt-ui/react/json-viewer';
 
 const colours = ['moss', 'slate', 'rust', 'snow'];
 const catalogue = {

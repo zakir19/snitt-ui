@@ -1,5 +1,5 @@
-import { AreaGraph } from '@snitt/react/chart';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { AreaGraph } from '@snitt-ui/react/chart';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import { useState } from 'react';
 
 // Ninety days up to 10 June 2026: busier towards summer, and at weekends.

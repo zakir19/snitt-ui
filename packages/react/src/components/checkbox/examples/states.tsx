@@ -1,5 +1,5 @@
-import { Checkbox } from '@snitt/react/checkbox';
-import { Field, FieldLabel } from '@snitt/react/field';
+import { Checkbox } from '@snitt-ui/react/checkbox';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
 
 export default function CheckboxStates() {
   return (

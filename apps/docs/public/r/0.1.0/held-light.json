@@ -9,9 +9,9 @@
     "images"
   ],
   "registryDependencies": [
-    "@snitt/pieces-hold",
-    "@snitt/pieces-split",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-hold",
+    "@snitt-ui/pieces-split",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { Plan } from '@snitt/react/plan';
+import { Button } from '@snitt-ui/react/button';
+import { Plan } from '@snitt-ui/react/plan';
 import { useState } from 'react';
 
 export default function PlanChecklist() {

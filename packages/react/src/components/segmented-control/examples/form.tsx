@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { Button } from '@snitt-ui/react/button';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 
 export default function SegmentedControlForm() {
   const [saved, setSaved] = useState('');

@@ -9,9 +9,9 @@
     "pointer"
   ],
   "registryDependencies": [
-    "@snitt/pieces-pointer",
-    "@snitt/pieces-spring",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-pointer",
+    "@snitt-ui/pieces-spring",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

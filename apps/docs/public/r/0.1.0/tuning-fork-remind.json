@@ -9,7 +9,7 @@
     "buttons"
   ],
   "registryDependencies": [
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

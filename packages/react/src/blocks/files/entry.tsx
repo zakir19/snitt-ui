@@ -2,7 +2,7 @@
 
 import { DownloadIcon, EllipsisIcon, FolderIcon, FolderInputIcon, FolderOpenIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 import { useRef, type KeyboardEvent } from 'react';
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,10 +12,10 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '@snitt/react/dropdown-menu';
-import { Editable, EditableActions, EditableArea, EditableError, EditableInput, EditablePreview } from '@snitt/react/editable';
-import { LightboxTrigger } from '@snitt/react/lightbox';
-import { cn } from '@snitt/react/lib/utils';
+} from '@snitt-ui/react/dropdown-menu';
+import { Editable, EditableActions, EditableArea, EditableError, EditableInput, EditablePreview } from '@snitt-ui/react/editable';
+import { LightboxTrigger } from '@snitt-ui/react/lightbox';
+import { cn } from '@snitt-ui/react/lib/utils';
 import type { Entry } from './data.ts';
 
 export type View = 'grid' | 'list';

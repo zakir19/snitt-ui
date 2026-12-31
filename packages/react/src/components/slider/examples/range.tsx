@@ -1,4 +1,4 @@
-import { Slider, SliderLabel, SliderValue } from '@snitt/react/slider';
+import { Slider, SliderLabel, SliderValue } from '@snitt-ui/react/slider';
 
 export default function SliderRange() {
   return (

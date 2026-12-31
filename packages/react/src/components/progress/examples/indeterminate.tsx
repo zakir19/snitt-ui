@@ -1,4 +1,4 @@
-import { Progress, ProgressLabel } from '@snitt/react/progress';
+import { Progress, ProgressLabel } from '@snitt-ui/react/progress';
 
 export default function ProgressIndeterminate() {
   return (

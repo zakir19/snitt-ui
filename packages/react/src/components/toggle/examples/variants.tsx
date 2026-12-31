@@ -1,5 +1,5 @@
 import { BellIcon } from 'lucide-react';
-import { Toggle, type ToggleVariant } from '@snitt/react/toggle';
+import { Toggle, type ToggleVariant } from '@snitt-ui/react/toggle';
 
 const variants: { variant: ToggleVariant; label: string }[] = [
   { variant: 'solid', label: 'Solid' },

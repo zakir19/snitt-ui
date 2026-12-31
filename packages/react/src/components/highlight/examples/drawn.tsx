@@ -1,4 +1,4 @@
-import { Mark } from '@snitt/react/highlight';
+import { Mark } from '@snitt-ui/react/highlight';
 
 export default function HighlightDrawn() {
   return (

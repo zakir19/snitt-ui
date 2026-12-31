@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { UndoTrail, type UndoEntry } from '@snitt/react/undo-trail';
+import { Button } from '@snitt-ui/react/button';
+import { UndoTrail, type UndoEntry } from '@snitt-ui/react/undo-trail';
 import { useState } from 'react';
 
 export default function UndoTrailTime() {

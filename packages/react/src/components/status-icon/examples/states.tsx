@@ -1,4 +1,4 @@
-import { StatusIcon } from '@snitt/react/status-icon';
+import { StatusIcon } from '@snitt-ui/react/status-icon';
 
 const STATES = [
   ['idle', 'Waiting'],

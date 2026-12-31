@@ -1,8 +1,8 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { Field, FieldError, FieldLabel } from '@snitt/react/field';
-import { Rating } from '@snitt/react/rating';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { Rating } from '@snitt-ui/react/rating';
 import { useState } from 'react';
 
 export default function RatingInForm() {

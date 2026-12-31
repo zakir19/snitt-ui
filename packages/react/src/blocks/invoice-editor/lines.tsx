@@ -2,18 +2,18 @@
 
 import { useRef, useState } from 'react';
 import { CopyIcon, PlusIcon, Trash2Icon } from 'lucide-react';
-import { announce, prepareAnnouncer } from '@snitt/react/lib/announce';
-import { useListMotion } from '@snitt/react/hooks/use-list-motion';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Button, ButtonIcon } from '@snitt/react/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@snitt/react/dropdown-menu';
-import { Field, FieldError } from '@snitt/react/field';
-import { Input } from '@snitt/react/input';
-import { NumberField, NumberFieldGroup, NumberFieldInput } from '@snitt/react/number-field';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt/react/select';
-import { Sortable, SortableHandle, SortableItem, SortableMenu } from '@snitt/react/sortable';
-import { DropdownMenuSeparator } from '@snitt/react/dropdown-menu';
+import { announce, prepareAnnouncer } from '@snitt-ui/react/lib/announce';
+import { useListMotion } from '@snitt-ui/react/hooks/use-list-motion';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Button, ButtonIcon } from '@snitt-ui/react/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@snitt-ui/react/dropdown-menu';
+import { Field, FieldError } from '@snitt-ui/react/field';
+import { Input } from '@snitt-ui/react/input';
+import { NumberField, NumberFieldGroup, NumberFieldInput } from '@snitt-ui/react/number-field';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt-ui/react/select';
+import { Sortable, SortableHandle, SortableItem, SortableMenu } from '@snitt-ui/react/sortable';
+import { DropdownMenuSeparator } from '@snitt-ui/react/dropdown-menu';
 import { PRODUCTS, RATES, type Line } from './data.ts';
 
 const WHOLE = { style: 'currency', currency: 'SEK', maximumFractionDigits: 0 } as const;

@@ -1,7 +1,7 @@
 import { LockIcon, StoreIcon, TruckIcon } from 'lucide-react';
-import { useListMotion } from '@snitt/react/hooks/use-list-motion';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Theme } from '@snitt/react/theme-provider';
+import { useListMotion } from '@snitt-ui/react/hooks/use-list-motion';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Theme } from '@snitt-ui/react/theme-provider';
 
 export type Part = 'name' | 'look' | 'product' | 'delivery';
 

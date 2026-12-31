@@ -1,4 +1,4 @@
-import { Calendar } from '@snitt/react/calendar';
+import { Calendar } from '@snitt-ui/react/calendar';
 import { useState } from 'react';
 
 export default function CalendarMultiple() {

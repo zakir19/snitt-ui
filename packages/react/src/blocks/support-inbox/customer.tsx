@@ -1,15 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import { Avatar } from '@snitt/react/avatar';
-import { Badge } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
-import { CopyButton } from '@snitt/react/copy-button';
-import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt/react/description-list';
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@snitt/react/item';
-import { StatusIcon } from '@snitt/react/status-icon';
-import { Swap } from '@snitt/react/swap';
-import { toast } from '@snitt/react/toast';
+import { Avatar } from '@snitt-ui/react/avatar';
+import { Badge } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
+import { CopyButton } from '@snitt-ui/react/copy-button';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt-ui/react/description-list';
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@snitt-ui/react/item';
+import { StatusIcon } from '@snitt-ui/react/status-icon';
+import { Swap } from '@snitt-ui/react/swap';
+import { toast } from '@snitt-ui/react/toast';
 import type { Ticket } from './data.ts';
 
 export type LabelState = 'none' | 'sending' | 'sent';

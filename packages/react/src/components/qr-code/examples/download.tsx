@@ -1,4 +1,4 @@
-import { QRCode, QRCodeDownload } from '@snitt/react/qr-code';
+import { QRCode, QRCodeDownload } from '@snitt-ui/react/qr-code';
 
 export default function QRCodeWithDownload() {
   return (

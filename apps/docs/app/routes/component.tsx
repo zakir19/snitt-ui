@@ -1,10 +1,10 @@
 import { data, Link } from 'react-router';
-import { Badge } from '@snitt/react/badge';
-import { CodeBlock } from '@snitt/react/code-block';
-import { CopyButton } from '@snitt/react/copy-button';
-import { Kbd } from '@snitt/react/kbd';
-import { TableOfContents } from '@snitt/react/table-of-contents';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt/react/tabs';
+import { Badge } from '@snitt-ui/react/badge';
+import { CodeBlock } from '@snitt-ui/react/code-block';
+import { CopyButton } from '@snitt-ui/react/copy-button';
+import { Kbd } from '@snitt-ui/react/kbd';
+import { TableOfContents } from '@snitt-ui/react/table-of-contents';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt-ui/react/tabs';
 import type { Route } from './+types/component.ts';
 import { SITE } from '../lib/site.ts';
 import { getCatalog, getComponent, getSize } from '../lib/data.server.ts';

@@ -1,5 +1,5 @@
-import { BarList } from '@snitt/react/bar-list';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
+import { BarList } from '@snitt-ui/react/bar-list';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import { useState } from 'react';
 
 const periods = {

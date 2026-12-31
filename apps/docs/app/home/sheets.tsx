@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { cn } from '@snitt/react/lib/utils';
+import { cn } from '@snitt-ui/react/lib/utils';
 
 /**
  * Sheets of paper, one for each shade of the brand colour, with an edge that is

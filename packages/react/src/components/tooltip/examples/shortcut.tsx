@@ -1,6 +1,6 @@
 import { BoldIcon, ItalicIcon, LinkIcon } from 'lucide-react';
-import { Button } from '@snitt/react/button';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@snitt/react/tooltip';
+import { Button } from '@snitt-ui/react/button';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@snitt-ui/react/tooltip';
 
 const tools = [
   { name: 'Bold', shortcut: 'mod+b', icon: BoldIcon },

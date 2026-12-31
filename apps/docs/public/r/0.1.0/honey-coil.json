@@ -9,8 +9,8 @@
     "backgrounds"
   ],
   "registryDependencies": [
-    "@snitt/pieces-canvas",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-canvas",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

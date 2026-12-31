@@ -9,9 +9,9 @@
     "pointer"
   ],
   "registryDependencies": [
-    "@snitt/pieces-color",
-    "@snitt/pieces-split",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-color",
+    "@snitt-ui/pieces-split",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

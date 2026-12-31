@@ -1,5 +1,5 @@
-import { Field, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@snitt/react/input-group';
+import { Field, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@snitt-ui/react/input-group';
 
 export default function InputGroupBasic() {
   return (

@@ -1,5 +1,5 @@
-import { Field, FieldLabel, FieldLegend, FieldSet } from '@snitt/react/field';
-import { RadioGroup, RadioGroupItem } from '@snitt/react/radio-group';
+import { Field, FieldLabel, FieldLegend, FieldSet } from '@snitt-ui/react/field';
+import { RadioGroup, RadioGroupItem } from '@snitt-ui/react/radio-group';
 
 export default function RadioGroupBasic() {
   return (

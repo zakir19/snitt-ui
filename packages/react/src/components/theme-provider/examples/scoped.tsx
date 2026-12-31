@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Theme } from '@snitt/react/theme-provider';
+import { Button } from '@snitt-ui/react/button';
+import { Theme } from '@snitt-ui/react/theme-provider';
 
 export default function ThemeScoped() {
   return (

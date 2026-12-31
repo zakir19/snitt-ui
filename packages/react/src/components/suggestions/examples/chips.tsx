@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Suggestion, Suggestions } from '@snitt/react/suggestions';
+import { Suggestion, Suggestions } from '@snitt-ui/react/suggestions';
 
 const followUps = ['Show the orders', 'Email the supplier', 'What else is low?', 'Remind me on Friday'];
 

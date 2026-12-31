@@ -29,7 +29,7 @@ export default defineMeta({
       'Every action has a menu, so nothing needs dragging.',
       'What moved and where to is announced. Each level has its own icon and heading, not only a colour.',
     ],
-    yours: ['Check the level on your server before the agent acts. `levelOf` from `@snitt/react/autonomy/levels` has no React in it.', 'Name it with `aria-label`.'],
+    yours: ['Check the level on your server before the agent acts. `levelOf` from `@snitt-ui/react/autonomy/levels` has no React in it.', 'Name it with `aria-label`.'],
   },
   usage: {
     use: ['Settings for an agent that can do more than answer.'],

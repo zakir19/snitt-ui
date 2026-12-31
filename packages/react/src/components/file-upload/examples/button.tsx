@@ -1,6 +1,6 @@
 'use client';
 
-import { FileUpload, FileUploadList, FileUploadRejections, FileUploadTrigger } from '@snitt/react/file-upload';
+import { FileUpload, FileUploadList, FileUploadRejections, FileUploadTrigger } from '@snitt-ui/react/file-upload';
 import { PaperclipIcon } from 'lucide-react';
 
 export default function FileUploadButton() {

@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Skeleton, SkeletonReveal, SkeletonText } from '@snitt/react/skeleton';
+import { Button } from '@snitt-ui/react/button';
+import { Skeleton, SkeletonReveal, SkeletonText } from '@snitt-ui/react/skeleton';
 import { useEffect, useState } from 'react';
 
 const placeholder = (

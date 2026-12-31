@@ -1,5 +1,5 @@
-import { Banner, BannerClose, BannerContent } from '@snitt/react/banner';
-import { Button } from '@snitt/react/button';
+import { Banner, BannerClose, BannerContent } from '@snitt-ui/react/banner';
+import { Button } from '@snitt-ui/react/button';
 
 export default function BannerSection() {
   return (

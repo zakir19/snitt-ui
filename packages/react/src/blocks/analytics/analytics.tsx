@@ -2,20 +2,20 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import { DownloadIcon } from 'lucide-react';
-import { BarList } from '@snitt/react/bar-list';
-import { Button, ButtonIcon } from '@snitt/react/button';
-import { BarGraph, LineGraph } from '@snitt/react/chart';
-import { DataGrid, dataGridColumns } from '@snitt/react/data-grid';
-import { DateRangePickerButton, type DateRangePickerButtonProps } from '@snitt/react/date-picker';
-import { useLocale } from '@snitt/react/locale-provider';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { StatDelta } from '@snitt/react/stat';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt/react/table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt/react/tabs';
-import { toast, Toaster } from '@snitt/react/toast';
-import { addDays, formatDayRange, type DateRange } from '@snitt/react/lib/dates';
-import { dateFormat, numberFormat } from '@snitt/react/lib/intl';
+import { BarList } from '@snitt-ui/react/bar-list';
+import { Button, ButtonIcon } from '@snitt-ui/react/button';
+import { BarGraph, LineGraph } from '@snitt-ui/react/chart';
+import { DataGrid, dataGridColumns } from '@snitt-ui/react/data-grid';
+import { DateRangePickerButton, type DateRangePickerButtonProps } from '@snitt-ui/react/date-picker';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { StatDelta } from '@snitt-ui/react/stat';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt-ui/react/table';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt-ui/react/tabs';
+import { toast, Toaster } from '@snitt-ui/react/toast';
+import { addDays, formatDayRange, type DateRange } from '@snitt-ui/react/lib/dates';
+import { dateFormat, numberFormat } from '@snitt-ui/react/lib/intl';
 import { FIRST_DAY, LAST_DAY, reportFor, type Comparison, type ProductRow, type Report, type Totals } from './data.ts';
 
 const money: Intl.NumberFormatOptions = { style: 'currency', currency: 'SEK', maximumFractionDigits: 0 };

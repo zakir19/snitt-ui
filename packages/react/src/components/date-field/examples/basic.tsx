@@ -1,5 +1,5 @@
-import { DateField } from '@snitt/react/date-field';
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
+import { DateField } from '@snitt-ui/react/date-field';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
 
 export default function DeliveryDate() {
   return (

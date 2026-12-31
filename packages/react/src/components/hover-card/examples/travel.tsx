@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { createHoverCardHandle, HoverCard, HoverCardContent, HoverCardTrigger } from '@snitt/react/hover-card';
+import { createHoverCardHandle, HoverCard, HoverCardContent, HoverCardTrigger } from '@snitt-ui/react/hover-card';
 
 const products = [
   { id: 'shell', name: 'Fjäll shell', price: '1 895 kr', about: 'Waterproof jacket. 34 in stock.' },

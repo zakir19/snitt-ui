@@ -16,7 +16,7 @@ export default defineMeta({
   motion: 'Two cuts cross under the dot and go where it goes, so the four pieces grow and shrink with it. Let go, and it all slides to the nearest stop.',
   examples: [
     { id: 'rewrite', title: 'Rewriting an email', description: 'With Rewrite beside it, the words travel to their new places.' },
-    { id: 'instruction', title: 'What the model gets', description: '`toneInstruction` turns the dot into one sentence for the prompt. On a server, import it from `@snitt/react/tone-pad/tone`.' },
+    { id: 'instruction', title: 'What the model gets', description: '`toneInstruction` turns the dot into one sentence for the prompt. On a server, import it from `@snitt-ui/react/tone-pad/tone`.' },
   ],
   keyboard: [
     { keys: ['ArrowLeft', 'ArrowRight'], does: 'Moves the dot one stop sideways.' },

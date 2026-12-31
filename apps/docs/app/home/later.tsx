@@ -1,4 +1,4 @@
-import { useInView } from '@snitt/react/hooks/use-in-view';
+import { useInView } from '@snitt-ui/react/hooks/use-in-view';
 import { Component, useEffect, useRef, useState, type ComponentType, type Key, type ReactNode, type RefObject } from 'react';
 
 export interface LaterProps<Props extends object> {

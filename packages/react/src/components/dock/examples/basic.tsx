@@ -1,4 +1,4 @@
-import { Dock, DockItem, DockSeparator } from '@snitt/react/dock';
+import { Dock, DockItem, DockSeparator } from '@snitt-ui/react/dock';
 import { ChartColumnIcon, InboxIcon, MailIcon, SettingsIcon, ShirtIcon, UsersIcon } from 'lucide-react';
 import { useState } from 'react';
 

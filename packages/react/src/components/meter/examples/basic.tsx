@@ -1,5 +1,5 @@
-import { Button } from '@snitt/react/button';
-import { Meter, MeterLabel, MeterValue, type MeterThreshold } from '@snitt/react/meter';
+import { Button } from '@snitt-ui/react/button';
+import { Meter, MeterLabel, MeterValue, type MeterThreshold } from '@snitt-ui/react/meter';
 import { useState } from 'react';
 
 const LEVELS: MeterThreshold[] = [

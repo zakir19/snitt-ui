@@ -1,6 +1,6 @@
 import { PauseIcon, PlayIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 
 /** Stops everything on the page that moves by itself. Pieces listen for `data-motion`. */
 export function PauseButton({ size }: { size?: 'sm' }) {

@@ -1,4 +1,4 @@
-import { StatusDot, type Status } from '@snitt/react/status-dot';
+import { StatusDot, type Status } from '@snitt-ui/react/status-dot';
 
 const STAFF: [string, Status, string][] = [
   ['Maja Lindqvist', 'online', 'Online'],

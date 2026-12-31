@@ -1,6 +1,6 @@
 'use client';
 
-import { Autonomy } from '@snitt/react/autonomy';
+import { Autonomy } from '@snitt-ui/react/autonomy';
 
 const actions = [
   { id: 'stock', title: 'Check the stock' },

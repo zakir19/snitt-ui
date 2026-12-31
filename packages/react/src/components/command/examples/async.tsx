@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Command, CommandEmpty, CommandInput, CommandList, type CommandEntry } from '@snitt/react/command';
+import { Command, CommandEmpty, CommandInput, CommandList, type CommandEntry } from '@snitt-ui/react/command';
 
 const customers: CommandEntry[] = [
   { value: 'elin', label: 'Elin Sjöberg', description: 'elin@fjallsport.example' },

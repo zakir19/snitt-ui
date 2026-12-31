@@ -1,5 +1,5 @@
-import { BreadcrumbTrail } from '@snitt/react/breadcrumb';
-import { Button } from '@snitt/react/button';
+import { BreadcrumbTrail } from '@snitt-ui/react/breadcrumb';
+import { Button } from '@snitt-ui/react/button';
 import { useState } from 'react';
 
 const path = ['Files', 'Suppliers', 'Autumn order', 'Invoices', 'June'];

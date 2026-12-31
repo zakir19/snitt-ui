@@ -16,7 +16,7 @@ import {
   SidebarMenuSubTrigger,
   SidebarProvider,
   SidebarTrigger,
-} from '@snitt/react/sidebar';
+} from '@snitt-ui/react/sidebar';
 import { ChartColumnIcon, HouseIcon, InboxIcon, MountainIcon, SettingsIcon, ShirtIcon, UsersIcon } from 'lucide-react';
 import { useState } from 'react';
 

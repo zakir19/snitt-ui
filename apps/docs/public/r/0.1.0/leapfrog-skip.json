@@ -9,8 +9,8 @@
     "icons"
   ],
   "registryDependencies": [
-    "@snitt/pieces-spring",
-    "@snitt/pieces-style"
+    "@snitt-ui/pieces-spring",
+    "@snitt-ui/pieces-style"
   ],
   "files": [
     {

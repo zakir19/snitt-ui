@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { ButtonGroup, ButtonGroupText } from '@snitt/react/button-group';
-import { Input } from '@snitt/react/input';
+import { Button } from '@snitt-ui/react/button';
+import { ButtonGroup, ButtonGroupText } from '@snitt-ui/react/button-group';
+import { Input } from '@snitt-ui/react/input';
 
 export default function ButtonGroupInput() {
   const [code, setCode] = useState('');

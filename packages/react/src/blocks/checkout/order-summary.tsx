@@ -2,14 +2,14 @@
 
 import { useId, useState } from 'react';
 import { ChevronDownIcon } from 'lucide-react';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Button } from '@snitt/react/button';
-import { Field, FieldDescription, FieldError, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit, type FormErrors } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@snitt/react/item';
-import { NumberField } from '@snitt/react/number-field';
-import { NumberTicker } from '@snitt/react/number-ticker';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldDescription, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit, type FormErrors } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@snitt-ui/react/item';
+import { NumberField } from '@snitt-ui/react/number-field';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
 
 export interface Line {
   id: string;

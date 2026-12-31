@@ -7,7 +7,7 @@ import {
   ComboboxList,
   ComboboxTrigger,
   ComboboxValue,
-} from '@snitt/react/combobox';
+} from '@snitt-ui/react/combobox';
 
 const staff = ['Maja Lindqvist', 'Aksel Berg', 'Noor Haddad', 'Jonas Ek'];
 

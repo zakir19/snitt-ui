@@ -1,5 +1,5 @@
 import { BoldIcon, ItalicIcon, UnderlineIcon } from 'lucide-react';
-import { Toggle } from '@snitt/react/toggle';
+import { Toggle } from '@snitt-ui/react/toggle';
 
 export default function ToggleSizes() {
   return (

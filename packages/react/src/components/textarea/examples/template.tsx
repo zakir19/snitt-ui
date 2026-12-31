@@ -1,8 +1,8 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { Field, FieldLabel } from '@snitt/react/field';
-import { Textarea } from '@snitt/react/textarea';
+import { Button } from '@snitt-ui/react/button';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
+import { Textarea } from '@snitt-ui/react/textarea';
 import { useState } from 'react';
 
 const reply = [

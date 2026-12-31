@@ -1,4 +1,4 @@
-import { Approval, ApprovalActions, ApprovalDetails } from '@snitt/react/approval';
+import { Approval, ApprovalActions, ApprovalDetails } from '@snitt-ui/react/approval';
 
 export default function ApprovalDestructive() {
   return (

@@ -1,4 +1,4 @@
-import { Terminal } from '@snitt/react/terminal';
+import { Terminal } from '@snitt-ui/react/terminal';
 
 const output = [
   '\u001b[1mImporting products\u001b[0m from supplier.csv',

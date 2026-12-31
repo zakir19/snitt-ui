@@ -27,7 +27,7 @@ export default defineMeta({
     ],
     yours: [
       'Name it with `aria-label` or a label.',
-      'Say how many results there are, with `announce()` from `@snitt/react/lib/announce`.',
+      'Say how many results there are, with `announce()` from `@snitt-ui/react/lib/announce`.',
       'Put it in a `<search>` element or a form with `role="search"` when it searches the whole site.',
     ],
   },

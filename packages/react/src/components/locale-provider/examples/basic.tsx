@@ -1,4 +1,4 @@
-import { LocaleProvider, useLocale } from '@snitt/react/locale-provider';
+import { LocaleProvider, useLocale } from '@snitt-ui/react/locale-provider';
 
 function Invoice() {
   const locale = useLocale();

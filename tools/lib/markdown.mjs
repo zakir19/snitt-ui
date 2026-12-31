@@ -12,12 +12,12 @@ export function readKeys(keys) {
   return keys.length > 1 && MODIFIERS.has(keys[0].toLowerCase()) ? [keys.join('+')] : keys;
 }
 
-/** `@snitt/react/button` becomes the path the shadcn CLI copies it to. */
+/** `@snitt-ui/react/button` becomes the path the shadcn CLI copies it to. */
 export function asCopied(code) {
   return code
-    .replace(/@snitt\/react\/(hooks|lib)\//g, '@/$1/')
-    .replace(/@snitt\/react\/theme/g, '@snitt/react/theme')
-    .replace(/@snitt\/react\/(?!theme)/g, '@/components/ui/');
+    .replace(/@snitt-ui\/react\/(hooks|lib)\//g, '@/$1/')
+    .replace(/@snitt-ui\/react\/theme/g, '@snitt-ui/react/theme')
+    .replace(/@snitt-ui\/react\/(?!theme)/g, '@/components/ui/');
 }
 
 function propsTable({ name, description, props, bases }) {
@@ -44,8 +44,8 @@ export function componentMarkdown(component, { homepage }) {
     `# ${title}`,
     summary,
     aliases.length ? `Also known as: ${aliases.join(', ')}.` : '',
-    `## Install\n\n\`\`\`sh\n# copy the code into your project\nnpx shadcn@latest add @snitt/${name}\n\n# or use the package\nnpm install @snitt/react${peers.length ? ` ${peers.join(' ')}` : ''}\n\`\`\``,
-    `## Import\n\n\`\`\`tsx\nimport { ${exported} } from '@snitt/react/${name}';\n// copied with the CLI: '@/components/ui/${name}'\n\`\`\``,
+    `## Install\n\n\`\`\`sh\n# copy the code into your project\nnpx shadcn@latest add @snitt-ui/${name}\n\n# or use the package\nnpm install @snitt-ui/react${peers.length ? ` ${peers.join(' ')}` : ''}\n\`\`\``,
+    `## Import\n\n\`\`\`tsx\nimport { ${exported} } from '@snitt-ui/react/${name}';\n// copied with the CLI: '@/components/ui/${name}'\n\`\`\``,
     `## Anatomy\n\n\`\`\`tsx\n${anatomy}\n\`\`\``,
     usage?.use?.length ? `## Use it for\n\n${list(usage.use)}` : '',
     usage?.avoid?.length ? `## Use something else for\n\n${list(usage.avoid)}` : '',

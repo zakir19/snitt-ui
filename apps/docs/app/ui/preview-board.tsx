@@ -1,19 +1,19 @@
 import { ArchiveIcon, BellIcon, MoreHorizontalIcon, PackageCheckIcon, TruckIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { Avatar, AvatarBadge } from '@snitt/react/avatar';
-import { Badge } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
-import { Checkbox } from '@snitt/react/checkbox';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@snitt/react/dropdown-menu';
-import { Field, FieldGroup, FieldLabel } from '@snitt/react/field';
-import { cn } from '@snitt/react/lib/utils';
-import { Meter, MeterLabel, MeterValue } from '@snitt/react/meter';
-import { NumberField } from '@snitt/react/number-field';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt/react/select';
-import { Switch } from '@snitt/react/switch';
-import { toast } from '@snitt/react/toast';
+import { Avatar, AvatarBadge } from '@snitt-ui/react/avatar';
+import { Badge } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
+import { Checkbox } from '@snitt-ui/react/checkbox';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@snitt-ui/react/dropdown-menu';
+import { Field, FieldGroup, FieldLabel } from '@snitt-ui/react/field';
+import { cn } from '@snitt-ui/react/lib/utils';
+import { Meter, MeterLabel, MeterValue } from '@snitt-ui/react/meter';
+import { NumberField } from '@snitt-ui/react/number-field';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@snitt-ui/react/select';
+import { Switch } from '@snitt-ui/react/switch';
+import { toast } from '@snitt-ui/react/toast';
 
 /** What is inside a piece. The frame around it is up to the page. */
 function Content({ className, children }: { className?: string; children: ReactNode }) {

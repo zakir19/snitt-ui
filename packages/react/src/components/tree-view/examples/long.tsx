@@ -1,4 +1,4 @@
-import { TreeView, type TreeNode } from '@snitt/react/tree-view';
+import { TreeView, type TreeNode } from '@snitt-ui/react/tree-view';
 
 const orders: TreeNode[] = Array.from({ length: 40 }, (_, week) => ({
   id: `week-${week + 1}`,

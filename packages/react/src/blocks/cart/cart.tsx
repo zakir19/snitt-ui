@@ -3,22 +3,22 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { CheckIcon, TruckIcon } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@snitt/react/alert';
-import { AutoHeight } from '@snitt/react/auto-height';
-import { Button } from '@snitt/react/button';
-import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt/react/empty';
-import { Field, FieldDescription, FieldError, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit, type FormErrors } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@snitt/react/item';
-import { announce, prepareAnnouncer } from '@snitt/react/lib/announce';
-import { numberFormat } from '@snitt/react/lib/intl';
-import { Link } from '@snitt/react/link';
-import { useLocale } from '@snitt/react/locale-provider';
-import { NumberField } from '@snitt/react/number-field';
-import { NumberTicker } from '@snitt/react/number-ticker';
-import { Progress } from '@snitt/react/progress';
-import { Swap } from '@snitt/react/swap';
+import { Alert, AlertDescription, AlertTitle } from '@snitt-ui/react/alert';
+import { AutoHeight } from '@snitt-ui/react/auto-height';
+import { Button } from '@snitt-ui/react/button';
+import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt-ui/react/empty';
+import { Field, FieldDescription, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit, type FormErrors } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@snitt-ui/react/item';
+import { announce, prepareAnnouncer } from '@snitt-ui/react/lib/announce';
+import { numberFormat } from '@snitt-ui/react/lib/intl';
+import { Link } from '@snitt-ui/react/link';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { NumberField } from '@snitt-ui/react/number-field';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
+import { Progress } from '@snitt-ui/react/progress';
+import { Swap } from '@snitt-ui/react/swap';
 import { ProductArt, type ArtName } from './product-art.tsx';
 
 interface Product {

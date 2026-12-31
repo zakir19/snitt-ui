@@ -4,15 +4,15 @@ import { ADD_REGISTRY } from '../lib/site.ts';
 /** What the command line really answers, for a project with two copied components in it. */
 const SESSION: { command?: string; says?: string }[] = [
   { command: ADD_REGISTRY },
-  { command: 'npx shadcn@latest add @snitt/theme @snitt/button @snitt/dialog' },
-  { command: 'npx @snitt/cli status' },
+  { command: 'npx shadcn@latest add @snitt-ui/theme @snitt-ui/button @snitt-ui/dialog' },
+  { command: 'npx @snitt-ui/cli status' },
   { says: 'button  up to date, edited by you\ndialog  up to date\n\nEverything is up to date.' },
 ];
 
 const WAYS = [
-  { title: 'With Tailwind CSS 4', text: 'One line in your stylesheet, after Tailwind itself. It brings the theme and tells Tailwind where to look.', line: "@import '@snitt/react/snitt.css';" },
-  { title: 'Without Tailwind', text: 'Import the ready-made stylesheet once. Your own CSS wins over it, because ours sits in cascade layers.', line: "import '@snitt/react/styles.css';" },
-  { title: 'One at a time', text: 'Every component has its own entry, so a page only carries what it uses.', line: "import { Button } from '@snitt/react/button';" },
+  { title: 'With Tailwind CSS 4', text: 'One line in your stylesheet, after Tailwind itself. It brings the theme and tells Tailwind where to look.', line: "@import '@snitt-ui/react/snitt.css';" },
+  { title: 'Without Tailwind', text: 'Import the ready-made stylesheet once. Your own CSS wins over it, because ours sits in cascade layers.', line: "import '@snitt-ui/react/styles.css';" },
+  { title: 'One at a time', text: 'Every component has its own entry, so a page only carries what it uses.', line: "import { Button } from '@snitt-ui/react/button';" },
 ];
 
 /** How it gets into a project. */

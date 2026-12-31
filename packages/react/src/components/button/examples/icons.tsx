@@ -1,5 +1,5 @@
 import { DownloadIcon, PlusIcon, SettingsIcon } from 'lucide-react';
-import { Button, ButtonIcon } from '@snitt/react/button';
+import { Button, ButtonIcon } from '@snitt-ui/react/button';
 
 export default function ButtonIcons() {
   return (

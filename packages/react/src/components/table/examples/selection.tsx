@@ -1,5 +1,5 @@
-import { Checkbox } from '@snitt/react/checkbox';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt/react/table';
+import { Checkbox } from '@snitt-ui/react/checkbox';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@snitt-ui/react/table';
 import { useState } from 'react';
 
 const orders = [

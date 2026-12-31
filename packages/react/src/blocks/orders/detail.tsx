@@ -2,13 +2,13 @@
 
 import { XIcon } from 'lucide-react';
 import type { Ref } from 'react';
-import { Badge, BadgeDot } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
-import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt/react/description-list';
-import { useLocale } from '@snitt/react/locale-provider';
-import { dateFormat, numberFormat } from '@snitt/react/lib/intl';
-import { Stepper, StepperItem, StepperList, StepperTitle, StepperTrigger } from '@snitt/react/stepper';
-import { TextMorph } from '@snitt/react/text-morph';
+import { Badge, BadgeDot } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@snitt-ui/react/description-list';
+import { useLocale } from '@snitt-ui/react/locale-provider';
+import { dateFormat, numberFormat } from '@snitt-ui/react/lib/intl';
+import { Stepper, StepperItem, StepperList, StepperTitle, StepperTrigger } from '@snitt-ui/react/stepper';
+import { TextMorph } from '@snitt-ui/react/text-morph';
 import { statuses, type Order, type Status } from './data.ts';
 
 const money: Intl.NumberFormatOptions = { style: 'currency', currency: 'SEK', maximumFractionDigits: 0 };

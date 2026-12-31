@@ -1,6 +1,6 @@
 import { ArchiveIcon, DownloadIcon, PrinterIcon } from 'lucide-react';
-import { Button } from '@snitt/react/button';
-import { ButtonGroup } from '@snitt/react/button-group';
+import { Button } from '@snitt-ui/react/button';
+import { ButtonGroup } from '@snitt-ui/react/button-group';
 
 export default function ButtonGroupBasic() {
   return (

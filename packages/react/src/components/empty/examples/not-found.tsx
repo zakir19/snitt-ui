@@ -1,5 +1,5 @@
-import { LinkButton } from '@snitt/react/button';
-import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt/react/empty';
+import { LinkButton } from '@snitt-ui/react/button';
+import { Empty, EmptyActions, EmptyArt, EmptyDescription, EmptyMedia, EmptyTitle } from '@snitt-ui/react/empty';
 
 export default function EmptyNotFound() {
   return (

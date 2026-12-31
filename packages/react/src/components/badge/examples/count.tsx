@@ -1,5 +1,5 @@
-import { CountBadge } from '@snitt/react/badge';
-import { Button } from '@snitt/react/button';
+import { CountBadge } from '@snitt-ui/react/badge';
+import { Button } from '@snitt-ui/react/button';
 import { BellIcon, ShoppingBagIcon } from 'lucide-react';
 import { useState } from 'react';
 

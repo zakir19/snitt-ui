@@ -5,7 +5,7 @@ import {
   NumberFieldIncrement,
   NumberFieldInput,
   NumberFieldScrubArea,
-} from '@snitt/react/number-field';
+} from '@snitt-ui/react/number-field';
 import { useId } from 'react';
 
 export default function NumberFieldScrub() {

@@ -1,4 +1,4 @@
-import { ScrollArea } from '@snitt/react/scroll-area';
+import { ScrollArea } from '@snitt-ui/react/scroll-area';
 
 const activity = [
   ['Maja Lindqvist', 'packed order 1042'],

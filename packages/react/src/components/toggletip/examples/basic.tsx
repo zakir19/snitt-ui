@@ -1,4 +1,4 @@
-import { Toggletip, ToggletipContent, ToggletipTrigger } from '@snitt/react/toggletip';
+import { Toggletip, ToggletipContent, ToggletipTrigger } from '@snitt-ui/react/toggletip';
 
 export default function ToggletipBasic() {
   return (

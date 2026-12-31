@@ -1,4 +1,4 @@
-import { Button } from '@snitt/react/button';
+import { Button } from '@snitt-ui/react/button';
 import {
   FloatingPanel,
   FloatingPanelArrange,
@@ -9,7 +9,7 @@ import {
   FloatingPanelTitle,
   FloatingPanelTrigger,
   type FloatingPanelLayout,
-} from '@snitt/react/floating-panel';
+} from '@snitt-ui/react/floating-panel';
 import { useState } from 'react';
 
 const stock = [

@@ -1,6 +1,6 @@
-import type { KanbanOrder } from '@snitt/react/kanban';
+import type { KanbanOrder } from '@snitt-ui/react/kanban';
 
-/** Stands in for the day the page is opened. Use `today()` from `@snitt/react/lib/dates` with real data. */
+/** Stands in for the day the page is opened. Use `today()` from `@snitt-ui/react/lib/dates` with real data. */
 export const TODAY = '2026-06-10';
 
 export const staff = ['Maja Lindqvist', 'Aksel Berg', 'Noor Haddad', 'Jonas Ek'];

@@ -1,7 +1,7 @@
 'use client';
 
-import { SegmentedControl, SegmentedControlItem } from '@snitt/react/segmented-control';
-import { ThemeProvider, useTheme, type ThemeSetting } from '@snitt/react/theme-provider';
+import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
+import { ThemeProvider, useTheme, type ThemeSetting } from '@snitt-ui/react/theme-provider';
 
 function Choice() {
   const { theme, setTheme } = useTheme();

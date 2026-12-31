@@ -1,4 +1,4 @@
-import { Link } from '@snitt/react/link';
+import { Link } from '@snitt-ui/react/link';
 
 export default function LinkInline() {
   return (

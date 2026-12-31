@@ -1,4 +1,4 @@
-import { VoiceInput, VoiceInputBar, VoiceInputButton, VoiceInputMessage } from '@snitt/react/voice-input';
+import { VoiceInput, VoiceInputBar, VoiceInputButton, VoiceInputMessage } from '@snitt-ui/react/voice-input';
 
 // These stand in for what the browser answers. Leave `getStream` out in your app.
 const blocked = () => Promise.reject(new DOMException('No', 'NotAllowedError'));

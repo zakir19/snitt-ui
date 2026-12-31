@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { Reasoning, ReasoningContent, ReasoningTrigger } from '@snitt/react/reasoning';
+import { Button } from '@snitt-ui/react/button';
+import { Reasoning, ReasoningContent, ReasoningTrigger } from '@snitt-ui/react/reasoning';
 import { useEffect, useState } from 'react';
 
 const words = (

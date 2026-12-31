@@ -1,4 +1,4 @@
-import { ToolCall, type ToolPart, type ToolRenderers } from '@snitt/react/tool-call';
+import { ToolCall, type ToolPart, type ToolRenderers } from '@snitt-ui/react/tool-call';
 
 const part: ToolPart = {
   type: 'tool-searchProducts',

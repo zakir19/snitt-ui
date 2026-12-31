@@ -22,7 +22,7 @@ The name is from the Swedish *gränssnitt*, interface. Taken apart it says “bo
 | --- | --- | --- |
 | Good for | Teams that want updates with a version number | Teams that want to change how components work |
 | Changing the look | Theme, `className` | Anything |
-| Updating | `npm update` | `npx @snitt/cli upgrade`, which merges |
+| Updating | `npm update` | `npx @snitt-ui/cli upgrade`, which merges |
 
 You can mix them. Many projects use the package and copy the two or three components they want to rebuild.
 

@@ -7,7 +7,7 @@ import {
   KanbanColumnHeader,
   KanbanMenu,
   type KanbanOrder,
-} from '@snitt/react/kanban';
+} from '@snitt-ui/react/kanban';
 
 const tasks: Record<string, { title: string; who: string }> = {
   zip: { title: 'Replace the zip on order 1042', who: 'Noor Haddad' },

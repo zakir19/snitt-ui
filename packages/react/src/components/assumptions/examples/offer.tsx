@@ -1,7 +1,7 @@
 'use client';
 
-import { Assumptions, AssumptionsList, AssumptionsUpdate, AssumptionText, type AssumptionValues } from '@snitt/react/assumptions';
-import { NumberTicker } from '@snitt/react/number-ticker';
+import { Assumptions, AssumptionsList, AssumptionsUpdate, AssumptionText, type AssumptionValues } from '@snitt-ui/react/assumptions';
+import { NumberTicker } from '@snitt-ui/react/number-ticker';
 import { useState } from 'react';
 
 const items = [

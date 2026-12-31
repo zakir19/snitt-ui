@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Listbox, ListboxItem } from '@snitt/react/listbox';
+import { Listbox, ListboxItem } from '@snitt-ui/react/listbox';
 
 const columns = ['Order', 'Customer', 'Date', 'Status', 'Carrier', 'Total', 'Note'];
 

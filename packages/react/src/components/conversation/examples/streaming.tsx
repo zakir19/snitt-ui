@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Button } from '@snitt/react/button';
-import { Conversation, ConversationContent, ConversationScrollButton } from '@snitt/react/conversation';
-import { Message, MessageContent } from '@snitt/react/message';
+import { Button } from '@snitt-ui/react/button';
+import { Conversation, ConversationContent, ConversationScrollButton } from '@snitt-ui/react/conversation';
+import { Message, MessageContent } from '@snitt-ui/react/message';
 
 const reply = Array.from(
   { length: 12 },

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sortable, SortableHandle, SortableItem, SortableMenu } from '@snitt/react/sortable';
+import { Sortable, SortableHandle, SortableItem, SortableMenu } from '@snitt-ui/react/sortable';
 
 const products: Record<string, string> = {
   shell: 'Shell jacket',

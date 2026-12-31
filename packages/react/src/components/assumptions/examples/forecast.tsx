@@ -1,6 +1,6 @@
 'use client';
 
-import { Assumptions, AssumptionsList, AssumptionsUpdate, AssumptionText, type AssumptionValues } from '@snitt/react/assumptions';
+import { Assumptions, AssumptionsList, AssumptionsUpdate, AssumptionText, type AssumptionValues } from '@snitt-ui/react/assumptions';
 import { useState } from 'react';
 
 const items = [

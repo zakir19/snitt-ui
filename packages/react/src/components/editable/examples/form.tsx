@@ -1,8 +1,8 @@
 'use client';
 
-import { Button } from '@snitt/react/button';
-import { Editable, EditableActions, EditableArea, EditableError, EditableInput, EditablePreview, EditableTrigger } from '@snitt/react/editable';
-import { Field, FieldLabel } from '@snitt/react/field';
+import { Button } from '@snitt-ui/react/button';
+import { Editable, EditableActions, EditableArea, EditableError, EditableInput, EditablePreview, EditableTrigger } from '@snitt-ui/react/editable';
+import { Field, FieldLabel } from '@snitt-ui/react/field';
 import { useState } from 'react';
 
 export default function EditableInForm() {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Conversation, ConversationContent, ConversationScrollButton } from '@snitt/react/conversation';
-import { Message, MessageContent } from '@snitt/react/message';
-import { Spinner } from '@snitt/react/spinner';
+import { Conversation, ConversationContent, ConversationScrollButton } from '@snitt-ui/react/conversation';
+import { Message, MessageContent } from '@snitt-ui/react/message';
+import { Spinner } from '@snitt-ui/react/spinner';
 
 const people = ['Maja', 'Aksel', 'Noor', 'Jonas'];
 const line = (number: number) => `${people[number % 4]} packed order ${4000 + number}.`;

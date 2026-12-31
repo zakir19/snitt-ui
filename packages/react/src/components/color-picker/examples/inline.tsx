@@ -7,7 +7,7 @@ import {
   ColorPickerPanel,
   ColorPickerSliders,
   ColorPickerSwatches,
-} from '@snitt/react/color-picker';
+} from '@snitt-ui/react/color-picker';
 import { useState } from 'react';
 
 const colors = ['#2f5d50', '#1f55d6', '#b4482f', '#d99a21', '#6b4c7a'];

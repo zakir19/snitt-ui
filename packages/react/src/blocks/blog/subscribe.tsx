@@ -1,9 +1,9 @@
 'use client';
 
-import { Field, FieldError, FieldLabel } from '@snitt/react/field';
-import { Form, FormSubmit } from '@snitt/react/form';
-import { Input } from '@snitt/react/input';
-import { TextMorph } from '@snitt/react/text-morph';
+import { Field, FieldError, FieldLabel } from '@snitt-ui/react/field';
+import { Form, FormSubmit } from '@snitt-ui/react/form';
+import { Input } from '@snitt-ui/react/input';
+import { TextMorph } from '@snitt-ui/react/text-morph';
 
 /** Stands in for your mailing list. */
 const subscribe = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 900));

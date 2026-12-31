@@ -1,7 +1,7 @@
 'use client';
 
-import { ColorPicker, ColorPickerContent, ColorPickerTrigger } from '@snitt/react/color-picker';
-import { Field, FieldDescription, FieldLabel } from '@snitt/react/field';
+import { ColorPicker, ColorPickerContent, ColorPickerTrigger } from '@snitt-ui/react/color-picker';
+import { Field, FieldDescription, FieldLabel } from '@snitt-ui/react/field';
 import { useState } from 'react';
 
 export default function ColorPickerSeeThrough() {

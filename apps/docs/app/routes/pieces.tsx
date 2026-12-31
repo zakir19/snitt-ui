@@ -1,9 +1,9 @@
 import { useDeferredValue, useEffect, useState } from 'react';
-import { useHydrated } from '@snitt/react/hooks/use-hydrated';
+import { useHydrated } from '@snitt-ui/react/hooks/use-hydrated';
 import { Link, useSearchParams } from 'react-router';
-import { Button } from '@snitt/react/button';
-import { Empty, EmptyDescription, EmptyTitle } from '@snitt/react/empty';
-import { SearchField } from '@snitt/react/search-field';
+import { Button } from '@snitt-ui/react/button';
+import { Empty, EmptyDescription, EmptyTitle } from '@snitt-ui/react/empty';
+import { SearchField } from '@snitt-ui/react/search-field';
 import type { Route } from './+types/pieces.ts';
 import { getPieces, type PieceEntry } from '../lib/data.server.ts';
 import { pageMeta } from '../lib/meta.ts';
