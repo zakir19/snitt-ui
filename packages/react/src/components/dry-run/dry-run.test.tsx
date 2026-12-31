@@ -26,6 +26,12 @@ describe('DryRun', () => {
     expect((await findViolations()).join('\n')).toBe('');
   });
 
+  it('can still be read under the pointer', async () => {
+    await render(example());
+    await userEvent.hover(row('Tarn jacket'));
+    expect((await findViolations()).join('\n')).toBe('');
+  });
+
   it('switches between now and after with the arrow keys', async () => {
     await render(example());
     await userEvent.keyboard('{Tab}{ArrowLeft}');

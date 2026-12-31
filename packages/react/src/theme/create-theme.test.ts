@@ -11,7 +11,7 @@ function pairs(text: number, edge: number): [ColorToken, ColorToken, number][] {
   const fills: ColorToken[] = [...surfaces, 'secondary', 'accent'];
   return [
     ...fills.map((s): [ColorToken, ColorToken, number] => ['foreground', s, 7]),
-    ...fills.map((s): [ColorToken, ColorToken, number] => ['muted-foreground', s, text]),
+    ...[...fills, 'secondary-hover' as const].map((s): [ColorToken, ColorToken, number] => ['muted-foreground', s, text]),
     ...surfaces.map((s): [ColorToken, ColorToken, number] => ['input', s, edge]),
     ...[...surfaces, 'secondary' as const].map((s): [ColorToken, ColorToken, number] => ['ring', s, 3]),
     ...INTENTS.flatMap((intent): [ColorToken, ColorToken, number][] => [

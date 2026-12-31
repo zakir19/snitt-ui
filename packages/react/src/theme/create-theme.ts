@@ -218,7 +218,8 @@ function buildMode(
   const foreground = light ? grey(0.205, 0.016) : grey(0.955, 0.005);
   const mutedForeground = fit(
     { l: light ? 0.49 : 0.72, c: 0.014 * neutral.chroma, h: neutral.hue },
-    [...surfaces, secondary, accent],
+    // Also under the pointer: the quiet line in a row is still read while the row is hovered.
+    [...surfaces, secondary, secondaryHover, accent],
     textRatio,
     away,
   );
