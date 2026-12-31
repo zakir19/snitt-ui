@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "customConditions": ["snitt-source"],
+    "rootDirs": [".", "./.react-router/types"]
+  },
+  "include": ["app", "*.ts", ".react-router/types/**/*"]
+}

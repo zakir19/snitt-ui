@@ -1,0 +1,58 @@
+/* Only our own files. The generated documentation next to them is full of class names as text. */
+@import 'tailwindcss' source(none);
+@import '@snitt/react/snitt.css';
+
+@source './';
+@source not './home';
+@source not './landing';
+@source '../../../packages/react/src/blocks';
+@source '../../../packages/react/src/components/*/examples';
+
+@theme inline {
+  --font-sans: 'Snitt Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+/* The home page has a much smaller stylesheet of its own, home/tailwind.css. */
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+    scroll-padding-top: 5rem;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/*
+ * Where an example stands. It is centred, but one that sets its own largest
+ * width gets the room it would have on a page.
+ */
+@utility example-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  & > :where([class*='max-w-']:not([class*='max-w-full'], [class*='w-fit'])) {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+}
+
+/* The cut between pieces of a page. The same idea as in a control, at the size of a page. */
+@utility page-cut {
+  display: grid;
+  gap: calc(var(--cut) * 3);
+}
+
+@utility page-piece {
+  @apply sn-surface;
+  border-radius: 0.5rem;
+  background-color: var(--card);
+  color: var(--card-foreground);
+}

@@ -1,0 +1,20 @@
+/* A marker drawn behind words, from their start and on over every line. */
+@utility snitt-marker {
+  background-image: linear-gradient(var(--snitt-mark, transparent), var(--snitt-mark, transparent));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0% 100%;
+  transition: background-size 280ms var(--ease-snap);
+
+  &:dir(rtl) {
+    background-position: 100% 0;
+  }
+
+  &:is([data-linked], [data-stale]) {
+    background-size: 100% 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

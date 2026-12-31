@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pieces-random",
+  "type": "registry:component",
+  "title": "Pieces kit: random",
+  "description": "Chance that comes out the same on the server and in the browser. `Math.random()` in a render makes the two disagree.",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/kit/random.ts",
+      "type": "registry:component",
+      "target": "components/pieces/kit/random.ts",
+      "content": "/**\n * Chance that comes out the same on the server and in the browser.\n * `Math.random()` in a render makes the two disagree.\n */\nexport function createRandom(seed = 1): () => number {\n  let state = seed >>> 0 || 1;\n  return () => {\n    state = (state + 0x6d2b79f5) | 0;\n    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);\n    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;\n    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;\n  };\n}\n\n/** A number from 0 to 1 that belongs to a place. The same place always gives the same number. */\nexport function hash(x: number, y = 0): number {\n  let mixed = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263);\n  mixed = Math.imul(mixed ^ (mixed >>> 13), 1274126177);\n  return ((mixed ^ (mixed >>> 16)) >>> 0) / 4294967296;\n}\n\nconst ease = (t: number): number => t * t * (3 - 2 * t);\nconst mix = (from: number, to: number, t: number): number => from + (to - from) * t;\n\n/** Smooth hills and valleys from 0 to 1. Close places give close numbers. */\nexport function noise(x: number, y = 0): number {\n  const column = Math.floor(x);\n  const row = Math.floor(y);\n  const across = ease(x - column);\n  return mix(\n    mix(hash(column, row), hash(column + 1, row), across),\n    mix(hash(column, row + 1), hash(column + 1, row + 1), across),\n    ease(y - row),\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

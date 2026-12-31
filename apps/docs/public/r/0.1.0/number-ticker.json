@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-ticker",
+  "type": "registry:ui",
+  "title": "Number ticker",
+  "description": "A number whose digits roll to the new value.",
+  "categories": [
+    "motion"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [],
+  "registryDependencies": [
+    "@snitt/core",
+    "@snitt/lib-intl",
+    "@snitt/lib-motion",
+    "@snitt/lib-refs",
+    "@snitt/locale-provider",
+    "@snitt/swap",
+    "@snitt/use-list-motion"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/number-ticker.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt number-ticker 0.1.0 da839f566d. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { useLayoutEffect, useMemo, useRef, useState, type ComponentProps } from 'react';\nimport { useListMotion } from '@/registry/snitt/hooks/use-list-motion';\nimport { numberFormat } from '@/registry/snitt/lib/intl';\nimport { travel } from '@/registry/snitt/lib/motion';\nimport { mergeRefs } from '@/registry/snitt/lib/refs';\nimport { cn } from '@/registry/snitt/lib/utils';\nimport { useLocale } from '@/registry/snitt/ui/locale-provider';\nimport { Swap } from '@/registry/snitt/ui/swap';\n\nexport interface NumberTickerProps extends Omit<ComponentProps<'span'>, 'children'> {\n  /** Change it, and only the digits that differ roll over. */\n  value: number;\n  /** How to write the number, for example `{ style: 'currency', currency: 'SEK' }`. */\n  format?: Intl.NumberFormatOptions;\n}\n\ninterface Piece {\n  /** The same place in the number keeps the same key, so only what differs rolls over. */\n  key: string;\n  text: string;\n}\n\n/**\n * Digits roll one by one, counted from the decimal point: the units stay the\n * units when a digit is added in front. What stands before and after them, a\n * currency or a word, stays whole, so joined letters stay joined.\n */\nfunction piecesOf(parts: readonly Intl.NumberFormatPart[]): Piece[] {\n  // A box with only an ordinary space in it has no width.\n  const write = (some: readonly Intl.NumberFormatPart[]): string => some.map((part) => part.value).join('').replaceAll(' ', '\\u00a0');\n  const first = parts.findIndex((part) => part.type === 'integer');\n  if (first < 0) return [{ key: 'before', text: write(parts) }];\n  const end = parts.findLastIndex((part) => part.type === 'integer' || part.type === 'fraction') + 1;\n  const point = parts.findIndex((part) => part.type === 'decimal');\n  const whole = parts.slice(first, point < 0 ? end : point).flatMap((part) => (part.type === 'integer' ? [...part.value] : [write([part])]));\n  const fraction = point < 0 ? [] : [...write(parts.slice(point + 1, end))];\n  return [\n    { key: 'before', text: write(parts.slice(0, first)) },\n    ...whole.map((text, index) => ({ key: `whole ${whole.length - index}`, text })),\n    { key: 'point', text: point < 0 ? '' : write(parts.slice(point, point + 1)) },\n    ...fraction.map((text, index) => ({ key: `fraction ${index}`, text })),\n    { key: 'after', text: write(parts.slice(end)) },\n  ].filter((piece) => piece.text);\n}\n\n/** The room the pieces need. Their boxes cannot say it: those may still be on their way to a new width. */\nfunction roomOf(list: HTMLElement): number {\n  let room = 0;\n  for (const swap of list.querySelectorAll(':scope > :not([data-ghost]) > [data-slot=swap]')) {\n    if (swap.firstElementChild) room += parseFloat(getComputedStyle(swap.firstElementChild).width) || 0;\n  }\n  return room;\n}\n\n/** A number whose digits roll to the new value, up when it grows and down when it shrinks. */\nfunction NumberTicker({ value, format, className, ...props }: NumberTickerProps) {\n  const locale = useLocale();\n  const list = useListMotion<HTMLSpanElement>({ spring: 'move', anchor: 'right' });\n  const box = useRef<HTMLSpanElement>(null);\n  const both = useMemo(() => mergeRefs(box, list), [list]);\n  const parts = numberFormat(locale, format).formatToParts(value);\n  const text = parts.map((part) => part.value).join('');\n\n  // The box narrows and widens along with the digits, so what follows is never\n  // drawn over a digit that is still leaving, and the units stand still in a\n  // column that is aligned to the end.\n  const room = useRef<number>(undefined);\n  useLayoutEffect(() => {\n    if (!box.current) return;\n    const next = roomOf(box.current);\n    if (room.current !== undefined && room.current !== next) travel(box.current, 'width', [room.current - next], { spring: 'move', rest: next });\n    room.current = next;\n  }, [text]);\n\n  const [last, setLast] = useState<{ value: number; direction: 'up' | 'down' }>({ value, direction: 'up' });\n  // Object.is, because NaN never equals itself and would render for ever.\n  if (!Object.is(last.value, value)) setLast({ value, direction: value > last.value ? 'up' : 'down' });\n\n  return (\n    <span data-slot=\"number-ticker\" className={cn('inline-flex tabular-nums', className)} {...props}>\n      <span className=\"sr-only\">{text}</span>\n      {/* Each character is its own box, so in a right-to-left page they would line up backwards. */}\n      <span ref={both} dir=\"ltr\" aria-hidden=\"true\" className=\"relative inline-flex justify-end\">\n        {piecesOf(parts).map(({ key, text: characters }) => (\n          // Only digits get equal widths: a comma as wide as a digit tears the number apart.\n          <span key={key} className={cn('inline-block shrink-0', !/\\p{N}/u.test(characters) && 'normal-nums')}>\n            <Swap value={characters} direction={last.direction}>\n              {characters}\n            </Swap>\n          </span>\n        ))}\n      </span>\n    </span>\n  );\n}\n\nexport { NumberTicker };\n"
+    }
+  ]
+}

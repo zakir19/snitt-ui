@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pieces-color",
+  "type": "registry:component",
+  "title": "Pieces kit: color",
+  "description": "A canvas and a shader cannot read CSS variables. This turns the colours of the theme, or any colour you can write in CSS, into something they can use, and says when the theme changes.",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/kit/color.ts",
+      "type": "registry:component",
+      "target": "components/pieces/kit/color.ts",
+      "content": "/**\n * A canvas and a shader cannot read CSS variables. This turns the colours of\n * the theme, or any colour you can write in CSS, into something they can use,\n * and says when the theme changes.\n */\n\nexport const TOKENS = ['ink', 'paper', 'card', 'soft', 'line', 'edge', 'quiet', 'tone', 'on-tone', 'tone-soft', 'tone-ink', 'good', 'bad'] as const;\n\nexport type Token = (typeof TOKENS)[number];\n\nexport type Colors = Record<Token, string> & {\n  /** The eight colours of the charts, in their fixed order. */\n  series: string[];\n  /** Whether the page is dark, for materials that look different at night. */\n  dark: boolean;\n};\n\n/** What a CSS colour comes out as on this element, variables and all. */\nexport function resolveColor(element: HTMLElement, color: string): string {\n  const probe = document.createElement('i');\n  probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none';\n  probe.style.color = color;\n  // Inside the element, so a dark section in a light page gives dark colours.\n  const place = element instanceof HTMLCanvasElement ? (element.parentElement ?? element) : element;\n  place.append(probe);\n  const resolved = getComputedStyle(probe).color;\n  probe.remove();\n  return resolved;\n}\n\nexport function readColors(element: HTMLElement): Colors {\n  const colors = Object.fromEntries(TOKENS.map((token) => [token, resolveColor(element, `var(--sp-${token})`)])) as unknown as Colors;\n  colors.series = Array.from({ length: 8 }, (_, index) => resolveColor(element, `var(--sp-${index + 1})`));\n  colors.dark = toRgb(colors.paper)[1] < 0.5;\n  return colors;\n}\n\nlet pixel: CanvasRenderingContext2D | null | undefined;\n\n/** Red, green and blue from 0 to 1, for a shader. */\nexport function toRgb(color: string): [number, number, number] {\n  pixel ??= Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });\n  if (!pixel) return [0, 0, 0];\n  pixel.clearRect(0, 0, 1, 1);\n  pixel.fillStyle = color;\n  pixel.fillRect(0, 0, 1, 1);\n  const [red = 0, green = 0, blue = 0] = pixel.getImageData(0, 0, 1, 1).data;\n  return [red / 255, green / 255, blue / 255];\n}\n\n/** The same colour, more or less see-through. */\nexport function fade(color: string, opacity: number): string {\n  return `color-mix(in oklab, ${color} ${Math.round(opacity * 100)}%, transparent)`;\n}\n\n/** Calls back when the page changes between light and dark or gets another theme. */\nexport function watchTheme(onChange: () => void): () => void {\n  const observer = new MutationObserver(onChange);\n  for (const element of [document.documentElement, document.body]) {\n    observer.observe(element, { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'data-mode'] });\n  }\n  const dark = matchMedia('(prefers-color-scheme: dark)');\n  dark.addEventListener('change', onChange);\n  return () => {\n    observer.disconnect();\n    dark.removeEventListener('change', onChange);\n  };\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

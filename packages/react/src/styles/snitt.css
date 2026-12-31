@@ -1,0 +1,16 @@
+/*
+ * The one import an app needs, after Tailwind itself:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@snitt/react/snitt.css';
+ */
+@import './core.css';
+@import './springs.css';
+@import './components.css';
+@import './tokens.css';
+@import './base.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Tailwind skips node_modules, so point it at the classes used in here. */
+@source '../components';

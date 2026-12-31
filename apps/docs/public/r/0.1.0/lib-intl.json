@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lib-intl",
+  "type": "registry:lib",
+  "title": "intl",
+  "description": "Formatters are slow to create and safe to share, so each one is made once.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/snitt/lib/intl.ts",
+      "type": "registry:lib",
+      "content": "// snitt lib-intl 0.1.0 34f0159efe. Keep this line: `npx @snitt/cli upgrade` reads it.\n/** Formatters are slow to create and safe to share, so each one is made once. */\nconst numbers = new Map<string, Intl.NumberFormat>();\nconst dates = new Map<string, Intl.DateTimeFormat>();\nconst relative = new Map<string, Intl.RelativeTimeFormat>();\nconst lists = new Map<string, Intl.ListFormat>();\nconst plurals = new Map<string, Intl.PluralRules>();\nconst collators = new Map<string, Intl.Collator>();\n\nfunction remember<T>(cache: Map<string, T>, locale: string, options: object, create: () => T): T {\n  const key = `${locale} ${JSON.stringify(options)}`;\n  const known = cache.get(key) ?? create();\n  cache.set(key, known);\n  return known;\n}\n\nexport function numberFormat(locale: string, options: Intl.NumberFormatOptions = {}): Intl.NumberFormat {\n  return remember(numbers, locale, options, () => new Intl.NumberFormat(locale, options));\n}\n\nexport function dateFormat(locale: string, options: Intl.DateTimeFormatOptions = {}): Intl.DateTimeFormat {\n  return remember(dates, locale, options, () => new Intl.DateTimeFormat(locale, options));\n}\n\nexport function relativeTimeFormat(\n  locale: string,\n  options: Intl.RelativeTimeFormatOptions = {},\n): Intl.RelativeTimeFormat {\n  return remember(relative, locale, options, () => new Intl.RelativeTimeFormat(locale, options));\n}\n\nexport function listFormat(locale: string, options: Intl.ListFormatOptions = {}): Intl.ListFormat {\n  return remember(lists, locale, options, () => new Intl.ListFormat(locale, options));\n}\n\nexport function pluralRules(locale: string, options: Intl.PluralRulesOptions = {}): Intl.PluralRules {\n  return remember(plurals, locale, options, () => new Intl.PluralRules(locale, options));\n}\n\nexport function collator(locale: string, options: Intl.CollatorOptions = {}): Intl.Collator {\n  return remember(collators, locale, options, () => new Intl.Collator(locale, options));\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

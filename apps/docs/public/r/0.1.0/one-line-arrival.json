@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "one-line-arrival",
+  "type": "registry:component",
+  "title": "One line arrival",
+  "description": "While the product photo arrives, a single unbroken pencil line draws the boot, and colour then soaks outward from the line until the photo is whole.",
+  "categories": [
+    "pieces",
+    "images"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/one-line-arrival.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/one-line-arrival.tsx",
+      "content": "import { useId, type ComponentProps, type ReactNode } from 'react';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-one-line-arrival{position:relative;width:min(100%,320px);aspect-ratio:1;margin:0;overflow:clip;border-radius:14px;background:#fbf8f1;box-shadow:0 1px 3px rgb(0 0 0/.25)}\n.sp-one-line-arrival>svg{width:100%;height:100%}\n.sp-one-line-arrival-soak{fill:none;stroke:#fff;stroke-width:420;stroke-linejoin:round;stroke-linecap:round;animation:sp-one-line-arrival-soak 1700ms 2300ms cubic-bezier(.45,0,.7,1) both}\n.sp-one-line-arrival-line{fill:none;stroke:#3a3835;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 2;opacity:0;animation:sp-one-line-arrival-draw 2400ms cubic-bezier(.4,.1,.5,.9) both,sp-one-line-arrival-gone 600ms 3600ms both}\n.sp-one-line-arrival-pencil{opacity:0;offset-rotate:0deg;animation:sp-one-line-arrival-go 2400ms cubic-bezier(.4,.1,.5,.9) both}\n@keyframes sp-one-line-arrival-draw{0%{stroke-dashoffset:1;opacity:1}100%{stroke-dashoffset:0;opacity:1}}\n@keyframes sp-one-line-arrival-gone{from{opacity:1}to{opacity:0}}\n@keyframes sp-one-line-arrival-go{0%{offset-distance:0%;opacity:1}92%{offset-distance:92%;opacity:1}100%{offset-distance:100%;opacity:0}}\n@keyframes sp-one-line-arrival-soak{from{stroke-width:0}}\n@media (prefers-reduced-motion:reduce){.sp-one-line-arrival-line,.sp-one-line-arrival-pencil{animation:none}.sp-one-line-arrival-soak{animation:none}}\n@media (forced-colors:active){.sp-one-line-arrival{forced-color-adjust:none}}\n`;\n\nexport interface OneLineArrivalProps extends ComponentProps<'figure'> {\n  /** The finished picture, as SVG elements or an `<image>` on a box 320 wide and high. */\n  children: ReactNode;\n  /** One unbroken SVG path round the subject, on the same box. */\n  path: string;\n  /** What the picture shows, for screen readers. */\n  label: string;\n}\n\n/** A picture that arrives by hand: one pencil line draws its subject, then colour soaks out from the line. */\nexport function OneLineArrival({ children, path, label, className, ...props }: OneLineArrivalProps) {\n  const id = useId().replaceAll(':', '');\n  return (\n    <>\n      <Style name=\"one-line-arrival\">{css}</Style>\n      <figure role=\"img\" aria-label={label} {...props} className={classes('sp sp-one-line-arrival', className)} dir=\"ltr\">\n        <svg viewBox=\"0 0 320 320\" aria-hidden=\"true\">\n          {/* The ragged edge that wet paint leaves. */}\n          <filter id={`${id}-wet`} filterUnits=\"userSpaceOnUse\" x=\"-40\" y=\"-40\" width=\"400\" height=\"400\">\n            <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"7\" />\n            <feDisplacementMap in=\"SourceGraphic\" scale=\"34\" xChannelSelector=\"R\" yChannelSelector=\"G\" />\n            <feGaussianBlur stdDeviation=\"3\" />\n          </filter>\n          <mask id={`${id}-colour`} maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"320\" height=\"320\">\n            <g filter={`url(#${id}-wet)`}>\n              <path className=\"sp-one-line-arrival-soak\" d={path} />\n            </g>\n          </mask>\n          <g mask={`url(#${id}-colour)`}>{children}</g>\n          <path className=\"sp-one-line-arrival-line\" d={path} pathLength={1} />\n          <g className=\"sp-one-line-arrival-pencil\" style={{ offsetPath: `path('${path}')` }}>\n            <path d=\"M0 0 16-8 10-16z\" fill=\"#e8c79a\" />\n            <path d=\"M0 0 5.3-2.700 3.3-5.300z\" fill=\"#2c2a27\" />\n            <path d=\"M10-16 52-72 60-64 16-8z\" fill=\"#e8a02c\" stroke=\"#8a5a10\" strokeWidth=\"1\" />\n            <path d=\"M52-72 58-80q4-3 8 1t1 8l-7 7z\" fill=\"#e0707a\" />\n          </g>\n        </svg>\n      </figure>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

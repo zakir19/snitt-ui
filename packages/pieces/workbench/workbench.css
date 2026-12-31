@@ -1,0 +1,28 @@
+@import '../../../apps/docs/app/fonts/fonts.css';
+@import '../../react/src/styles/tokens.css';
+
+body {
+  margin: 0;
+  background: var(--background, Canvas);
+  color: var(--foreground, CanvasText);
+  font: 16px/1.5 'Snitt Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.stage > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.stage[data-bleed] {
+  display: block;
+  padding: 0;
+  overflow: clip;
+}

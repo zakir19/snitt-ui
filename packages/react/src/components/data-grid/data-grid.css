@@ -1,0 +1,101 @@
+/* What the grid adds to `snitt-table`: fixed columns, pinned cells, one focus ring and dragged columns. */
+@utility snitt-grid {
+  table-layout: fixed;
+
+  & :where(th, td) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-block: 0;
+  }
+
+  & :where(thead th) {
+    position: relative;
+  }
+
+  & :where(th, td):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  & :where(td[data-editing]) {
+    overflow: visible;
+    position: relative;
+  }
+
+  & :where(tbody :is(td, th)[data-pinned]) {
+    position: sticky;
+    z-index: 1;
+    background-color: var(--snitt-cell);
+  }
+
+  /* Rows on their way to a new place cover what they pass, so text never prints over text. */
+  & tbody tr[data-moving] {
+    position: relative;
+  }
+
+  & tbody tr[data-moving='up'] {
+    z-index: 1;
+  }
+
+  & tbody tr[data-moving]:not([data-state='selected']) > :where(th, td) {
+    background-color: var(--snitt-table-paper);
+    transition: none;
+  }
+
+  /* `snitt-table` sticks the header to the top; pinned names also stick to a side. */
+  & thead th[data-pinned] {
+    z-index: 3;
+  }
+
+  & thead th:focus-within {
+    z-index: 4;
+  }
+
+  &[data-dragging] {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  &[data-dragging] :is(th, td) {
+    transition:
+      translate var(--spring-move),
+      border-radius 160ms var(--ease-snap);
+  }
+
+  &[data-dragging] * {
+    cursor: grabbing;
+  }
+
+  /* The dragged column is loose: it follows the pointer above the others. */
+  &[data-dragging] :is(th, td)[data-lifted] {
+    position: relative;
+    z-index: 5;
+    background-color: var(--card);
+    box-shadow:
+      calc(var(--cut, 2px) * -1) 0 0 var(--background),
+      var(--cut, 2px) 0 0 var(--background),
+      0 0 18px color-mix(in oklab, var(--foreground) 14%, transparent);
+    transition: border-radius 160ms var(--ease-snap);
+  }
+
+  &[data-dragging] thead th[data-lifted] {
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  &[data-dragging] tbody tr:last-child [data-lifted] {
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-dragging] :is(th, td) {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    &[data-dragging] :is(th, td)[data-lifted] {
+      outline: 2px solid Highlight;
+    }
+  }
+}

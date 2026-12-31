@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner",
+  "type": "registry:ui",
+  "title": "Banner",
+  "description": "One message across the top of a page or section, with an action and a dismiss.",
+  "categories": [
+    "feedback"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "class-variance-authority@^0.7.1",
+    "lucide-react@^1.90.0"
+  ],
+  "registryDependencies": [
+    "@snitt/core",
+    "@snitt/lib-announce",
+    "@snitt/lib-focus",
+    "@snitt/lib-refs",
+    "@snitt/locale-provider",
+    "@snitt/use-controllable-state"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/banner.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt banner 0.1.0 2ff0cb7065. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { Collapsible } from '@base-ui/react/collapsible';\nimport { cva } from 'class-variance-authority';\nimport { XIcon } from 'lucide-react';\nimport { createContext, use, useEffect, useRef, type ComponentProps } from 'react';\nimport { useControllableState } from '@/registry/snitt/hooks/use-controllable-state';\nimport { announce, prepareAnnouncer } from '@/registry/snitt/lib/announce';\nimport { mergeRefs } from '@/registry/snitt/lib/refs';\nimport { leaveFocus } from '@/registry/snitt/lib/focus';\nimport { cn } from '@/registry/snitt/lib/utils';\nimport { useLabels } from '@/registry/snitt/ui/locale-provider';\n\nexport type BannerTone = 'neutral' | 'info' | 'success' | 'warning' | 'destructive';\n\nconst defaultLabels = { banner: 'Announcement', close: 'Dismiss' };\n\nconst bannerVariants = cva(\n  'flex w-full items-center border border-transparent ps-4 text-sm leading-5 font-medium not-has-data-[slot=banner-close]:pe-4',\n  {\n    variants: {\n      tone: {\n        neutral: 'bg-foreground text-background',\n        info: 'bg-info text-info-foreground',\n        success: 'bg-success text-success-foreground',\n        warning: 'bg-warning text-warning-foreground',\n        destructive: 'bg-destructive text-destructive-foreground',\n      } satisfies Record<BannerTone, string>,\n    },\n    defaultVariants: { tone: 'neutral' },\n  },\n);\n\nconst BannerContext = createContext<() => void>(() => undefined);\n\nexport interface BannerProps extends ComponentProps<'div'> {\n  /**\n   * What kind of news it is.\n   * @default 'neutral'\n   */\n  tone?: BannerTone;\n  /** Whether it shows. Keep this in your own storage to remember a dismissal. */\n  open?: boolean;\n  /**\n   * Whether it starts out showing.\n   * @default true\n   */\n  defaultOpen?: boolean;\n  /** Called when `BannerClose` dismisses it. */\n  onOpenChange?: (open: boolean) => void;\n}\n\n/** One message across the top of a page or a section. The page moves down to make room. */\nfunction Banner({ tone = 'neutral', open, defaultOpen = true, onOpenChange, className, children, ref, ...props }: BannerProps) {\n  const [shown, setShown] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });\n  const box = useRef<HTMLDivElement | null>(null);\n  const labels = useLabels('banner', defaultLabels);\n  const was = useRef(shown);\n\n  useEffect(() => {\n    prepareAnnouncer();\n  }, []);\n\n  // News that arrives while someone is on the page is not read by itself.\n  useEffect(() => {\n    const before = was.current;\n    was.current = shown;\n    if (before || !shown) return;\n    const content = box.current?.querySelector('[data-slot=banner-content]') ?? box.current;\n    const words = [...(content?.childNodes ?? [])].map((node) => node.textContent).join(' ');\n    announce(words, tone === 'destructive' ? 'assertive' : 'polite');\n  }, [shown, tone]);\n\n  return (\n    <Collapsible.Root open={shown} className=\"contents\">\n      {/* The message is held against the bottom of the window, so it slides out from the top edge. */}\n      <Collapsible.Panel\n        data-slot=\"banner-panel\"\n        className=\"group/banner flex h-(--collapsible-panel-height) w-full flex-col justify-end overflow-clip [transition:height_260ms_var(--ease-drawer),opacity_160ms_ease] data-ending-style:h-0 data-ending-style:opacity-0 data-ending-style:[transition:height_180ms_var(--ease-drawer),opacity_180ms_ease] data-starting-style:h-0 motion-reduce:[transition:opacity_150ms_ease] motion-reduce:data-starting-style:opacity-0\"\n      >\n        <BannerContext\n          value={() => {\n            leaveFocus(box.current);\n            setShown(false);\n          }}\n        >\n          <div\n            role=\"region\"\n            aria-label={labels.banner}\n            data-slot=\"banner\"\n            data-tone={tone}\n            className={cn(\n              'shrink-0',\n              bannerVariants({ tone }),\n              // It comes off the top edge as a loose piece and squares up where it lands.\n              '[transition:border-radius_var(--spring-loose)] group-data-ending-style/banner:rounded-b-[calc(var(--radius)*2)] group-data-starting-style/banner:rounded-b-[calc(var(--radius)*2)] motion-reduce:transition-none',\n              className,\n            )}\n            ref={mergeRefs(box, ref)}\n            {...props}\n          >\n            {children}\n          </div>\n        </BannerContext>\n      </Collapsible.Panel>\n    </Collapsible.Root>\n  );\n}\n\n/** The message and its action, centred. */\nfunction BannerContent({ className, ...props }: ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"banner-content\"\n      className={cn(\n        'flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 py-2.5 text-pretty wrap-anywhere sm:justify-center',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\n/** Dismisses the banner. Put it last. */\nfunction BannerClose({ className, onClick, ...props }: ComponentProps<'button'>) {\n  const close = use(BannerContext);\n  const labels = useLabels('banner', defaultLabels);\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"banner-close\"\n      aria-label={labels.close}\n      className={cn(\n        'ms-3 flex w-11 shrink-0 cursor-pointer items-center justify-center self-stretch [border-inline-start:max(1px,var(--cut,2px))_solid_var(--background)] transition-[opacity] duration-120 hover:opacity-80 [&_svg]:size-4',\n        '-outline-offset-4 outline-current focus-visible:outline-2',\n        className,\n      )}\n      onClick={(event) => {\n        onClick?.(event);\n        if (!event.defaultPrevented) close();\n      }}\n      {...props}\n    >\n      <XIcon aria-hidden=\"true\" />\n    </button>\n  );\n}\n\nexport { Banner, BannerClose, BannerContent };\n"
+    }
+  ]
+}

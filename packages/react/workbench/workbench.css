@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@import '../src/styles/snitt.css';
+
+@source '../src/blocks';
+@source '.';
+
+@theme inline {
+  --font-sans: 'Snitt Grotesk', ui-sans-serif, system-ui, sans-serif;
+}

@@ -1,0 +1,22 @@
+/*
+ * A window three letters wide with hard edges, in which the full strength copy
+ * of the text shows. It starts before the first letter and ends after the last.
+ */
+@utility snitt-shimmer {
+  --snitt-window: 3em;
+  clip-path: inset(0 100% 0 calc(var(--snitt-window) * -1));
+  animation: snitt-shimmer-pass 1.6s linear var(--snitt-shimmer-times, 3) both;
+
+  &:dir(rtl) {
+    animation-direction: reverse;
+  }
+}
+
+@keyframes snitt-shimmer-pass {
+  from {
+    clip-path: inset(0 100% 0 calc(var(--snitt-window) * -1));
+  }
+  to {
+    clip-path: inset(0 calc(var(--snitt-window) * -1) 0 100%);
+  }
+}

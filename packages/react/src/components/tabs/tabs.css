@@ -1,0 +1,33 @@
+/* A list that runs on past the edge fades out there. */
+@utility snitt-tabs-fade {
+  --snitt-fade-start: 0px;
+  --snitt-fade-end: 0px;
+
+  &:is([data-fade-left], [data-fade-right]) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--snitt-fade-start),
+      black calc(100% - var(--snitt-fade-end)),
+      transparent
+    );
+  }
+
+  &:is([data-fade-top], [data-fade-bottom]) {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black var(--snitt-fade-start),
+      black calc(100% - var(--snitt-fade-end)),
+      transparent
+    );
+  }
+
+  &:is([data-fade-left], [data-fade-top]) {
+    --snitt-fade-start: 2.5rem;
+  }
+
+  &:is([data-fade-right], [data-fade-bottom]) {
+    --snitt-fade-end: 2.5rem;
+  }
+}

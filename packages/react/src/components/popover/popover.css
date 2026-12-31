@@ -1,0 +1,105 @@
+/*
+ * One popover that serves several triggers. The surface travels and takes the
+ * new size, and its content slides the way you moved.
+ */
+@utility snitt-popover-travel {
+  transition:
+    clip-path var(--spring-pop),
+    translate var(--spring-pop),
+    opacity 60ms linear,
+    width var(--spring-move),
+    height var(--spring-move);
+
+  &[data-side][data-ending-style] {
+    transition:
+      clip-path 170ms var(--ease-snap),
+      opacity 130ms ease 30ms;
+  }
+
+  &[data-instant='click'],
+  &[data-instant='dismiss'],
+  &[data-instant='focus'] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &[data-side][data-ending-style] {
+      transition: opacity 120ms ease;
+    }
+  }
+}
+
+@utility snitt-popover-mover {
+  height: var(--positioner-height);
+  width: var(--positioner-width);
+  max-width: var(--available-width);
+  transition:
+    top var(--spring-move),
+    bottom var(--spring-move),
+    left var(--spring-move),
+    right var(--spring-move),
+    transform var(--spring-move);
+
+  &[data-instant] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility snitt-popover-viewport {
+  position: relative;
+  overflow: clip;
+  border-radius: inherit;
+
+  /* What leaves is gone before what arrives is readable, so two texts never
+   * lie on top of each other. */
+  & [data-current] {
+    transition:
+      translate var(--spring-move),
+      opacity 160ms ease-out 70ms;
+  }
+
+  & [data-previous] {
+    width: var(--popup-width);
+    transition:
+      translate var(--spring-move),
+      opacity 70ms linear;
+  }
+
+  & [data-starting-style],
+  & [data-ending-style] {
+    opacity: 0;
+  }
+
+  &[data-activation-direction~='right'] [data-current][data-starting-style],
+  &[data-activation-direction~='left'] [data-previous][data-ending-style] {
+    translate: 2rem 0;
+  }
+
+  &[data-activation-direction~='left'] [data-current][data-starting-style],
+  &[data-activation-direction~='right'] [data-previous][data-ending-style] {
+    translate: -2rem 0;
+  }
+
+  &[data-activation-direction~='down'] [data-current][data-starting-style],
+  &[data-activation-direction~='up'] [data-previous][data-ending-style] {
+    translate: 0 1rem;
+  }
+
+  &[data-activation-direction~='up'] [data-current][data-starting-style],
+  &[data-activation-direction~='down'] [data-previous][data-ending-style] {
+    translate: 0 -1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & [data-current],
+    & [data-previous] {
+      translate: none !important;
+      transition: opacity 120ms ease !important;
+    }
+  }
+}

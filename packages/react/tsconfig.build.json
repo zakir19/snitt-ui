@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "stripInternal": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"],
+  "exclude": ["src/meta.ts", "src/**/*.meta.ts", "src/**/*.test.ts", "src/**/*.test.tsx", "src/**/examples/**", "src/blocks/**"]
+}

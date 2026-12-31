@@ -1,0 +1,25 @@
+{
+  "name": "@snitt/tailwind",
+  "version": "0.1.0",
+  "description": "The styles behind copied Snitt components: shared utilities, springs and keyframes for Tailwind CSS 4.",
+  "keywords": ["tailwindcss", "shadcn", "react", "components", "animation"],
+  "homepage": "https://snitt.example",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": {
+      "style": "./index.css",
+      "default": "./index.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "style": "./index.css",
+  "files": ["index.css"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.1.0"
+  }
+}

@@ -1,0 +1,14 @@
+/* The cursor blinks a few times, then holds: the spinner is the one thing that keeps moving. */
+@keyframes snitt-terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@utility snitt-terminal-cursor {
+  animation: snitt-terminal-blink 1s steps(1) 4;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

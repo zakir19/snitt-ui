@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "latch-switch",
+  "type": "registry:component",
+  "title": "Latch switch",
+  "description": "A bolt slides across and lifts the pin above it on its way, and the pin drops back behind it with a small bounce.",
+  "categories": [
+    "pieces",
+    "controls"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/latch-switch.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/latch-switch.tsx",
+      "content": "import type { ComponentProps, ReactNode } from 'react';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-latch-switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:500}\n.sp-latch-switch-plate{position:relative;flex:none;width:64px;height:30px;border-radius:8px;background:var(--sp-soft);border:1.5px solid var(--sp-edge);transition:background-color 160ms,border-color 160ms}\n.sp-latch-switch input{position:absolute;inset:-9px -2px;opacity:0}\n.sp-latch-switch-bolt{position:absolute;inset-block:4px;inset-inline-start:4px;width:30px;border-radius:4px;background:var(--sp-ink);transition:translate var(--sp-move),background-color 160ms}\n.sp-latch-switch-bolt::after{content:'';position:absolute;inset-block:4px;inset-inline-end:7px;width:3px;border-radius:2px;background:var(--sp-paper);opacity:.8}\n.sp-latch-switch-pin{position:absolute;inset-inline-start:calc(50% - 3px);top:-7px;width:6px;height:13px;border-radius:3px 3px 2px 2px;background:var(--sp-edge);transition:translate 340ms linear(0,700 28%,860 45%,620 62%,-90 78%,40 88%,1)}\n.sp-latch-switch input:checked~.sp-latch-switch-bolt{translate:22px 0;background:var(--sp-on-tone)}\n[dir=rtl] .sp-latch-switch input:checked~.sp-latch-switch-bolt{translate:-22px 0}\n.sp-latch-switch input:checked~.sp-latch-switch-bolt::after{background:var(--sp-tone)}\n.sp-latch-switch input:checked~.sp-latch-switch-pin{translate:0 -.01px}\n.sp-latch-switch-plate:has(:checked){background:var(--sp-tone);border-color:var(--sp-tone)}\n.sp-latch-switch-plate:has(:focus-visible){outline:2px solid var(--sp-ring);outline-offset:3px}\n.sp-latch-switch:has(:disabled){opacity:.5}\n@media (prefers-reduced-motion:reduce){.sp-latch-switch-bolt,.sp-latch-switch-pin{transition:background-color 160ms}}\n@media (forced-colors:active){.sp-latch-switch-bolt{background:ButtonText}.sp-latch-switch-plate:has(:checked){background:Highlight}}\n`;\n\nexport interface LatchSwitchProps extends Omit<ComponentProps<'input'>, 'type' | 'role'> {\n  /** What it turns on. Stands beside it and is its name. */\n  children: ReactNode;\n}\n\n/**\n * A switch like a sliding bolt. The bolt lifts the pin above it on its way,\n * and the pin drops back with a small bounce.\n */\nexport function LatchSwitch({ className, children, ...props }: LatchSwitchProps) {\n  return (\n    <>\n      <Style name=\"latch-switch\">{css}</Style>\n      <label className={classes('sp sp-latch-switch', className)}>\n        <span className=\"sp-latch-switch-plate\">\n          {/* The pin goes up and comes back in one transition: a hundredth of a pixel, multiplied by its easing. */}\n          <input {...props} type=\"checkbox\" role=\"switch\" />\n          <span className=\"sp-latch-switch-bolt\" />\n          <span className=\"sp-latch-switch-pin\" />\n        </span>\n        {children}\n      </label>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

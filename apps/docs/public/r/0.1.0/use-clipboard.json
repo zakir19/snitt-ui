@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-clipboard",
+  "type": "registry:hook",
+  "title": "use-clipboard",
+  "description": "`copied` and `failed` go back to `idle` after the timeout.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/snitt/hooks/use-clipboard.ts",
+      "type": "registry:hook",
+      "content": "'use client';\n// snitt use-clipboard 0.1.0 a495718cd6. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { useCallback, useEffect, useRef, useState } from 'react';\n\nexport interface ClipboardState {\n  /** `copied` and `failed` go back to `idle` after the timeout. */\n  status: 'idle' | 'copied' | 'failed';\n  copy: (text: string) => Promise<boolean>;\n}\n\n/** Copies text and remembers for a moment whether it worked. */\nexport function useClipboard(timeout = 2000): ClipboardState {\n  const [status, setStatus] = useState<ClipboardState['status']>('idle');\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);\n\n  useEffect(() => () => clearTimeout(timer.current), []);\n\n  const copy = useCallback(\n    async (text: string) => {\n      let worked = true;\n      try {\n        await navigator.clipboard.writeText(text);\n      } catch {\n        // Missing on insecure origins, and refused without permission.\n        worked = false;\n      }\n      setStatus(worked ? 'copied' : 'failed');\n      clearTimeout(timer.current);\n      timer.current = setTimeout(() => setStatus('idle'), timeout);\n      return worked;\n    },\n    [timeout],\n  );\n\n  return { status, copy };\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

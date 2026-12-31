@@ -1,0 +1,85 @@
+/* Where the two cuts cross, from 0 to 100, and half the width of the gap.
+ * Registering them lets one transition carry the dot, the cuts and the four
+ * pieces together. */
+@property --snitt-tone-x {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 50;
+}
+@property --snitt-tone-y {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 50;
+}
+@property --snitt-tone-gap {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1px;
+}
+
+@utility snitt-tone-pad {
+  transition:
+    --snitt-tone-x var(--spring-move),
+    --snitt-tone-y var(--spring-move),
+    --snitt-tone-gap var(--spring-press);
+
+  &:active:not([data-disabled]),
+  &[data-grabbed] {
+    --snitt-tone-gap: 2.5px;
+  }
+
+  /* A finger is followed at once. Only the gap still springs. */
+  &[data-grabbed] {
+    transition: --snitt-tone-gap var(--spring-press);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* A layer as large as the pad, moved by a part of its own size, so whatever is
+ * in its top left corner sits where the cuts cross. */
+@utility snitt-tone-spot {
+  translate: calc(var(--snitt-tone-x) * 1%) calc(var(--snitt-tone-y) * 1%);
+
+  &:dir(rtl) {
+    translate: calc(100% - var(--snitt-tone-x) * 1%) calc(var(--snitt-tone-y) * 1%);
+  }
+
+  & > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    translate: -50% -50%;
+  }
+}
+
+/* Each piece is as large as the pad and shows only its own corner. */
+@utility snitt-tone-piece {
+  --l: calc(var(--snitt-tone-x) * 1%);
+  --t: calc(var(--snitt-tone-y) * 1%);
+  --g: var(--snitt-tone-gap);
+  --o: calc(var(--radius) * 1.4);
+  --i: var(--cut-radius, 3px);
+
+  &:dir(rtl) {
+    --l: calc(100% - var(--snitt-tone-x) * 1%);
+  }
+
+  &[data-corner='tl'] {
+    clip-path: inset(0 calc(100% - var(--l) + var(--g)) calc(100% - var(--t) + var(--g)) 0 round var(--o) var(--i) var(--i) var(--i));
+  }
+
+  &[data-corner='tr'] {
+    clip-path: inset(0 0 calc(100% - var(--t) + var(--g)) calc(var(--l) + var(--g)) round var(--i) var(--o) var(--i) var(--i));
+  }
+
+  &[data-corner='br'] {
+    clip-path: inset(calc(var(--t) + var(--g)) 0 0 calc(var(--l) + var(--g)) round var(--i) var(--i) var(--o) var(--i));
+  }
+
+  &[data-corner='bl'] {
+    clip-path: inset(calc(var(--t) + var(--g)) calc(100% - var(--l) + var(--g)) 0 0 round var(--i) var(--i) var(--i) var(--o));
+  }
+}

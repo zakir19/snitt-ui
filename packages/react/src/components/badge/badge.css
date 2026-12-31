@@ -1,0 +1,30 @@
+/* A gap in the thing a count sits on, in the shape of the count: everything
+ * minus a capsule. The first layer is larger than the box, so a focus ring
+ * around the control is not clipped away. */
+@utility snitt-badge-notch {
+  --snitt-inset: 0.25rem;
+  mask-image:
+    linear-gradient(black 0 0),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='11'/%3E%3C/svg%3E");
+  mask-composite: subtract, add;
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
+  mask-size:
+    calc(100% + 1rem) calc(100% + 1rem),
+    var(--snitt-notch-w) var(--snitt-notch-h);
+  mask-position:
+    center,
+    right calc(var(--snitt-notch-end) - var(--snitt-notch-w) / 2) top calc(var(--snitt-inset) - var(--snitt-notch-h) / 2);
+
+  &:dir(rtl) {
+    mask-position:
+      center,
+      left calc(var(--snitt-notch-end) - var(--snitt-notch-w) / 2) top calc(var(--snitt-inset) - var(--snitt-notch-h) / 2);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      mask-size var(--spring-pop),
+      mask-position var(--spring-pop);
+  }
+}

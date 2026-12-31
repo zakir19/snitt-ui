@@ -1,0 +1,22 @@
+name: Something is wrong
+description: A component or piece that does not do what it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: example
+    attributes:
+      label: A small example that shows it
+      placeholder: Link to a sandbox or repository
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      placeholder: Safari 27 on iPhone, Firefox 162 on Windows, NVDA 2026.3
+    validations:
+      required: true

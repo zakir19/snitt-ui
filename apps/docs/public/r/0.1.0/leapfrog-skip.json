@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "leapfrog-skip",
+  "type": "registry:component",
+  "title": "Leapfrog skip",
+  "description": "On the next track button the rear triangle vaults over the front one and lands ahead, while the front one ducks under it.",
+  "categories": [
+    "pieces",
+    "icons"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-spring",
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/leapfrog-skip.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/leapfrog-skip.tsx",
+      "content": "'use client';\n\nimport { useRef, type ComponentProps } from 'react';\nimport { animate } from '@/components/pieces/kit/spring';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-leapfrog-skip{display:inline-grid;place-items:center;width:var(--size);height:var(--size);border-radius:50%;background:var(--sp-card);color:var(--sp-ink);transition:scale var(--sp-press)}\n.sp-leapfrog-skip:active{scale:.94}\n.sp-leapfrog-skip svg{width:76%;height:76%;overflow:visible;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linejoin:round}\n[dir=rtl] .sp-leapfrog-skip svg{scale:-1 1}\n.sp-leapfrog-skip-frog{transform-box:fill-box;transform-origin:50% 100%}\n@media (prefers-reduced-motion:reduce){.sp-leapfrog-skip{transition:none}}\n@media (forced-colors:active){.sp-leapfrog-skip svg{fill:ButtonText;stroke:ButtonText}}\n`;\n\nexport interface LeapfrogSkipProps extends ComponentProps<'button'> {\n  /** Width and height in pixels. */\n  size?: number;\n  /** Name of the button for screen readers. */\n  label?: string;\n}\n\n/** A next track button where the rear triangle vaults over the front one, which ducks to let it past. */\nexport function LeapfrogSkip({ size = 48, label = 'Next track', onClick, className, style, ...props }: LeapfrogSkipProps) {\n  const rear = useRef<SVGPathElement>(null);\n  const front = useRef<SVGPathElement>(null);\n  const mark = useRef<SVGGElement>(null);\n\n  const leap = (): void => {\n    // Both end one step back from where they began, so the swapped pair looks like the first one.\n    const time = { duration: 720, easing: 'linear' };\n    for (const part of [rear.current, front.current]) part?.getAnimations().forEach((old) => old.cancel());\n    animate(\n      rear.current,\n      {\n        translate: ['0px 0px', '-1px 1px', '4px -14px', '16px -21px', '28px -13px', '32px 0px', '32px 0px', '32px 0px'],\n        scale: ['1 1', '1.18 .76', '.86 1.18', '1.05 .96', '.9 1.12', '1.22 .72', '.96 1.05', '1 1'],\n        rotate: ['0deg', '-6deg', '-12deg', '6deg', '18deg', '0deg', '0deg', '0deg'],\n        fill: ['currentColor', 'var(--sp-tone)', 'var(--sp-tone)', 'var(--sp-tone)', 'var(--sp-tone)', 'var(--sp-tone)', 'var(--sp-tone)', 'currentColor'],\n        stroke: ['currentColor', 'var(--sp-tone)', 'var(--sp-tone)', 'var(--sp-tone)', 'var(--sp-tone)', 'var(--sp-tone)', 'var(--sp-tone)', 'currentColor'],\n        offset: [0, 0.12, 0.24, 0.36, 0.48, 0.58, 0.68, 1],\n      },\n      time,\n    );\n    animate(front.current, { translate: ['0px 0px', '0px 0px', '0px 7px', '0px 7px', '0px -2px', '0px 0px', '0px 0px'], scale: ['1 1', '1 1', '1.12 .7', '1.12 .7', '.94 1.08', '1 1', '1 1'], offset: [0, 0.1, 0.28, 0.44, 0.6, 0.7, 1] }, time);\n    // Then the whole pair steps back to its marks.\n    animate(mark.current, { translate: ['0px 0px', '0px 0px', '-17px 0px', '-15.4px 0px', '-16px 0px'], offset: [0, 0.62, 0.84, 0.92, 1] }, { duration: 720, easing: 'ease-in-out' });\n  };\n\n  return (\n    <>\n      <Style name=\"leapfrog-skip\">{css}</Style>\n      <button {...props} type=\"button\" aria-label={label} className={classes('sp sp-leapfrog-skip', className)} style={{ ['--size' as string]: `${size}px`, ...style }} onClick={(event) => { onClick?.(event); leap(); }}>\n        <svg viewBox=\"0 0 48 48\" aria-hidden=\"true\">\n          <g ref={mark}>\n            <path ref={front} className=\"sp-leapfrog-skip-frog\" d=\"M25 16l13 8-13 8z\" />\n            <path ref={rear} className=\"sp-leapfrog-skip-frog\" d=\"M9 16l13 8-13 8z\" />\n          </g>\n        </svg>\n      </button>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

@@ -1,0 +1,127 @@
+/* How far the avatar before this one has moved away from it, so the hole cut
+ * out for it can follow. Registered, so it travels with the same spring. */
+@property --snitt-avatar-dx {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --snitt-avatar-dy {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* One layer of the face: whatever the badge and the neighbour cover is cut
+ * out of the picture itself, so it works on any background. */
+@utility snitt-avatar-cut {
+  mask-image: var(--snitt-cut-badge, linear-gradient(black 0 0)), var(--snitt-cut-stack, linear-gradient(black 0 0));
+  mask-composite: intersect;
+}
+
+@utility snitt-avatar {
+  --snitt-badge: max(0.5rem, var(--snitt-avatar-size) * 0.28);
+
+  &:has(> [data-slot='avatar-badge'][data-content]) {
+    --snitt-badge: max(0.875rem, var(--snitt-avatar-size) * 0.42);
+  }
+
+  &:has(> [data-slot='avatar-badge']) {
+    --snitt-cut-badge: radial-gradient(
+      circle at calc(100% - var(--snitt-badge) / 2) calc(100% - var(--snitt-badge) / 2),
+      transparent calc(var(--snitt-badge) / 2 + 1.5px),
+      black calc(var(--snitt-badge) / 2 + 2px)
+    );
+  }
+
+  &:dir(rtl):has(> [data-slot='avatar-badge']) {
+    --snitt-cut-badge: radial-gradient(
+      circle at calc(var(--snitt-badge) / 2) calc(100% - var(--snitt-badge) / 2),
+      transparent calc(var(--snitt-badge) / 2 + 1.5px),
+      black calc(var(--snitt-badge) / 2 + 2px)
+    );
+  }
+}
+
+/* A row of faces that overlap. Each one has the one before it cut out of its
+ * side. Pointing at one lifts it, the others part, and the cuts follow. */
+@utility snitt-avatar-stack {
+  --snitt-dir: 1;
+  --snitt-part: calc(var(--snitt-avatar-size) * 0.11);
+  --snitt-lift: 3px;
+
+  &:dir(rtl) {
+    --snitt-dir: -1;
+  }
+
+  & > * + * {
+    margin-inline-start: calc(var(--snitt-avatar-size) * -0.24);
+    --snitt-cut-stack: radial-gradient(
+      circle at calc(var(--snitt-avatar-size) * -0.26 + var(--snitt-avatar-dx)) calc(50% + var(--snitt-avatar-dy)),
+      transparent calc(var(--snitt-avatar-size) / 2 + 1.5px),
+      black calc(var(--snitt-avatar-size) / 2 + 2px)
+    );
+  }
+
+  & > * + *:dir(rtl) {
+    --snitt-cut-stack: radial-gradient(
+      circle at calc(var(--snitt-avatar-size) * 1.26 + var(--snitt-avatar-dx)) calc(50% + var(--snitt-avatar-dy)),
+      transparent calc(var(--snitt-avatar-size) / 2 + 1.5px),
+      black calc(var(--snitt-avatar-size) / 2 + 2px)
+    );
+  }
+
+  /* The covered side takes room from the initials, so they sit towards the open one. */
+  & > * + * > [data-slot='avatar-fallback'] {
+    padding-inline-start: calc(var(--snitt-avatar-size) * 0.08);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & > * {
+      transition:
+        translate var(--spring-move),
+        --snitt-avatar-dx var(--spring-move),
+        --snitt-avatar-dy var(--spring-move);
+    }
+
+    & > :focus-visible {
+      translate: 0 calc(var(--snitt-lift) * -1);
+      --snitt-avatar-dx: calc(var(--snitt-part) * -1 * var(--snitt-dir));
+      --snitt-avatar-dy: var(--snitt-lift);
+    }
+
+    & > :has(~ :focus-visible) {
+      translate: calc(var(--snitt-part) * -1 * var(--snitt-dir)) 0;
+    }
+
+    & > :focus-visible ~ * {
+      translate: calc(var(--snitt-part) * var(--snitt-dir)) 0;
+    }
+
+    & > :focus-visible + * {
+      --snitt-avatar-dx: calc(var(--snitt-part) * -1 * var(--snitt-dir));
+      --snitt-avatar-dy: calc(var(--snitt-lift) * -1);
+    }
+
+    @media (hover: hover) {
+      & > :hover {
+        translate: 0 calc(var(--snitt-lift) * -1);
+        --snitt-avatar-dx: calc(var(--snitt-part) * -1 * var(--snitt-dir));
+        --snitt-avatar-dy: var(--snitt-lift);
+      }
+
+      & > :has(~ :hover) {
+        translate: calc(var(--snitt-part) * -1 * var(--snitt-dir)) 0;
+      }
+
+      & > :hover ~ * {
+        translate: calc(var(--snitt-part) * var(--snitt-dir)) 0;
+      }
+
+      & > :hover + * {
+        --snitt-avatar-dx: calc(var(--snitt-part) * -1 * var(--snitt-dir));
+        --snitt-avatar-dy: calc(var(--snitt-lift) * -1);
+      }
+    }
+  }
+}

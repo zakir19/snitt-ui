@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pendulum-rank",
+  "type": "registry:component",
+  "title": "Pendulum rank",
+  "description": "Letters hung from a beam swing at slightly different speeds, snake past each other and all come to rest straight down at once.",
+  "categories": [
+    "pieces",
+    "text"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-split",
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/pendulum-rank.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/pendulum-rank.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { Split, vars } from '@/components/pieces/kit/split';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-pendulum-rank{display:block;text-align:center;line-height:1}\n.sp-pendulum-rank .sp-word{position:relative;padding-block:.95em .1em;margin-block:.12em;margin-inline:.14em;border-top:.07em solid var(--sp-ink);perspective:9em;perspective-origin:50% 0}\n.sp-pendulum-rank-bob>span{display:block;animation:sp-pendulum-rank-face var(--time) both;animation-timing-function:inherit}\n.sp-pendulum-rank-bob{position:relative;transform-style:preserve-3d;transform-origin:50% -.95em;animation:sp-pendulum-rank-swing var(--time) both}\n.sp-pendulum-rank-bob::before{content:'';position:absolute;top:-.95em;inset-inline-start:calc(50% - .75px);width:1.5px;height:calc(.95em + var(--reach));background:var(--sp-edge)}\n@keyframes sp-pendulum-rank-swing{from{rotate:x 58deg}to{rotate:x 0deg}}\n@keyframes sp-pendulum-rank-face{from{rotate:x -58deg}to{rotate:x 0deg}}\n@media (prefers-reduced-motion:reduce){.sp-pendulum-rank-bob,.sp-pendulum-rank-bob>span{animation:none}}\n`;\n\nconst SAMPLES = 160;\n/** Letters that reach up high. The others hang on a longer string. */\nconst TALL = /[A-ZÅÄÖ0-9bdfhijklt'\"!?]/;\n\n/**\n * The swing of one pendulum as an easing curve. Each makes a whole number of\n * half swings and a half, so all of them pass straight down at the very end,\n * where the swing has also died out.\n */\nfunction swing(halfSwings: number): string {\n  const points = Array.from({ length: SAMPLES + 1 }, (_, step) => {\n    const u = step / SAMPLES;\n    return (1 - Math.cos(Math.PI * (halfSwings + 0.5) * u) * (1 - u ** 3)).toFixed(3);\n  });\n  return `linear(${points.join(',')})`;\n}\n\nexport interface PendulumRankProps extends Omit<ComponentProps<'span'>, 'children'> {\n  /** The heading to hang up. A few short words read best. */\n  children: string;\n  /** How long the swinging lasts, in milliseconds. */\n  duration?: number;\n}\n\n/** Letters hung from a beam, each on a slightly quicker swing than the last. They snake, and all come to rest in the same instant. */\nexport function PendulumRank({ children, duration = 3200, className, style, ...props }: PendulumRankProps) {\n  return (\n    <>\n      <Style name=\"pendulum-rank\">{css}</Style>\n      <span dir=\"auto\" {...props} className={classes('sp sp-pendulum-rank', className)} style={{ ...vars({ '--time': `${duration}ms` }), ...style }}>\n        <Split\n          render={({ text, index }) => (\n            <span className=\"sp-letter sp-pendulum-rank-bob\" style={{ ...vars({ '--reach': TALL.test(text) ? '.19em' : '.37em' }), animationTimingFunction: swing(5 + (index % 14)) }}>\n              {/* Turned back by the same angle, so the letter keeps facing you like a weight on a string. */}\n              <span>{text}</span>\n            </span>\n          )}\n        >\n          {children}\n        </Split>\n      </span>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

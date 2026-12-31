@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "suggestions",
+  "type": "registry:ui",
+  "title": "Suggestions",
+  "description": "Ready made questions that send at once or fill in the message box.",
+  "categories": [
+    "ai"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "preview"
+  },
+  "dependencies": [],
+  "registryDependencies": [
+    "@snitt/core",
+    "@snitt/button",
+    "@snitt/lib-motion",
+    "@snitt/locale-provider"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/suggestions.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt suggestions 0.1.0 81c3cedbfe. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport type { ComponentProps } from 'react';\nimport { motion, prefersReducedMotion } from '@/registry/snitt/lib/motion';\nimport { cn } from '@/registry/snitt/lib/utils';\nimport { Button, type ButtonProps } from '@/registry/snitt/ui/button';\nimport { useLabels } from '@/registry/snitt/ui/locale-provider';\n\nconst defaultLabels = { suggestions: 'Suggestions' };\n\nexport interface SuggestionsProps extends ComponentProps<'div'> {\n  /**\n   * `horizontal` is a row of chips that wraps. `vertical` is one block with a\n   * row for each, for longer questions.\n   * @default 'horizontal'\n   */\n  orientation?: 'horizontal' | 'vertical';\n}\n\n/** Things to ask, to start a chat or to carry it on. */\nfunction Suggestions({ orientation = 'horizontal', className, ...props }: SuggestionsProps) {\n  const labels = useLabels('suggestions', defaultLabels);\n  return (\n    <div\n      role=\"group\"\n      aria-label={labels.suggestions}\n      data-slot=\"suggestions\"\n      data-orientation={orientation}\n      className={cn(\n        'isolate min-w-0 transition-opacity duration-150 starting:opacity-0',\n        orientation === 'vertical' ? 'w-full sn-cut-y' : 'flex flex-wrap gap-2',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport interface SuggestionProps extends Omit<ButtonProps, 'onSelect' | 'value'> {\n  /** The words to send or to put in the message box. */\n  suggestion: string;\n  /** Called with the words when it is chosen. Send them, or fill them in. */\n  onSelect?: (suggestion: string) => void;\n}\n\n/** A copy of the chip drops towards the message box, where its words are going. */\nfunction drop(chip: HTMLElement): void {\n  if (prefersReducedMotion()) return;\n  const box = chip.getBoundingClientRect();\n  const ghost = chip.cloneNode(true) as HTMLElement;\n  ghost.setAttribute('aria-hidden', 'true');\n  ghost.setAttribute('data-ghost', '');\n  ghost.removeAttribute('id');\n  ghost.inert = true;\n  Object.assign(ghost.style, {\n    position: 'fixed',\n    margin: '0',\n    left: `${box.left}px`,\n    top: `${box.top}px`,\n    width: `${box.width}px`,\n    height: `${box.height}px`,\n    pointerEvents: 'none',\n    zIndex: '50',\n  });\n  document.body.append(ghost);\n  // The words leave the chip, which fills again once they are gone.\n  motion(chip, { opacity: [0, 0, 1] }, { duration: 420 });\n  const fall = motion(ghost, { translate: ['0px 0px', '0px 28px'], scale: ['1', '0.94'], opacity: [0.9, 0] }, { duration: 240, fill: 'forwards' });\n  const done = (): void => ghost.remove();\n  if (fall) fall.finished.then(done, done);\n  else done();\n}\n\n/** One thing to ask. */\nfunction Suggestion({ suggestion, onSelect, onClick, variant = 'outline', size = 'sm', className, children, ...props }: SuggestionProps) {\n  return (\n    <Button\n      data-slot=\"suggestion\"\n      variant={variant}\n      size={size}\n      className={cn(\n        'h-auto min-h-8 max-w-full py-1 text-start whitespace-normal pointer-coarse:min-h-11',\n        // In a block, the pressed row comes loose from the others.\n        'in-data-[orientation=vertical]:w-full in-data-[orientation=vertical]:rounded-lg in-data-[orientation=vertical]:justify-start in-data-[orientation=vertical]:border-transparent in-data-[orientation=vertical]:bg-block in-data-[orientation=vertical]:py-2 in-data-[orientation=vertical]:text-secondary-foreground in-data-[orientation=vertical]:active:sn-loose in-data-[orientation=vertical]:not-aria-disabled:hover:bg-block-hover',\n        className,\n      )}\n      onClick={(event) => {\n        onClick?.(event);\n        if (event.defaultPrevented) return;\n        const chip = event.currentTarget as HTMLElement;\n        if (!chip.closest('[data-orientation=vertical]')) drop(chip);\n        onSelect?.(suggestion);\n      }}\n      {...props}\n    >\n      {/* The words may run the other way from the page around them. */}\n      {children ?? (\n        // Their own direction for the order of the words, the page's for the side they start on.\n        <bdi className=\"[text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]\">{suggestion}</bdi>\n      )}\n    </Button>\n  );\n}\n\nexport { Suggestion, Suggestions };\n"
+    }
+  ]
+}

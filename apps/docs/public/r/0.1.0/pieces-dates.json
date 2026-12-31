@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pieces-dates",
+  "type": "registry:component",
+  "title": "Pieces kit: dates",
+  "description": "Calendar days as text, `2026-06-10`, worked out in UTC. A `Date` made from a day moves to the day before in half of the world, and the browser's own language is not the one the server wrote with.",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/kit/dates.ts",
+      "type": "registry:component",
+      "target": "components/pieces/kit/dates.ts",
+      "content": "/**\n * Calendar days as text, `2026-06-10`, worked out in UTC. A `Date` made from a\n * day moves to the day before in half of the world, and the browser's own\n * language is not the one the server wrote with.\n */\n\nconst DAY = 86_400_000;\n\n/** Milliseconds since 1970 at the start of a day, for a scale. */\nexport function parseDay(day: string): number {\n  const [year = 1970, month = 1, date = 1] = day.split('-').map(Number);\n  return Date.UTC(year, month - 1, date);\n}\n\nexport function addDays(day: string, count: number): string {\n  return new Date(parseDay(day) + count * DAY).toISOString().slice(0, 10);\n}\n\n/** Whole days from one to the other. */\nexport function daysBetween(from: string, to: string): number {\n  return Math.round((parseDay(to) - parseDay(from)) / DAY);\n}\n\n/** A day in words: “10 June” unless you ask for something else. */\nexport function formatDay(day: string, options: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long' }, locale = 'en-GB'): string {\n  return new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(parseDay(day));\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

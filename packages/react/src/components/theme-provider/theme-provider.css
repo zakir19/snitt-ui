@@ -1,0 +1,19 @@
+/* A new theme is coming: nothing may fade to it on its own, or the page would
+ * change in pieces. */
+[data-snitt-still] *,
+[data-snitt-still] *::before,
+[data-snitt-still] *::after {
+  transition: none !important;
+}
+
+/* The wipe: the old page and the new one lie on top of each other and are only
+ * clipped. What shows between them is the blade. */
+html[data-snitt-wipe]::view-transition {
+  background-color: var(--ring);
+}
+
+html[data-snitt-wipe]::view-transition-old(root),
+html[data-snitt-wipe]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

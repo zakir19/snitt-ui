@@ -1,0 +1,265 @@
+/*
+ * A table is one white block, cut between its rows. On the page the page shows through the cuts.
+ * On a card the rows are as white as the card, so the same cuts slice the card itself.
+ * The data grid uses it too.
+ */
+@utility snitt-table {
+  --snitt-table-paper: var(--table-backdrop, var(--sheet, var(--card)));
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--foreground);
+
+  & :where(th, td) {
+    padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  & :where(th[data-numeric], td[data-numeric]) {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  & :where(thead, tbody, tfoot) :where(th, td) {
+    @apply sn-surface;
+    --snitt-cell: var(--snitt-table-paper);
+    background-color: var(--snitt-cell);
+  }
+
+  /* Columns rarely end on a whole pixel. This closes the hair of page that would show between two cells. */
+  & :where(th, td):where(:not(:last-child)) {
+    box-shadow: 1px 0 0 var(--snitt-cell);
+  }
+  & :where(th, td):where(:not(:last-child)):dir(rtl) {
+    box-shadow: -1px 0 0 var(--snitt-cell);
+  }
+
+  /* The names of the columns are quiet, the totals are not. */
+  & :where(thead) :where(th, td) {
+    color: var(--muted-foreground);
+    font-weight: 500;
+    padding-block: calc(var(--spacing) * 2);
+  }
+
+  & :where(tfoot) :where(th, td) {
+    font-weight: 600;
+  }
+
+  & :where(thead th) {
+    white-space: nowrap;
+  }
+
+  /* Full corners on the outside of the block. The caption and the column widths are no part of it. */
+  & > :where(:nth-child(1 of thead, tbody, tfoot)) > :where(tr:first-child) > :where(:first-child) {
+    border-start-start-radius: calc(var(--radius) * 1.4);
+  }
+  & > :where(:nth-child(1 of thead, tbody, tfoot)) > :where(tr:first-child) > :where(:last-child) {
+    border-start-end-radius: calc(var(--radius) * 1.4);
+  }
+  & > :where(:nth-last-child(1 of thead, tbody, tfoot)) > :where(tr:last-child) > :where(:first-child) {
+    border-end-start-radius: calc(var(--radius) * 1.4);
+  }
+  & > :where(:nth-last-child(1 of thead, tbody, tfoot)) > :where(tr:last-child) > :where(:last-child) {
+    border-end-end-radius: calc(var(--radius) * 1.4);
+  }
+
+  & tbody > tr > * {
+    transition:
+      border-radius 160ms var(--ease-snap),
+      background-color 120ms ease;
+  }
+
+  /* The cut above each row, drawn as paint so that rounded corners trim it. */
+  & :where(tbody, tfoot) > tr > * {
+    background-image: var(--snitt-row-line, linear-gradient(var(--background), var(--background)));
+    background-position: top;
+    background-repeat: no-repeat;
+    background-size: 100% var(--cut, 2px);
+  }
+  & > :where(:nth-child(1 of thead, tbody, tfoot)) > :where(tr:first-child) > * {
+    background-image: none;
+  }
+
+  @media (hover: hover) {
+    & tbody > tr:not([data-state='selected']):hover > * {
+      --snitt-cell: var(--accent);
+      transition-duration: 0ms;
+    }
+  }
+
+  & tbody > tr[data-state='selected'] > * {
+    --snitt-cell: var(--snitt-row-paper, var(--accent));
+  }
+
+  /* The box that was ticked fills its whole cell: the front of the row turns solid. */
+  & tbody > tr[data-state='selected'] > :first-child:has([role='checkbox']) {
+    --snitt-cell: var(--primary);
+    color: var(--primary-foreground);
+    --ring: var(--primary-foreground);
+  }
+
+  /*
+   * Neighbours that are both selected are one block, round only outside.
+   * A row tells its cells with variables. With a selector such as "tr:has(…) > *" the browser
+   * looks at the whole page again whenever something is added to it.
+   */
+  & tbody > tr {
+    --snitt-row-paper: initial;
+    --snitt-row-end: 0;
+  }
+  & tbody > tr[data-state='selected']:not(:has(+ tr[data-state='selected'])) {
+    --snitt-row-end: var(--radius);
+  }
+  /* With a solid front the rest of the row can stay white. */
+  & tbody > tr:has(> :first-child [role='checkbox']) {
+    --snitt-row-paper: var(--snitt-table-paper);
+  }
+  & tbody > tr:not([data-state='selected']) + tr[data-state='selected'] > :first-child,
+  & tbody > tr[data-state='selected']:first-child > :first-child {
+    border-start-start-radius: var(--radius);
+  }
+  & tbody > tr:not([data-state='selected']) + tr[data-state='selected'] > :last-child,
+  & tbody > tr[data-state='selected']:first-child > :last-child {
+    border-start-end-radius: var(--radius);
+  }
+  & tbody > tr[data-state='selected'] > :first-child {
+    border-end-start-radius: var(--snitt-row-end);
+  }
+  & tbody > tr[data-state='selected'] > :last-child {
+    border-end-end-radius: var(--snitt-row-end);
+  }
+
+  & tbody > tr[data-new] > * {
+    animation: snitt-table-new 1200ms var(--ease-snap);
+  }
+
+  &[data-sticky] thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    isolation: isolate;
+    /* The cut below it goes along, and the page sits in the rounded corners so rows do not show through. */
+    border-bottom: var(--cut, 2px) solid var(--background);
+    background-color: var(--background);
+  }
+  &[data-sticky] thead th::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--snitt-table-paper);
+  }
+  &[data-sticky] tbody > tr:first-child > * {
+    background-image: none;
+  }
+
+  @media (forced-colors: active) {
+    & :where(tbody, tfoot) > tr > * {
+      border-top: 1px solid CanvasText;
+    }
+    & tbody > tr[data-state='selected'] > * {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+
+  /* Phone layout: each row is a small list with its labels. */
+  @container (max-width: 30rem) {
+    &[data-stack],
+    &[data-stack] :where(tbody, tfoot, tbody > tr, tfoot > tr, caption) {
+      display: block;
+    }
+
+    &[data-stack] thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    &[data-stack] :where(tbody, tfoot) > tr {
+      padding-block: calc(var(--spacing) * 2);
+      border-radius: 0;
+      transition: border-radius 160ms var(--ease-snap), background-color 120ms ease;
+    }
+
+    &[data-stack] :where(tbody, tfoot) > tr:not(:first-child),
+    &[data-stack] tfoot > tr {
+      border-top: var(--cut, 2px) solid var(--background);
+    }
+
+    &[data-stack] :where(tbody, tfoot) {
+      background-color: var(--snitt-table-paper);
+    }
+    &[data-stack] tbody {
+      border-start-start-radius: calc(var(--radius) * 1.4);
+      border-start-end-radius: calc(var(--radius) * 1.4);
+    }
+    &[data-stack] > :where(:nth-last-child(1 of tbody, tfoot)) {
+      border-end-start-radius: calc(var(--radius) * 1.4);
+      border-end-end-radius: calc(var(--radius) * 1.4);
+    }
+
+    &[data-stack] :where(tbody, tfoot) > tr > * {
+      display: block;
+      padding-block: calc(var(--spacing) * 0.75);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      text-align: start;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    /* No cuts inside a row: the one between rows is enough. */
+    &[data-stack] :where(tbody, tfoot) > tr > * {
+      background-image: none;
+    }
+
+    &[data-stack] :where(tbody, tfoot) > tr > [data-label] {
+      display: grid;
+      grid-template-columns: minmax(0, 5rem) minmax(0, 1fr);
+      gap: calc(var(--spacing) * 3);
+      align-items: baseline;
+    }
+
+    &[data-stack] :where(tbody, tfoot) > tr > [data-label]::before {
+      content: attr(data-label);
+      /* The column header already names the cell, so this copy is not read out. */
+      content: attr(data-label) / '';
+      color: var(--muted-foreground);
+      font-weight: 400;
+    }
+
+    &[data-stack] tbody > tr:hover > * {
+      background-color: transparent;
+    }
+
+    &[data-stack] tbody > tr[data-state='selected'] {
+      background-color: var(--accent);
+      border-radius: var(--radius);
+    }
+    &[data-stack] tbody > tr[data-state='selected'] > * {
+      background-color: transparent;
+    }
+    &[data-stack] tbody > tr[data-state='selected']:has(+ tr[data-state='selected']) {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    &[data-stack] tbody > tr[data-state='selected'] + tr[data-state='selected'] {
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+  }
+}
+
+@keyframes snitt-table-new {
+  from {
+    background-color: color-mix(in oklab, var(--primary) 24%, var(--card));
+  }
+}

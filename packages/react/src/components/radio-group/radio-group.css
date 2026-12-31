@@ -1,0 +1,52 @@
+/*
+ * The dot is passed along. Options before the chosen one keep their dot waiting
+ * below, options after it keep theirs waiting above, so a new dot always comes
+ * in from the side of the old one and the old one leaves toward the new one.
+ */
+@utility snitt-radio-group {
+  --pass: 6px;
+
+  & > :is([data-checked], :has([data-checked])) ~ * {
+    --pass: -6px;
+  }
+
+  &[data-orientation='horizontal'] {
+    --pass-x: 1;
+    --pass-y: 0;
+  }
+
+  &[data-orientation='horizontal']:dir(rtl) {
+    --pass-x: -1;
+  }
+}
+
+@utility snitt-radio-dot {
+  translate: calc(var(--pass, 6px) * var(--pass-x, 0)) calc(var(--pass, 6px) * var(--pass-y, 1));
+  scale: 0.5;
+  opacity: 0;
+  transition:
+    translate 120ms var(--ease-snap),
+    scale 120ms var(--ease-snap),
+    opacity 100ms linear;
+
+  [data-checked] > * > & {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+    transition:
+      translate var(--spring-pop),
+      scale var(--spring-loose),
+      opacity 60ms linear;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    translate: none;
+    scale: 1;
+    transition: opacity 120ms ease;
+
+    [data-checked] > * > & {
+      translate: none;
+      transition: opacity 120ms ease;
+    }
+  }
+}

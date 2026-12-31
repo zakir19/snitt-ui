@@ -1,0 +1,34 @@
+/* The tick: drawn when it arrives, faded when it leaves, bent in between. */
+@utility snitt-check {
+  stroke-dashoffset: 1.1;
+  opacity: 0;
+  transition:
+    opacity 90ms linear,
+    stroke-dashoffset 0s 90ms,
+    d 0s 90ms;
+
+  :is([data-checked], [data-indeterminate]) > & {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  :is([data-checked], [data-indeterminate]) > * > & {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition:
+      stroke-dashoffset 240ms var(--ease-snap) 60ms,
+      opacity 40ms linear 60ms;
+  }
+
+  :is([data-checked], [data-indeterminate]) > * > &[data-bends] {
+    transition:
+      d var(--spring-move),
+      stroke-dashoffset 240ms var(--ease-snap),
+      opacity 40ms linear;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 120ms ease !important;
+    stroke-dashoffset: 0;
+  }
+}

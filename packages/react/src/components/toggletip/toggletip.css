@@ -1,0 +1,36 @@
+/*
+ * The explanation spreads out of the info mark as a growing circle, and is
+ * drawn back into it. The text stands still, so it is sharp from the start.
+ */
+@utility snitt-toggletip {
+  clip-path: circle(200% at var(--transform-origin));
+  transition:
+    clip-path var(--spring-settle),
+    opacity 60ms linear;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    clip-path: circle(0.75rem at var(--transform-origin));
+    opacity: 0;
+  }
+
+  &[data-ending-style] {
+    transition:
+      clip-path 130ms var(--ease-snap),
+      opacity 60ms linear 60ms;
+  }
+
+  &[data-instant] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    clip-path: none;
+    transition: opacity 120ms ease;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      clip-path: none;
+    }
+  }
+}

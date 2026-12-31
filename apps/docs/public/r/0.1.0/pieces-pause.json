@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pieces-pause",
+  "type": "registry:component",
+  "title": "Pieces kit: pause",
+  "description": "Name of the button while things move.",
+  "registryDependencies": [
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/kit/pause.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/kit/pause.tsx",
+      "content": "'use client';\n\nimport { useState, type ComponentProps } from 'react';\nimport { classes } from '@/components/pieces/kit/style';\n\nexport interface PauseMotionProps extends Omit<ComponentProps<'button'>, 'children'> {\n  /** Name of the button while things move. */\n  pause?: string;\n  /** Name of the button while everything stands still. */\n  play?: string;\n}\n\n/**\n * Stops everything on the page that moves by itself, and starts it again.\n * WCAG 2.2.2 asks for this as soon as something moves for more than five\n * seconds beside other content, so put one on every page with a loop.\n */\nexport function PauseMotion({ pause = 'Pause motion', play = 'Play motion', className, onClick, ...props }: PauseMotionProps) {\n  const [paused, setPaused] = useState(false);\n  return (\n    <button\n      type=\"button\"\n      {...props}\n      className={classes('sp', className)}\n      aria-label={paused ? play : pause}\n      onClick={(event) => {\n        onClick?.(event);\n        document.documentElement.dataset.motion = paused ? 'running' : 'paused';\n        setPaused(!paused);\n      }}\n    >\n      <svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"currentColor\" aria-hidden=\"true\">\n        {paused ? <path d=\"M6 4.2v11.6a.8.8 0 0 0 1.200.7l9.300-5.800a.8.8 0 0 0 0-1.400L7.200 3.500A.8.8 0 0 0 6 4.200Z\" /> : <path d=\"M5.500 4h2.500v12H5.500zM12 4h2.500v12H12z\" />}\n      </svg>\n    </button>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

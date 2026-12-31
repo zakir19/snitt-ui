@@ -1,0 +1,26 @@
+/* A line through text that is drawn from its start, on every row of it. */
+@utility snitt-strike {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 55%;
+  background-size: 0% 1.5px;
+  transition: background-size 260ms var(--ease-snap);
+
+  &:dir(rtl) {
+    background-position: 100% 55%;
+  }
+
+  [data-undone] & {
+    background-size: 100% 1.5px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  @media (forced-colors: active) {
+    [data-undone] & {
+      text-decoration: line-through;
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "A line between two things, with an optional word in the middle.",
+  "categories": [
+    "layout"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@snitt/core"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/separator.tsx",
+      "type": "registry:ui",
+      "content": "// snitt separator 0.1.0 596c52cbd5. Keep this line: `npx @snitt/cli upgrade` reads it.\nimport { Separator as SeparatorPrimitive } from '@base-ui/react/separator';\nimport { Children } from 'react';\nimport { cn } from '@/registry/snitt/lib/utils';\n\nexport interface SeparatorProps extends Omit<SeparatorPrimitive.Props, 'className'> {\n  /**\n   * A line that is only there to look at is hidden from screen readers. Set it\n   * to `false` when it marks where one group ends and the next begins.\n   * @default true\n   */\n  decorative?: boolean;\n  /**\n   * The line draws itself from the middle when it appears. For a divider that\n   * turns up while someone is looking, such as above new messages.\n   * @default false\n   */\n  draw?: boolean;\n  className?: string;\n}\n\n/** A line between two things, with an optional word in the middle. */\nfunction Separator({ orientation = 'horizontal', decorative = true, draw = false, className, children, ...props }: SeparatorProps) {\n  const vertical = orientation === 'vertical';\n  const labelled = children !== undefined && children !== null && children !== false;\n  // `{count} new` arrives as two pieces. Both belong to the name.\n  const words = Children.toArray(children);\n  const name = words.every((word) => typeof word === 'string' || typeof word === 'number') ? words.join('') : '';\n  return (\n    <SeparatorPrimitive\n      data-slot=\"separator\"\n      orientation={orientation}\n      role={decorative ? 'none' : 'separator'}\n      aria-orientation={decorative ? undefined : orientation}\n      // What is inside a separator is not read, so its words become its name.\n      aria-label={!decorative && name ? name : undefined}\n      className={cn(\n        'shrink-0',\n        vertical ? 'self-stretch' : 'w-full',\n        !labelled && [\n          'border-border',\n          vertical ? 'border-s' : 'border-t',\n          draw && '[transition:scale_var(--spring-settle)]',\n          draw && (vertical ? 'motion-safe:starting:scale-y-0' : 'motion-safe:starting:scale-x-0'),\n        ],\n        labelled && [\n          'flex items-center gap-3 text-xs font-medium text-muted-foreground before:flex-1 before:border-border after:flex-1 after:border-border',\n          vertical ? 'flex-col before:border-s after:border-s' : 'before:border-t after:border-t',\n          // Each half grows outwards from the word.\n          draw && 'before:[transition:scale_var(--spring-settle)] after:[transition:scale_var(--spring-settle)]',\n          draw && !vertical && 'motion-safe:starting:before:scale-x-0 motion-safe:starting:after:scale-x-0 ltr:before:origin-right ltr:after:origin-left rtl:before:origin-left rtl:after:origin-right',\n          draw && vertical && 'before:origin-bottom after:origin-top motion-safe:starting:before:scale-y-0 motion-safe:starting:after:scale-y-0',\n        ],\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </SeparatorPrimitive>\n  );\n}\n\nexport { Separator };\n"
+    }
+  ]
+}

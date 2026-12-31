@@ -1,0 +1,88 @@
+/* Where each thumb is, and how far the track keeps away from it. Registering
+ * them lets one transition carry the thumb and the cut ends together. */
+@property --snitt-slider-0 {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+@property --snitt-slider-1 {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+@property --snitt-slider-2 {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+@property --snitt-slider-3 {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+@property --snitt-slider-clear-0 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 6px;
+}
+@property --snitt-slider-clear-1 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 6px;
+}
+@property --snitt-slider-clear-2 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 6px;
+}
+@property --snitt-slider-clear-3 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 6px;
+}
+
+/* A press on the track glides there. A dragged thumb and the arrow keys do
+ * not wait for anything, while the gap still springs open. */
+@utility snitt-slider {
+  --snitt-slider-gap-motion:
+    --snitt-slider-clear-0 var(--spring-press), --snitt-slider-clear-1 var(--spring-press),
+    --snitt-slider-clear-2 var(--spring-press), --snitt-slider-clear-3 var(--spring-press);
+  transition:
+    --snitt-slider-0 var(--spring-move),
+    --snitt-slider-1 var(--spring-move),
+    --snitt-slider-2 var(--spring-move),
+    --snitt-slider-3 var(--spring-move),
+    var(--snitt-slider-gap-motion);
+
+  &:is([data-grabbed], [data-keys]) {
+    transition: var(--snitt-slider-gap-motion);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* One stretch of the track between two cuts. Every piece is as long as the
+ * whole track and shows only its part, so marks on it change colour exactly at
+ * the thumb. */
+@utility snitt-slider-piece {
+  clip-path: inset(
+    0 calc(100% - var(--to) + var(--end-clear)) 0 calc(var(--from) + var(--start-clear)) round var(--start-radius)
+      var(--end-radius) var(--end-radius) var(--start-radius)
+  );
+
+  &:dir(rtl) {
+    clip-path: inset(
+      0 calc(var(--from) + var(--start-clear)) 0 calc(100% - var(--to) + var(--end-clear)) round var(--end-radius)
+        var(--start-radius) var(--start-radius) var(--end-radius)
+    );
+  }
+
+  &[data-orientation='vertical'] {
+    clip-path: inset(
+      calc(100% - var(--to) + var(--end-clear)) 0 calc(var(--from) + var(--start-clear)) 0 round var(--end-radius)
+        var(--end-radius) var(--start-radius) var(--start-radius)
+    );
+  }
+}

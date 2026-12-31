@@ -1,0 +1,37 @@
+/*
+ * The cut opens without moving any content: the two surfaces beside the handle
+ * draw back a little and round off where they face it.
+ */
+@utility snitt-cut-open {
+  --open: 2px;
+  --corner: var(--radius);
+
+  /* Side by side: the handle is a vertical line. */
+  [data-slot='resizable-panel']:has(+ [data-slot='resizable-handle'][aria-orientation='vertical']:is(:focus-visible, [data-separator='hover'], [data-separator='active'], [data-handle])) > & {
+    clip-path: inset(0 var(--open) 0 0 round 3px var(--corner) var(--corner) 3px);
+  }
+
+  [data-slot='resizable-handle'][aria-orientation='vertical']:is(:focus-visible, [data-separator='hover'], [data-separator='active'], [data-handle]) + [data-slot='resizable-panel'] > & {
+    clip-path: inset(0 0 0 var(--open) round var(--corner) 3px 3px var(--corner));
+  }
+
+  [data-slot='resizable-panel']:has(+ [data-slot='resizable-handle'][aria-orientation='vertical']:is(:focus-visible, [data-separator='hover'], [data-separator='active'], [data-handle])):dir(rtl) > & {
+    clip-path: inset(0 0 0 var(--open) round var(--corner) 3px 3px var(--corner));
+  }
+
+  [data-slot='resizable-handle'][aria-orientation='vertical']:is(:focus-visible, [data-separator='hover'], [data-separator='active'], [data-handle]):dir(rtl) + [data-slot='resizable-panel'] > & {
+    clip-path: inset(0 var(--open) 0 0 round 3px var(--corner) var(--corner) 3px);
+  }
+
+  /* Stacked: the handle is a horizontal line. */
+  [data-slot='resizable-panel']:has(+ [data-slot='resizable-handle'][aria-orientation='horizontal']:is(:focus-visible, [data-separator='hover'], [data-separator='active'], [data-handle])) > & {
+    clip-path: inset(0 0 var(--open) 0 round 3px 3px var(--corner) var(--corner));
+  }
+
+  [data-slot='resizable-handle'][aria-orientation='horizontal']:is(:focus-visible, [data-separator='hover'], [data-separator='active'], [data-handle]) + [data-slot='resizable-panel'] > & {
+    clip-path: inset(var(--open) 0 0 0 round var(--corner) var(--corner) 3px 3px);
+  }
+
+  /* At rest, the same shape with nothing taken away, so it can travel. */
+  clip-path: inset(0 0 0 0 round 3px 3px 3px 3px);
+}

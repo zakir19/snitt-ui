@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": [
+      "vite/client",
+      "node"
+    ],
+    "customConditions": [
+      "snitt-source"
+    ]
+  },
+  "include": [
+    "src",
+    "test",
+    "workbench",
+    "prebundle.ts",
+    "vitest.config.ts"
+  ]
+}

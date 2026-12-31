@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "working-text",
+  "type": "registry:ui",
+  "title": "Working text",
+  "description": "A short status such as “Thinking” with a cut that travels through the words while the work starts.",
+  "categories": [
+    "ai"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [],
+  "registryDependencies": [
+    "@snitt/core"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/working-text.tsx",
+      "type": "registry:ui",
+      "content": "// snitt working-text 0.1.0 31460a25d0. Keep this line: `npx @snitt/cli upgrade` reads it.\nimport { Children, type ComponentProps, type CSSProperties, type ReactNode } from 'react';\nimport { cn } from '@/registry/snitt/lib/utils';\n\nexport interface WorkingTextProps extends ComponentProps<'span'> {\n  /**\n   * Whether the work it names is still going on. When it is not, the text is\n   * plain text.\n   * @default true\n   */\n  active?: boolean;\n  /**\n   * How often the cut goes through the words, from one to three. It then rests,\n   * so nothing moves for ever.\n   * @default 3\n   */\n  times?: 1 | 2 | 3;\n}\n\n/** The words as one text, when there is nothing but words. */\nfunction wordsOf(children: ReactNode): string | undefined {\n  const parts = Children.toArray(children);\n  return parts.every((part) => typeof part === 'string' || typeof part === 'number') ? parts.join('') : undefined;\n}\n\n/**\n * A short status such as “Thinking”, with a cut that travels through it. The\n * letters part where it is and close behind it, and what it has passed is in ink.\n */\nfunction WorkingText({ active = true, times = 3, className, style, children, ...props }: WorkingTextProps) {\n  // A new step gets its own cuts.\n  const step = wordsOf(children);\n  return (\n    <span\n      data-slot=\"working-text\"\n      data-active={active || undefined}\n      className={cn('relative inline-block max-w-full', className)}\n      style={{ '--snitt-times': times, ...style } as CSSProperties}\n      {...props}\n    >\n      <span key={active ? step : 'done'} className={cn('inline-block max-w-full', active && 'snitt-cut-before')}>\n        {children}\n      </span>\n      {active ? (\n        <span\n          key={`${step} after`}\n          aria-hidden=\"true\"\n          data-slot=\"working-text-ahead\"\n          // Written by the stylesheet, so the page has the words once: for search, for copying and for tests.\n          data-words={step}\n          className=\"before:content-[attr(data-words)] pointer-events-none absolute inset-0 snitt-cut-after text-muted-foreground select-none motion-reduce:hidden forced-colors:hidden\"\n        >\n          {step === undefined ? children : null}\n        </span>\n      ) : null}\n    </span>\n  );\n}\n\nexport { WorkingText };\n"
+    }
+  ]
+}

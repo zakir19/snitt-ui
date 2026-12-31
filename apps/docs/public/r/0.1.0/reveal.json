@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reveal",
+  "type": "registry:ui",
+  "title": "Reveal",
+  "description": "Brings content in, once, when it is scrolled to.",
+  "categories": [
+    "motion"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@snitt/core",
+    "@snitt/lib-motion"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/reveal.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt reveal 0.1.0 b7b34e5122. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { useRender } from '@base-ui/react/use-render';\nimport { createContext, use, useCallback, useRef, type ComponentProps, type ReactElement } from 'react';\nimport { motion } from '@/registry/snitt/lib/motion';\nimport { cn } from '@/registry/snitt/lib/utils';\n\n/** How far apart the members of a group start, and how many get a delay of their own. */\nconst STEP = 25;\nconst STEPS = 6;\n\n/** Collects the members of a group that are reached together. */\ntype Queue = (element: HTMLElement, start: (delay: number) => void) => void;\n\nconst RevealGroupContext = createContext<Queue | null>(null);\n\n/**\n * Waits for the element to be scrolled to, then brings it in once. What is on\n * screen, or above it, when the page arrives is never touched, so nothing that\n * was seen disappears, and without JavaScript everything is simply there.\n */\nfunction watch(element: HTMLElement, queue: Queue | null): () => void {\n  if (typeof IntersectionObserver === 'undefined') return () => undefined;\n  let near: IntersectionObserver | undefined;\n  let whole: IntersectionObserver | undefined;\n\n  const stop = (): void => {\n    near?.disconnect();\n    whole?.disconnect();\n    element.removeEventListener('focusin', show);\n  };\n\n  const show = (): void => {\n    if (!element.hasAttribute('data-reveal')) return;\n    stop();\n    if (queue) queue(element, start);\n    else start(0);\n  };\n\n  const start = (delay: number): void => {\n    element.removeAttribute('data-reveal');\n    // Held at the beginning while it waits its turn.\n    motion(element, { opacity: [0, 1] }, { duration: 220, delay, fill: 'backwards' });\n    motion(element, { translate: ['0 12px', '0 0'] }, { spring: 'move', delay, fill: 'backwards' });\n  };\n\n  const first = new IntersectionObserver(([entry]) => {\n    first.disconnect();\n    if (!entry || entry.isIntersecting || entry.boundingClientRect.top <= 0) return;\n    element.setAttribute('data-reveal', 'waiting');\n    // A little way in, so the movement happens where it can be seen.\n    near = new IntersectionObserver(([next]) => next?.isIntersecting && show(), { rootMargin: '0px 0px -48px 0px' });\n    // The very end of a page cannot be scrolled that far in.\n    whole = new IntersectionObserver(([next]) => next && next.intersectionRatio >= 0.99 && show(), { threshold: 0.99 });\n    near.observe(element);\n    whole.observe(element);\n    element.addEventListener('focusin', show);\n  });\n  first.observe(element);\n\n  return () => {\n    first.disconnect();\n    stop();\n    element.removeAttribute('data-reveal');\n  };\n}\n\nfunction useReveal(queue: Queue | null): (element: HTMLElement | null) => (() => void) | undefined {\n  return useCallback((element: HTMLElement | null) => (element ? watch(element, queue) : undefined), [queue]);\n}\n\nexport interface RevealProps extends ComponentProps<'div'> {\n  /** Renders something else than a `div`, such as `<li />` or `<section />`. */\n  render?: ReactElement;\n}\n\n/** Content that comes in, once, when you scroll to it. */\nfunction Reveal({ render, className, ref, ...props }: RevealProps) {\n  const own = useReveal(use(RevealGroupContext));\n  return useRender({\n    defaultTagName: 'div',\n    render: render as useRender.RenderProp,\n    ref: [own, ref ?? null],\n    props: {\n      'data-slot': 'reveal',\n      // Hidden only while it waits below the screen, and never on paper.\n      className: cn('data-reveal:opacity-0 print:data-reveal:opacity-100', className),\n      ...props,\n    },\n  });\n}\n\nexport interface RevealGroupProps extends ComponentProps<'div'> {\n  /** Renders something else than a `div`, such as `<ul />`. */\n  render?: ReactElement;\n}\n\n/** Reveals reached at the same time start one just after the other. */\nfunction RevealGroup({ render, ref, ...props }: RevealGroupProps) {\n  const reached = useRef<Parameters<Queue>[]>([]);\n  // Observers report in no fixed order, so a frame's worth is put in page order first.\n  const queue = useCallback<Queue>((member, start) => {\n    reached.current.push([member, start]);\n    if (reached.current.length > 1) return;\n    requestAnimationFrame(() => {\n      reached.current\n        .splice(0)\n        .sort(([a], [b]) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))\n        .forEach(([, begin], index) => begin(Math.min(index, STEPS - 1) * STEP));\n    });\n  }, []);\n  const element = useRender({\n    defaultTagName: 'div',\n    render: render as useRender.RenderProp,\n    ref,\n    props: { 'data-slot': 'reveal-group', ...props },\n  });\n  return <RevealGroupContext value={queue}>{element}</RevealGroupContext>;\n}\n\nexport { Reveal, RevealGroup };\n"
+    }
+  ]
+}

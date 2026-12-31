@@ -1,0 +1,21 @@
+/* A stroke that draws itself. */
+@utility snitt-draw {
+  transition:
+    stroke-dashoffset 260ms var(--ease-snap),
+    opacity 60ms linear;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 120ms ease;
+  }
+}
+
+/* The disc the mark is cut from. */
+@utility snitt-disc {
+  transition:
+    scale var(--spring-loose),
+    opacity 120ms ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 120ms ease;
+  }
+}

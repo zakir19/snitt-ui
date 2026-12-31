@@ -1,0 +1,197 @@
+/*
+ * The panel follows the finger through the variables Base UI writes. At rest it
+ * is part of the screen edge. Picked up, it comes loose: it pulls away from the
+ * walls and every corner rounds off.
+ */
+@utility snitt-drawer {
+  --round: calc(var(--radius) * 1.8);
+  --loose: 0.5rem;
+  --drag-x: var(--drawer-swipe-movement-x, 0px);
+  --drag-y: calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px));
+  /* How far a drawer behind has to move to still show: the peek, plus what
+   * shrinking took away from that side. */
+  --shrink: calc(var(--nested-drawers, 0) * 0.05);
+  --lift: calc(var(--nested-drawers, 0) * 0.875rem + var(--shrink) * 100%);
+  scale: calc(1 - var(--shrink));
+  clip-path: inset(-3rem -3rem -3rem -3rem round 0px);
+  transition:
+    translate 460ms var(--ease-drawer),
+    scale 460ms var(--ease-drawer),
+    height var(--spring-settle),
+    /* It arrives loose and docks as it lands. */
+    clip-path var(--spring-loose) 200ms;
+
+  /* The dimmer of a drawer that has another one on top of it. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-overlay);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+
+  &[data-nested-drawer-open]::after {
+    opacity: 0.5;
+  }
+
+  &[data-side='bottom'] {
+    translate: var(--drag-x) calc(var(--drag-y) - var(--lift));
+    transform-origin: 50% 100%;
+    height: var(--drawer-height, auto);
+    border-start-start-radius: var(--round);
+    border-start-end-radius: var(--round);
+
+    &[data-nested-drawer-open] {
+      height: var(--drawer-frontmost-height, var(--drawer-height, auto));
+      overflow: hidden;
+    }
+
+    &[data-swiping],
+    &[data-starting-style],
+    &[data-ending-style],
+    &:has([data-slot='drawer-handle']:active) {
+      clip-path: inset(0 var(--loose) var(--loose) var(--loose) round var(--round));
+    }
+
+    &:has([data-slot='drawer-handle']:active) {
+      transition-delay: 0ms;
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      translate: 0 100%;
+    }
+  }
+
+  &[data-side='top'] {
+    translate: var(--drag-x) calc(var(--drag-y) + var(--lift));
+    transform-origin: 50% 0;
+    border-end-start-radius: var(--round);
+    border-end-end-radius: var(--round);
+
+    &[data-swiping],
+    &[data-starting-style],
+    &[data-ending-style],
+    &:has([data-slot='drawer-handle']:active) {
+      clip-path: inset(var(--loose) var(--loose) 0 var(--loose) round var(--round));
+    }
+
+    &:has([data-slot='drawer-handle']:active) {
+      transition-delay: 0ms;
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      translate: 0 -100%;
+    }
+  }
+
+  /* `--toward` is +1 when the panel sits on the physical right. */
+  &[data-side='inline-end'],
+  &[data-side='inline-start'] {
+    --toward: 1;
+    translate: calc(var(--drag-x) - var(--lift) * var(--toward)) 0;
+    transform-origin: 100% 50%;
+  }
+
+  &[data-side='inline-start'],
+  &[data-side='inline-end']:dir(rtl) {
+    --toward: -1;
+    transform-origin: 0 50%;
+  }
+
+  &[data-side='inline-start']:dir(rtl) {
+    --toward: 1;
+    transform-origin: 100% 50%;
+  }
+
+  &[data-side='inline-end'] {
+    border-start-start-radius: var(--round);
+    border-end-start-radius: var(--round);
+
+    &[data-swiping],
+    &[data-starting-style],
+    &[data-ending-style] {
+      clip-path: inset(var(--loose) var(--loose) var(--loose) 0 round var(--round));
+
+      &:dir(rtl) {
+        clip-path: inset(var(--loose) 0 var(--loose) var(--loose) round var(--round));
+      }
+    }
+  }
+
+  &[data-side='inline-start'] {
+    border-start-end-radius: var(--round);
+    border-end-end-radius: var(--round);
+
+    &[data-swiping],
+    &[data-starting-style],
+    &[data-ending-style] {
+      clip-path: inset(var(--loose) 0 var(--loose) var(--loose) round var(--round));
+
+      &:dir(rtl) {
+        clip-path: inset(var(--loose) var(--loose) var(--loose) 0 round var(--round));
+      }
+    }
+  }
+
+  &[data-side='inline-end'],
+  &[data-side='inline-start'] {
+    &[data-starting-style],
+    &[data-ending-style] {
+      translate: calc(100% * var(--toward)) 0;
+    }
+  }
+
+  /* Under the finger nothing may lag. */
+  &[data-swiping],
+  &[data-nested-drawer-swiping] {
+    transition: clip-path var(--spring-loose);
+    user-select: none;
+  }
+
+  /* Leaving is quicker, and a hard throw is quicker still. */
+  &[data-ending-style] {
+    transition:
+      translate calc(var(--drawer-swipe-strength, 1) * 300ms) var(--ease-drawer),
+      clip-path var(--spring-press);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    scale: 1;
+    clip-path: none !important;
+    transition: opacity 150ms ease;
+
+    &[data-side][data-starting-style],
+    &[data-side][data-ending-style] {
+      translate: 0 0;
+      opacity: 0;
+    }
+
+    &[data-swiping] {
+      transition: none;
+    }
+  }
+}
+
+@utility snitt-drawer-backdrop {
+  background-color: var(--color-overlay);
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+  transition: opacity 460ms var(--ease-drawer);
+
+  &[data-swiping] {
+    transition: none;
+  }
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+
+  &[data-ending-style] {
+    transition-duration: calc(var(--drawer-swipe-strength, 1) * 300ms);
+  }
+}

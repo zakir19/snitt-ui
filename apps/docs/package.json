@@ -1,0 +1,38 @@
+{
+  "name": "docs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../tools/build-docs.mjs && node ../../tools/build-pieces.mjs && react-router dev",
+    "build": "node ../../tools/build-docs.mjs && node ../../tools/build-pieces.mjs && react-router build",
+    "typecheck": "react-router typegen && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "catalog:",
+    "@internationalized/date": "catalog:",
+    "@react-router/node": "catalog:",
+    "@snitt/react": "workspace:*",
+    "@tanstack/react-table": "catalog:",
+    "@tanstack/react-virtual": "catalog:",
+    "lucide-react": "catalog:",
+    "marked": "catalog:",
+    "react": "catalog:",
+    "react-aria-components": "catalog:",
+    "react-dom": "catalog:",
+    "react-resizable-panels": "catalog:",
+    "react-router": "catalog:",
+    "recharts": "catalog:",
+    "uqr": "catalog:"
+  },
+  "devDependencies": {
+    "@react-router/dev": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

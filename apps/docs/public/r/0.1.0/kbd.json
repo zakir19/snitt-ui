@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "Shows which keys to press, with the names on the reader’s own keyboard.",
+  "categories": [
+    "data"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [],
+  "registryDependencies": [
+    "@snitt/core",
+    "@snitt/lib-keys",
+    "@snitt/locale-provider",
+    "@snitt/use-hydrated"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/kbd.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt kbd 0.1.0 4eab073fcc. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport type { ComponentProps } from 'react';\nimport { useHydrated } from '@/registry/snitt/hooks/use-hydrated';\nimport { isApplePlatform } from '@/registry/snitt/lib/keys';\nimport { cn } from '@/registry/snitt/lib/utils';\nimport { useLabels } from '@/registry/snitt/ui/locale-provider';\n\nconst APPLE_KEYS: Record<string, string> = {\n  mod: '⌘',\n  meta: '⌘',\n  ctrl: '⌃',\n  alt: '⌥',\n  shift: '⇧',\n  enter: '↵',\n  backspace: '⌫',\n  escape: 'esc',\n};\n\nconst OTHER_KEYS: Record<string, string> = {\n  mod: 'Ctrl',\n  meta: 'Win',\n  ctrl: 'Ctrl',\n  alt: 'Alt',\n  shift: 'Shift',\n  enter: 'Enter',\n  backspace: 'Backspace',\n  escape: 'Esc',\n};\n\nconst SHARED_KEYS: Record<string, string> = {\n  arrowup: '↑',\n  arrowdown: '↓',\n  arrowleft: '←',\n  arrowright: '→',\n  space: 'Space',\n  tab: 'Tab',\n};\n\nconst defaultLabels = {\n  command: 'Command',\n  control: 'Control',\n  option: 'Option',\n  shift: 'Shift',\n  enter: 'Return',\n  backspace: 'Delete',\n  up: 'Up arrow',\n  down: 'Down arrow',\n  left: 'Left arrow',\n  right: 'Right arrow',\n};\n\n/** Screen readers read these signs unevenly or not at all, so each has a name. */\nconst SIGN_NAMES: Record<string, keyof typeof defaultLabels> = {\n  '⌘': 'command',\n  '⌃': 'control',\n  '⌥': 'option',\n  '⇧': 'shift',\n  '↵': 'enter',\n  '⌫': 'backspace',\n  '↑': 'up',\n  '↓': 'down',\n  '←': 'left',\n  '→': 'right',\n};\n\nconst spell = (key: string): string => (/^(?:.|f\\d+)$/i.test(key) ? key.toUpperCase() : key.charAt(0).toUpperCase() + key.slice(1));\n\n/** A `+` at the very end is the plus key itself, as in `mod++`. */\nconst split = (combo: string): string[] => combo.split(/\\+(?!$)/);\n\n/** Turns `mod+shift+k` into the key names people see on their own keyboard. */\nfunction formatKeys(combo: string, apple: boolean): string[] {\n  const names = apple ? APPLE_KEYS : OTHER_KEYS;\n  return split(combo).map((key) => {\n    const name = key.toLowerCase();\n    return names[name] ?? SHARED_KEYS[name] ?? spell(key);\n  });\n}\n\n/** The same shortcut in the form `aria-keyshortcuts` expects. */\nfunction toAriaKeys(combo: string, apple: boolean): string {\n  const names: Record<string, string> = {\n    mod: apple ? 'Meta' : 'Control',\n    meta: 'Meta',\n    ctrl: 'Control',\n    alt: 'Alt',\n    shift: 'Shift',\n    // The `+` joins the keys, so the key of that name is written out.\n    '+': 'Plus',\n    arrowup: 'ArrowUp',\n    arrowdown: 'ArrowDown',\n    arrowleft: 'ArrowLeft',\n    arrowright: 'ArrowRight',\n    pageup: 'PageUp',\n    pagedown: 'PageDown',\n  };\n  return split(combo)\n    .map((key) => names[key.toLowerCase()] ?? spell(key))\n    .join('+');\n}\n\n/** Whether to show Apple key names. False until hydrated, so markup matches the server. */\nfunction useAppleKeys(): boolean {\n  return useHydrated() && isApplePlatform();\n}\n\nexport interface KbdProps extends ComponentProps<'kbd'> {\n  /**\n   * The shortcut, joined with `+`. `mod` is Command on Apple and Control\n   * elsewhere. Leave it out to write the keys yourself as children.\n   */\n  keys?: string;\n}\n\n/** Shows which keys to press, with the names on the reader's own keyboard. */\nfunction Kbd({ keys, className, children, ...props }: KbdProps) {\n  const apple = useAppleKeys();\n  const labels = useLabels('kbd', defaultLabels);\n  const parts = keys ? formatKeys(keys, apple) : [children];\n  return (\n    <kbd\n      data-slot=\"kbd\"\n      // A shortcut is read in the same order in every language: Control, then K.\n      dir=\"ltr\"\n      className={cn('inline-flex w-fit items-center font-sans text-xs font-medium text-muted-foreground sn-cut-x', className)}\n      {...props}\n    >\n      {parts.map((part, index) => (\n        <kbd\n          // The keys of one shortcut never change order.\n          key={index}\n          className=\"inline-grid h-5 min-w-5 place-items-center font-sans rounded-sm border border-transparent bg-block px-1.5 text-secondary-foreground\"\n        >\n          {typeof part === 'string' && SIGN_NAMES[part] ? (\n            <>\n              <span aria-hidden=\"true\">{part}</span>\n              <span className=\"sr-only\">{labels[SIGN_NAMES[part]]}</span>\n            </>\n          ) : (\n            part\n          )}\n        </kbd>\n      ))}\n    </kbd>\n  );\n}\n\nexport { formatKeys, Kbd, toAriaKeys, useAppleKeys };\n"
+    }
+  ]
+}

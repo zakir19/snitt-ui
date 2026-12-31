@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "contour-map",
+  "type": "registry:component",
+  "title": "Contour map",
+  "description": "Height lines drift slowly over a map, and a hill rises under the pointer so the lines close around it.",
+  "categories": [
+    "pieces",
+    "backgrounds"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-shader",
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/contour-map.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/contour-map.tsx",
+      "content": "'use client';\n\nimport { useRef, type ComponentProps } from 'react';\nimport { Shader } from '@/components/pieces/kit/shader';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-contour-map{position:relative;isolation:isolate;width:100%;height:100%;background:var(--sp-card);overflow:clip}\n.sp-contour-map canvas{position:absolute;inset:0;z-index:-1}\n`;\n\nconst fragment = `\nuniform float height, lines;\nfloat hills(vec2 p) { return noise(p) * .56 + noise(p * 2.03 + 7.) * .28 + noise(p * 4.1 + 3.) * .1; }\nvec4 paint(vec2 uv) {\n  vec2 p = vec2(uv.x * aspect, uv.y) * 2.1;\n  float land = hills(p + vec2(time * .016, time * .009)) + .35 * hills(p * .5 - time * .012);\n  vec2 away = vec2((uv.x - pointer.x) * aspect, uv.y - pointer.y);\n  land += hover * height * exp(-dot(away, away) * 14.);\n  float level = land * lines;\n  // On flat land the lines would run together, so a line is never wider than this.\n  float width = max(fwidth(level), .018);\n  float thin = 1. - smoothstep(.6, 1.5, abs(fract(level - .5) - .5) / width);\n  float thick = 1. - smoothstep(1.1, 2.1, abs(fract(level / 5. - .5) - .5) / (width / 5.));\n  vec3 c = mix(card, soft, smoothstep(.45, 1.1, land) * .8);\n  c = mix(c, ink, thin * .2);\n  c = mix(c, tone, thick * .85);\n  return vec4(c, 1.);\n}`;\n\nexport interface ContourMapProps extends ComponentProps<'div'> {\n  /** How high the hill under the pointer gets. */\n  hill?: number;\n  /** How many height lines there are between valley and top. */\n  lines?: number;\n  /** How fast the land drifts. 0 leaves only the hill. */\n  speed?: number;\n}\n\n/** A map whose height lines drift slowly. A hill rises under the pointer and the lines close around it. */\nexport function ContourMap({ hill = 0.5, lines = 22, speed = 1, className, children, ...props }: ContourMapProps) {\n  const box = useRef<HTMLDivElement>(null);\n  return (\n    <>\n      <Style name=\"contour-map\">{css}</Style>\n      <div {...props} ref={box} className={classes('sp sp-contour-map', className)}>\n        <Shader fragment={fragment} uniforms={{ height: hill, lines }} speed={speed} still={30} pointerOver={box} />\n        {children}\n      </div>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

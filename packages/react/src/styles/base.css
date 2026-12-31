@@ -1,0 +1,27 @@
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 24%, transparent);
+  }
+}
+
+/* Each shadow starts with a hairline, so a surface keeps its edge where the
+ * soft part cannot be seen, which is most of the time in dark mode. */
+@theme inline {
+  --shadow-xs: 0 0 0 1px var(--shadow-edge);
+  --shadow-sm: 0 0 0 1px var(--shadow-edge), 0 1px 2px var(--shadow-key);
+  --shadow-md: 0 0 0 1px var(--shadow-edge), 0 1px 2px var(--shadow-key), 0 6px 16px -6px var(--shadow-ambient);
+  --shadow-lg: 0 0 0 1px var(--shadow-edge), 0 2px 4px -1px var(--shadow-key), 0 14px 32px -8px var(--shadow-ambient);
+  --shadow-xl: 0 0 0 1px var(--shadow-edge), 0 2px 6px -1px var(--shadow-key), 0 28px 64px -12px var(--shadow-ambient);
+}

@@ -1,0 +1,243 @@
+/* How far the front of a card is filled, from the mark to its corners. */
+@property --snitt-choice-fill {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+/*
+ * One block, cut between the cards. The chosen card rounds off and the others
+ * make room: everything above it moves up a little and everything below moves
+ * down. In a grid, where neighbours are on all sides, the chosen card draws its
+ * own surface in instead.
+ */
+@utility snitt-choices {
+  display: grid;
+  gap: var(--cut, 2px);
+
+  /* `:where` keeps this below one class, so `grid-cols-2` sets the columns. */
+  &:where([data-layout='grid']) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+
+  /* Legends of a fieldset take a row of their own. */
+  & > :not([data-slot='choice-card-item'], input) {
+    grid-column: 1 / -1;
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+
+  & > input {
+    position: fixed;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-layout='vertical'] > :has(~ * [data-slot='choice-card'][data-checked]) {
+      translate: 0 -2px;
+    }
+
+    &[data-layout='vertical'] > :has([data-slot='choice-card'][data-checked]) ~ * {
+      translate: 0 2px;
+    }
+
+    /* Between two chosen cards the two pulls cancel. */
+    &[data-layout='vertical'] > :has([data-slot='choice-card'][data-checked]) ~ :has(~ * [data-slot='choice-card'][data-checked]) {
+      translate: 0 0;
+    }
+  }
+}
+
+@utility snitt-choice-item {
+  transition: translate var(--spring-move);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility snitt-choice {
+  isolation: isolate;
+  border-radius: var(--cut-radius, 3px);
+  transition:
+    border-radius var(--spring-loose),
+    scale var(--spring-pop),
+    opacity 120ms ease;
+
+  /*
+   * The card is cut in two: a front that holds the mark, and the words. Both are layers of
+   * their own, so they can change shape without moving the words. Choosing fills the front.
+   */
+  --snitt-front: calc(var(--spacing) * 11);
+  --snitt-inset: -1px;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: var(--snitt-inset);
+    z-index: -1;
+    border-radius: inherit;
+    @apply bg-block;
+    transition:
+      inset var(--spring-loose),
+      border-radius var(--spring-loose),
+      background-color 140ms ease;
+  }
+
+  /* The fill spreads from under the mark. It is a hard edged disc, not a shade. */
+  &::before {
+    inset-inline-start: var(--snitt-inset);
+    width: var(--snitt-front);
+    background-image: radial-gradient(
+      circle at 50% calc(var(--spacing) * 6.5),
+      var(--color-primary) var(--snitt-choice-fill),
+      transparent calc(var(--snitt-choice-fill) + 1px)
+    );
+    transition:
+      inset var(--spring-loose),
+      border-radius var(--spring-loose),
+      background-color 140ms ease,
+      --snitt-choice-fill 160ms ease-out;
+    border-start-end-radius: var(--cut-radius, 3px);
+    border-end-end-radius: var(--cut-radius, 3px);
+  }
+
+  &::after {
+    inset-inline: calc(var(--snitt-front) + var(--cut, 2px) - 1px) var(--snitt-inset);
+    border-start-start-radius: var(--cut-radius, 3px);
+    border-end-start-radius: var(--cut-radius, 3px);
+  }
+
+  &:hover:not([data-disabled], [data-readonly], [data-checked])::before,
+  &:hover:not([data-disabled], [data-readonly], [data-checked])::after {
+    @apply bg-block-hover;
+  }
+
+  &:active:not([data-disabled], [data-readonly]) {
+    scale: 0.985;
+    transition-duration: 420ms, 90ms, 120ms;
+  }
+
+  /* The ends of the block have its full corners. */
+  [data-slot='choice-card-item']:not([data-slot='choice-card-item'] ~ *) > & {
+    border-start-start-radius: var(--radius-xl);
+    border-start-end-radius: var(--radius-xl);
+  }
+
+  [data-slot='choice-card-item']:not(:has(~ [data-slot='choice-card-item'])) > & {
+    border-end-start-radius: var(--radius-xl);
+    border-end-end-radius: var(--radius-xl);
+  }
+
+  /* Named like the rules for the ends, so it wins over them. A grid wraps, so it has no ends. */
+  [data-layout='grid'] > [data-slot='choice-card-item'] > & {
+    border-radius: var(--radius-md);
+  }
+
+  &[data-checked],
+  [data-slot='choice-card-item'] > &[data-checked],
+  [data-layout] > * > &[data-checked] {
+    border-radius: var(--radius-loose);
+  }
+
+  &[data-checked]::before {
+    --snitt-choice-fill: 105%;
+    transition:
+      inset var(--spring-loose),
+      border-radius var(--spring-loose),
+      background-color 140ms ease,
+      --snitt-choice-fill 300ms var(--ease-snap);
+  }
+
+  [data-layout='grid'] > * > &[data-checked] {
+    --snitt-inset: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 120ms ease;
+
+    &:active:not([data-disabled], [data-readonly]) {
+      scale: 1;
+    }
+
+    &::before,
+    &::after,
+    &[data-checked]::before {
+      transition: background-color 140ms ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/* Round for one answer, square for several. It fills, then the tick is drawn. */
+@utility snitt-choice-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--color-input);
+  background-color: var(--color-card);
+  color: var(--color-primary-foreground);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    scale var(--spring-pop);
+
+  & > svg {
+    margin: -1px;
+  }
+
+  & path {
+    stroke-dashoffset: 1.1;
+    opacity: 0;
+    transition:
+      opacity 90ms linear,
+      stroke-dashoffset 0s 90ms;
+  }
+
+  /* The front behind it is solid now, so only the tick is left. */
+  [data-checked] > & {
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  [data-checked] > & path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition:
+      stroke-dashoffset 260ms var(--ease-snap) 80ms,
+      opacity 40ms linear 80ms;
+  }
+
+  [data-slot='choice-card']:active:not([data-disabled], [data-readonly]) > & {
+    scale: 0.88;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: background-color 120ms ease;
+
+    & path,
+    [data-checked] > & path {
+      stroke-dashoffset: 0;
+      transition: opacity 120ms ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background-color: Canvas;
+
+    [data-checked] > & {
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}

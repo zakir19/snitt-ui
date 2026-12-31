@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rubber-stamp",
+  "type": "registry:component",
+  "title": "Rubber stamp",
+  "description": "Approve something and a stamp falls on it, the paper gives way under it, and the ink stays a little uneven.",
+  "categories": [
+    "pieces",
+    "feedback"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-spring",
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/rubber-stamp.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/rubber-stamp.tsx",
+      "content": "'use client';\n\nimport { useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';\nimport { animate } from '@/components/pieces/kit/spring';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-rubber-stamp{position:relative;display:grid;gap:16px;width:min(100%,340px);padding:20px;border-radius:14px;background:var(--sp-card)}\n.sp-rubber-stamp-button{justify-self:start;min-height:40px;padding:0 18px;border-radius:10px;background:var(--sp-tone);color:var(--sp-on-tone);font-weight:600;transition:opacity 150ms}\n.sp-rubber-stamp-button[aria-disabled=true]{background:var(--sp-soft);color:var(--sp-ink)}\n.sp-rubber-stamp-mark{position:absolute;inset-inline-end:18px;bottom:14px;padding:5px 14px 4px;border:4px solid;border-radius:9px;color:var(--sp-good-ink);font-size:26px;font-weight:800;line-height:1.1;rotate:-9deg;pointer-events:none}\n.sp-rubber-stamp-mark:not([data-down]){visibility:hidden}\n@media (prefers-reduced-motion:reduce){.sp-rubber-stamp-button{transition:none}}\n`;\n\nexport interface RubberStampProps extends Omit<ComponentProps<'div'>, 'onClick'> {\n  /** What gets stamped. */\n  children: ReactNode;\n  /** Text on the button. */\n  action?: string;\n  /** Text of the stamp. */\n  mark?: string;\n  /** Called when the stamp hits the paper. */\n  onStamp?: () => void;\n}\n\n/** Approving something puts a real stamp on it: it falls, the paper gives way, and the ink is never quite even. */\nexport function RubberStamp({ children, action = 'Approve', mark = 'Approved', onStamp, className, ...props }: RubberStampProps) {\n  const [done, setDone] = useState(false);\n  const paper = useRef<HTMLDivElement>(null);\n  const stamp = useRef<HTMLSpanElement>(null);\n  const grain = useId();\n\n  const press = (): void => {\n    if (done) return;\n    setDone(true);\n    onStamp?.();\n    animate(stamp.current, { scale: ['2.2', '0.94', '1'], opacity: [0, 1, 1], offset: [0, 0.7, 1] }, { duration: 260, easing: 'cubic-bezier(.5,0,.8,.6)' });\n    animate(paper.current, { translate: ['0 0', '0 5px', '0 0'], rotate: ['0deg', '0.6deg', '0deg'] }, { spring: 'loose', delay: 170 });\n  };\n\n  return (\n    <>\n      <Style name=\"rubber-stamp\">{css}</Style>\n      <div {...props} ref={paper} className={classes('sp sp-rubber-stamp', className)}>\n        {children}\n        <button type=\"button\" className=\"sp-rubber-stamp-button\" aria-disabled={done} onClick={press}>\n          {action}\n        </button>\n        <span role=\"status\">\n          <span ref={stamp} className=\"sp-rubber-stamp-mark\" data-down={done || undefined} style={{ filter: `url(#${grain})` }}>\n            {done ? mark : ' '}\n          </span>\n        </span>\n        <svg width=\"0\" height=\"0\" aria-hidden=\"true\" style={{ position: 'absolute' }}>\n          <filter id={grain} x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\">\n            <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.55\" numOctaves=\"2\" seed=\"4\" />\n            <feColorMatrix values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.6\" />\n            <feComposite in=\"SourceGraphic\" operator=\"in\" />\n          </filter>\n        </svg>\n      </div>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

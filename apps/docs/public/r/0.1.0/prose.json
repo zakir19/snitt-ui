@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prose",
+  "type": "registry:ui",
+  "title": "Prose",
+  "description": "Styles the HTML of an article from a CMS or Markdown with the type scale of your app.",
+  "categories": [
+    "layout"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [],
+  "registryDependencies": [
+    "@snitt/core"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/prose.tsx",
+      "type": "registry:ui",
+      "content": "// snitt prose 0.1.0 959db4241f. Keep this line: `npx @snitt/cli upgrade` reads it.\nimport type { ComponentProps } from 'react';\nimport { cn } from '@/registry/snitt/lib/utils';\n\nexport type ProseSize = 'sm' | 'default' | 'lg';\n\nexport interface ProseProps extends ComponentProps<'div'> {\n  /**\n   * `default` grows a little in a wide container and shrinks in a narrow one.\n   * `sm` suits sidebars and chat, `lg` long reads.\n   * @default 'default'\n   */\n  size?: ProseSize;\n}\n\n/**\n * Styles plain HTML, such as the body of an article from a CMS or converted\n * Markdown. Add `data-not-prose` to a child that should be left alone.\n */\nfunction Prose({ size = 'default', className, ...props }: ProseProps) {\n  return <div data-slot=\"prose\" data-size={size} className={cn('snitt-prose', className)} {...props} />;\n}\n\nexport { Prose };\n"
+    }
+  ]
+}

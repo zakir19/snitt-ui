@@ -1,0 +1,51 @@
+{
+  "name": "@snitt/pieces",
+  "version": "0.1.0",
+  "description": "Animated parts for React: text, buttons, backgrounds, charts and small machines. One file each, nothing to install beside React.",
+  "homepage": "https://snitt.example/pieces",
+  "keywords": ["react", "animation", "components", "text-animation", "backgrounds", "shaders", "charts", "ui", "css", "shadcn"],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist"],
+  "exports": {
+    "./package.json": "./package.json",
+    "./kit/*": {
+      "snitt-source": ["./src/kit/*.tsx", "./src/kit/*.ts"],
+      "types": "./dist/kit/*.d.ts",
+      "default": "./dist/kit/*.js"
+    },
+    "./*": {
+      "snitt-source": "./src/*.tsx",
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      "./package.json": "./package.json",
+      "./*": { "types": "./dist/*.d.ts", "default": "./dist/*.js" }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "node build.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "axe-core": "catalog:",
+    "playwright": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

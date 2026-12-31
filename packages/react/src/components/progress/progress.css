@@ -1,0 +1,15 @@
+/* A loose piece running along the track: the length of the work is not known. */
+@keyframes snitt-progress-run {
+  from {
+    translate: -105% 0;
+  }
+  to {
+    translate: 255% 0;
+  }
+}
+
+@keyframes snitt-progress-wait {
+  50% {
+    opacity: 0.35;
+  }
+}

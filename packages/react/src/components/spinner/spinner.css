@@ -1,0 +1,5 @@
+@keyframes snitt-spin {
+  to {
+    rotate: 1turn;
+  }
+}

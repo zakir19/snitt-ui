@@ -1,0 +1,321 @@
+/*
+ * Type for HTML that arrives as a whole, from a CMS or Markdown. Everything is
+ * measured in em from one size on the direct children, and that size follows the
+ * width of the container, not of the screen. `:where()` keeps the weight at one
+ * class, so a class on an element still wins. `data-not-prose` switches it off.
+ */
+@utility snitt-prose {
+  --prose-size: clamp(0.9375rem, 0.85rem + 0.45cqi, 1.0625rem);
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--foreground);
+  overflow-wrap: break-word;
+
+  &[data-size='sm'] {
+    --prose-size: 0.875rem;
+  }
+
+  &[data-size='lg'] {
+    --prose-size: clamp(1.0625rem, 0.9rem + 0.7cqi, 1.25rem);
+  }
+
+  & > * {
+    font-size: var(--prose-size);
+    line-height: 1.7;
+  }
+
+  & > * + * {
+    margin-block-start: 1em;
+  }
+
+  & > :first-child {
+    margin-block-start: 0;
+  }
+
+  & :where(h1, h2, h3, h4, h5, h6):not(:where([data-not-prose], [data-not-prose] *)) {
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    scroll-margin-block-start: 5rem;
+  }
+
+  & > :where(h1) {
+    font-size: calc(var(--prose-size) * 2);
+  }
+
+  & > :where(h2) {
+    font-size: calc(var(--prose-size) * 1.5);
+    margin-block-start: 2em;
+  }
+
+  & > :where(h3) {
+    font-size: calc(var(--prose-size) * 1.2);
+    margin-block-start: 1.75em;
+  }
+
+  & > :where(h4, h5, h6) {
+    margin-block-start: 1.5em;
+  }
+
+  & > :where(h1, h2, h3, h4, h5, h6):first-child {
+    margin-block-start: 0;
+  }
+
+  & > :where(h1, h2, h3, h4, h5, h6) + * {
+    margin-block-start: 0.5em;
+  }
+
+  & :where(p, li):not(:where([data-not-prose], [data-not-prose] *)) {
+    text-wrap: pretty;
+  }
+
+  & :where(a):not(:where([data-not-prose], [data-not-prose] *)) {
+    color: var(--color-primary-ink);
+    font-weight: 500;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    border-radius: 2px;
+    transition:
+      text-decoration-thickness 120ms var(--ease-snap),
+      text-underline-offset 120ms var(--ease-snap);
+  }
+
+  & :where(a):not(:where([data-not-prose], [data-not-prose] *)):hover {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  & :where(a):not(:where([data-not-prose], [data-not-prose] *)):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  & :where(strong, b):not(:where([data-not-prose], [data-not-prose] *)) {
+    font-weight: 600;
+  }
+
+  & :where(ul, ol):not(:where([data-not-prose], [data-not-prose] *)) {
+    padding-inline-start: 1.4em;
+  }
+
+  & :where(ul):not(:where([data-not-prose], [data-not-prose] *)) {
+    list-style-type: square;
+  }
+
+  & :where(ol):not(:where([data-not-prose], [data-not-prose] *)) {
+    list-style-type: decimal;
+  }
+
+  & :where(li):not(:where([data-not-prose], [data-not-prose] *)) {
+    padding-inline-start: 0.25em;
+  }
+
+  & :where(li + li, li > ul, li > ol):not(:where([data-not-prose], [data-not-prose] *)) {
+    margin-block-start: 0.35em;
+  }
+
+  & :where(li)::marker {
+    color: var(--muted-foreground);
+  }
+
+  /* Task lists, as Markdown writes them. */
+  & :where(li:has(> input[type='checkbox'])):not(:where([data-not-prose], [data-not-prose] *)) {
+    list-style: none;
+    margin-inline-start: -1.4em;
+  }
+
+  & :where(input[type='checkbox']):not(:where([data-not-prose], [data-not-prose] *)) {
+    margin-inline-end: 0.5em;
+    accent-color: var(--primary);
+  }
+
+  & :where(dt):not(:where([data-not-prose], [data-not-prose] *)) {
+    font-weight: 600;
+  }
+
+  & :where(dd):not(:where([data-not-prose], [data-not-prose] *)) {
+    color: var(--muted-foreground);
+  }
+
+  & :where(dd + dt):not(:where([data-not-prose], [data-not-prose] *)) {
+    margin-block-start: 0.75em;
+  }
+
+  /* A quote is set in and quieter, with no bar beside it. */
+  & :where(blockquote):not(:where([data-not-prose], [data-not-prose] *)) {
+    margin-inline: 0;
+    padding: 1em 1.25em;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) * 1.4);
+    background-color: var(--card);
+    color: var(--card-foreground);
+  }
+
+  & :where(blockquote > * + *):not(:where([data-not-prose], [data-not-prose] *)) {
+    margin-block-start: 0.75em;
+  }
+
+  & :where(code, kbd, samp):not(:where([data-not-prose], [data-not-prose] *)) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  & :where(:not(pre) > code):not(:where([data-not-prose], [data-not-prose] *)) {
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) * 0.6);
+    @apply bg-block;
+    padding: 0.05em 0.3em;
+    box-decoration-break: clone;
+  }
+
+  & :where(kbd):not(:where([data-not-prose], [data-not-prose] *)) {
+    border: 1px solid var(--input);
+    border-radius: calc(var(--radius) * 0.6);
+    background-color: var(--card);
+    padding: 0.05em 0.4em;
+  }
+
+  /* Code wraps: a box that scrolls sideways would need the keyboard wired up. */
+  & :where(pre):not(:where([data-not-prose], [data-not-prose] *)) {
+    padding: 1em 1.25em;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) * 1.4);
+    @apply bg-block;
+    direction: ltr;
+    text-align: start;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+  }
+
+  & :where(pre code):not(:where([data-not-prose], [data-not-prose] *)) {
+    font-size: 0.85em;
+  }
+
+  & :where(img, video, iframe):not(:where([data-not-prose], [data-not-prose] *)) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: calc(var(--radius) * 1.4);
+  }
+
+  & :where(iframe):not(:where([data-not-prose], [data-not-prose] *)) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  & :where(figure):not(:where([data-not-prose], [data-not-prose] *)) {
+    margin-inline: 0;
+  }
+
+  & :where(figcaption):not(:where([data-not-prose], [data-not-prose] *)) {
+    margin-block-start: 0.6em;
+    color: var(--muted-foreground);
+    font-size: 0.875em;
+    text-align: center;
+  }
+
+  /* The cells are one block, sliced by the gap between them. */
+  & :where(table):not(:where([data-not-prose], [data-not-prose] *)) {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    border-spacing: var(--cut, 2px);
+    border-collapse: separate;
+    margin-inline: calc(var(--cut, 2px) * -1);
+    font-size: 0.9em;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & :where(th, td):not(:where([data-not-prose], [data-not-prose] *)) {
+    padding: 0.6em 0.9em;
+    border: 1px solid transparent;
+    border-radius: var(--cut-radius, 3px);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  & :where(td[align='right'], th[align='right']):not(:where([data-not-prose], [data-not-prose] *)) {
+    text-align: end;
+  }
+
+  & :where(td[align='center'], th[align='center']):not(:where([data-not-prose], [data-not-prose] *)) {
+    text-align: center;
+  }
+
+  & :where(th):not(:where([data-not-prose], [data-not-prose] *)) {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  /* The corners of the whole block are full, like any cut block. */
+  & :where(table > :first-child > tr:first-child > :first-child):not(:where([data-not-prose] *)) {
+    border-start-start-radius: var(--radius);
+  }
+
+  & :where(table > :first-child > tr:first-child > :last-child):not(:where([data-not-prose] *)) {
+    border-start-end-radius: var(--radius);
+  }
+
+  & :where(table > :last-child > tr:last-child > :first-child):not(:where([data-not-prose] *)) {
+    border-end-start-radius: var(--radius);
+  }
+
+  & :where(table > :last-child > tr:last-child > :last-child):not(:where([data-not-prose] *)) {
+    border-end-end-radius: var(--radius);
+  }
+
+  & :where(caption):not(:where([data-not-prose], [data-not-prose] *)) {
+    padding-inline: var(--cut, 2px);
+    color: var(--muted-foreground);
+    text-align: start;
+  }
+
+  & :where(hr):not(:where([data-not-prose], [data-not-prose] *)) {
+    margin-block: 2em;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  & :where(mark):not(:where([data-not-prose], [data-not-prose] *)) {
+    border-radius: var(--cut-radius, 3px);
+    background-color: var(--color-warning);
+    color: var(--color-warning-foreground);
+  }
+
+  & :where(summary):not(:where([data-not-prose], [data-not-prose] *)) {
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 2px;
+  }
+
+  & :where(summary):not(:where([data-not-prose], [data-not-prose] *)):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* A `details` in the content opens by growing, where the browser can do it. */
+  @media (prefers-reduced-motion: no-preference) {
+    interpolate-size: allow-keywords;
+
+    & :where(details)::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height var(--spring-settle),
+        content-visibility var(--spring-settle) allow-discrete;
+    }
+
+    & :where(details[open])::details-content {
+      height: auto;
+    }
+  }
+}

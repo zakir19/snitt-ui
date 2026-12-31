@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chairs-up-hours",
+  "type": "registry:component",
+  "title": "Chairs up hours",
+  "description": "Every day of the week is a table with a chair for each hour. Closed hours stand upside down on it, and today is set as you arrive.",
+  "categories": [
+    "pieces",
+    "sections"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-split",
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/chairs-up-hours.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/chairs-up-hours.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { vars } from '@/components/pieces/kit/split';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-chairs-up-hours{width:min(100%,470px);display:grid;gap:4px;font-size:15px}\n.sp-chairs-up-hours h3{font-size:22px;letter-spacing:-.02em;font-weight:700;margin-bottom:6px}\n.sp-chairs-up-hours li{display:grid;grid-template-columns:5.6em 1fr;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;line-height:1.25}\n.sp-chairs-up-hours li[data-today]{background:var(--sp-card);font-weight:650}\n.sp-chairs-up-hours-hours{display:block;font-size:13px;font-weight:450;font-variant-numeric:tabular-nums}\n.sp-chairs-up-hours [data-shut] .sp-chairs-up-hours-hours{color:var(--sp-quiet)}\n.sp-chairs-up-hours svg{width:100%;max-width:300px;height:auto;overflow:visible}\n.sp-chairs-up-hours-top{fill:var(--sp-ink)}\n.sp-chairs-up-hours-chair{fill:none;stroke:var(--sp-ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transform-box:view-box;transform-origin:var(--x) 20px}\n.sp-chairs-up-hours-chair[data-up]{stroke:var(--sp-quiet);transform:translateY(-1.6px) scaleY(-1)}\n.sp-chairs-up-hours [data-today] .sp-chairs-up-hours-chair:not([data-up]){stroke:var(--sp-tone-ink);animation:sp-chairs-up-hours-down 720ms cubic-bezier(.45,0,.6,1) calc(320ms + var(--i)*110ms) backwards}\n@keyframes sp-chairs-up-hours-down{0%{transform:translateY(-1.6px) scaleY(-1)}38%{transform:translate(0,-15px) rotate(70deg) scaleY(-1)}72%{transform:translate(0,-7px) rotate(180deg) scale(-1,-1)}86%{transform:rotate(0) scaleY(1.06)}100%{transform:none}}\n@media (prefers-reduced-motion:reduce){.sp-chairs-up-hours [data-today] .sp-chairs-up-hours-chair:not([data-up]){animation:none}}\n@media (forced-colors:active){.sp-chairs-up-hours li[data-today]{border:1px solid}}\n`;\n\nexport interface OpenDay {\n  name: string;\n  /** Hours of the day, such as [10, 18]. Leave it out for a closed day. */\n  open?: readonly [from: number, to: number];\n  /** The words for it, when \"10 to 18\" is not how you write it. */\n  text?: string;\n}\n\nexport interface ChairsUpHoursProps extends Omit<ComponentProps<'section'>, 'children'> {\n  /** What stands above the days. */\n  title: string;\n  /** The week, in the order you want it. */\n  days: readonly OpenDay[];\n  /** The name of the day that is today. You decide, so that server and browser agree. */\n  today?: string;\n  /** What a closed day says. */\n  closed?: string;\n}\n\n/** One table a day, with a chair for every hour. The ones past closing time stand upside down on it, as in any cafÃ©, and today's are taken down as you arrive. */\nexport function ChairsUpHours({ title, days, today, closed = 'Closed', className, ...props }: ChairsUpHoursProps) {\n  const first = Math.min(...days.map(({ open }) => open?.[0] ?? 24));\n  const last = Math.max(...days.map(({ open }) => open?.[1] ?? 0));\n  const seats = Array.from({ length: last - first }, (_, index) => first + index);\n  return (\n    <>\n      <Style name=\"chairs-up-hours\">{css}</Style>\n      <section {...props} className={classes('sp sp-chairs-up-hours', className)}>\n        <h3>{title}</h3>\n        <ul>\n          {days.map(({ name, open, text }) => (\n            <li key={name} data-today={name === today || undefined} data-shut={open ? undefined : ''}>\n              <span>\n                {name}\n                <span className=\"sp-chairs-up-hours-hours\">{open ? (text ?? `${open[0]} to ${open[1]}`) : closed}</span>\n              </span>\n              <svg viewBox={`0 0 ${seats.length * 18} 38`} aria-hidden=\"true\">\n                <rect className=\"sp-chairs-up-hours-top\" y=\"19\" width={seats.length * 18} height=\"2.4\" rx=\"1.2\" />\n                {seats.map((hour, index) => {\n                  const x = index * 18 + 9;\n                  const isUp = !open || hour < open[0] || hour >= open[1];\n                  return (\n                    <path\n                      key={hour}\n                      className=\"sp-chairs-up-hours-chair\"\n                      data-up={isUp || undefined}\n                      style={vars({ '--x': `${x}px`, '--i': index })}\n                      // Its back, its seat, and two legs. Upside down the seat lies on the table.\n                      d={`M${x - 4.5} 23v-0.5M${x - 4.5} 23.5v13M${x - 4.5} 30h9M${x + 4.5} 30v6.5`}\n                    />\n                  );\n                })}\n              </svg>\n            </li>\n          ))}\n        </ul>\n      </section>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

@@ -1,0 +1,28 @@
+/*
+ * A side fades while there is more to see that way, and only as far as there
+ * is, so the fade shrinks to nothing as the end comes into view.
+ */
+@utility snitt-scroll-fade {
+  --fade-top: min(var(--snitt-fade, 2rem), var(--scroll-area-overflow-y-start, 0px));
+  --fade-bottom: min(var(--snitt-fade, 2rem), var(--scroll-area-overflow-y-end, 0px));
+  --fade-start: min(var(--snitt-fade, 2rem), var(--scroll-area-overflow-x-start, 0px));
+  --fade-end: min(var(--snitt-fade, 2rem), var(--scroll-area-overflow-x-end, 0px));
+  --towards: to right;
+  mask-image:
+    linear-gradient(to bottom, transparent, black var(--fade-top), black calc(100% - var(--fade-bottom)), transparent),
+    linear-gradient(var(--towards), transparent, black var(--fade-start), black calc(100% - var(--fade-end)), transparent);
+  mask-composite: intersect;
+
+  &:dir(rtl) {
+    --towards: to left;
+  }
+
+  /* The mask would swallow the ring, and a focused box shows where it is anyway. */
+  &:focus-visible {
+    mask-image: none;
+  }
+
+  @media (forced-colors: active) {
+    mask-image: none;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "buffer-couple",
+  "type": "registry:component",
+  "title": "Buffer couple",
+  "description": "Words roll in one at a time and bump into those already standing, and each bump runs back down the line, weaker at every word.",
+  "categories": [
+    "pieces",
+    "text"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-split",
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/buffer-couple.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/buffer-couple.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { Split, vars } from '@/components/pieces/kit/split';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\n/** Time between two words setting off, and how long one rolls, in ms. */\nconst APART = 240;\nconst ROLL = 420;\n/** How far a struck word leans, in degrees, and how long the knock takes to reach the next one. */\nconst LEAN = 10;\nconst PASS = 60;\n\nconst css = `\n.sp-buffer-couple{--dir:1;display:block;overflow:clip;text-align:center;line-height:1.25;padding-inline:.5em}\n.sp-buffer-couple:dir(rtl){--dir:-1}\n.sp-buffer-couple-wagon{margin-inline:.09em;transform-origin:0 80%;animation:sp-buffer-couple-roll var(--time) both,sp-buffer-couple-lurch var(--time) both,sp-buffer-couple-show 140ms calc(var(--i)*${APART}ms) both}\n.sp-buffer-couple-wagon:dir(rtl){transform-origin:100% 80%}\n@keyframes sp-buffer-couple-lurch{from{transform:skewX(0deg)}to{transform:skewX(calc(${LEAN}deg*var(--dir)))}}\n@keyframes sp-buffer-couple-roll{from{translate:calc(var(--from)*var(--dir)) 0}to{translate:0 0}}\n@keyframes sp-buffer-couple-show{from{opacity:0}}\n@media (prefers-reduced-motion:reduce){.sp-buffer-couple-wagon{animation:none}}\n`;\n\n/** How far out a word starts, in px. */\nconst FROM = 90;\nconst STEP = 16;\n\nconst hits = (index: number): number => index * APART + ROLL;\n\n/** A knock: shoved one way, back past the middle, at rest. */\nfunction knock(since: number): number {\n  if (since < 0 || since > 360) return 0;\n  if (since < 130) return Math.sin((Math.PI * since) / 130);\n  return -0.16 * Math.sin((Math.PI * (since - 130)) / 230);\n}\n\n/** How hard a word is struck at a moment, by every word that couples behind it. Less for each one in between. */\nfunction struck(time: number, word: number, count: number): number {\n  let force = 0;\n  for (let other = word + 1; other < count; other += 1) {\n    const far = other - word - 1;\n    force += 0.72 ** far * knock(time - hits(other) - far * PASS);\n  }\n  return force;\n}\n\n/** A value over the whole arrival, as an easing curve. */\nfunction curve(total: number, at: (time: number) => number): string {\n  const samples = Math.ceil(total / STEP);\n  return `linear(${Array.from({ length: samples + 1 }, (_, step) => at((step / samples) * total).toFixed(3)).join(',')})`;\n}\n\n/** Where one word is: rolling in at nearly full speed, bouncing off, then shoved on by those behind. */\nfunction path(word: number, count: number, total: number): string {\n  return curve(total, (time) => {\n    const rolled = Math.min(1, Math.max(0, (time - word * APART) / ROLL));\n    const bounce = word ? 6 * knock(time - hits(word)) : 0;\n    return 1 - (FROM * (1 - rolled) ** 1.15 + bounce - 4 * struck(time, word, count)) / FROM;\n  });\n}\n\n/** The body of a wagon rocks when it is hit, or hits. */\nfunction lean(word: number, count: number, total: number): string {\n  return curve(total, (time) => struck(time, word, count) - (word ? knock(time - hits(word)) : 0));\n}\n\nexport interface BufferCoupleProps extends Omit<ComponentProps<'span'>, 'children'> {\n  /** The sentence that gets put together. */\n  children: string;\n}\n\n/** Words roll in one at a time and couple like wagons: each bump runs back down the line, a little weaker at every word. */\nexport function BufferCouple({ children, className, style, ...props }: BufferCoupleProps) {\n  const count = children.trim().split(/\\s+/).length;\n  const total = hits(count - 1) + count * PASS + 360;\n  return (\n    <>\n      <Style name=\"buffer-couple\">{css}</Style>\n      <span dir=\"auto\" {...props} className={classes('sp sp-buffer-couple', className)} style={{ ...vars({ '--time': `${total}ms`, '--from': `${FROM}px` }), ...style }}>\n        <Split\n          by=\"word\"\n          render={({ text, index }) => (\n            <span className=\"sp-word sp-buffer-couple-wagon\" style={{ ...vars({ '--i': index }), animationTimingFunction: `${path(index, count, total)},${lean(index, count, total)}` }}>\n              {text}\n            </span>\n          )}\n        >\n          {children}\n        </Split>\n      </span>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

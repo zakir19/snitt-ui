@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hoop-burst",
+  "type": "registry:component",
+  "title": "Hoop burst",
+  "description": "The next view leaps through the old one: the paper bulges, splits into a star, and its flaps fold back out of the frame.",
+  "categories": [
+    "pieces",
+    "transitions"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-spring",
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/hoop-burst.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/hoop-burst.tsx",
+      "content": "'use client';\n\nimport { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from 'react';\nimport { animate } from '@/components/pieces/kit/spring';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-hoop-burst{position:relative;isolation:isolate;border-radius:16px;background:var(--sp-card)}\n.sp-hoop-burst-view{position:relative;height:100%;border-radius:inherit;overflow:clip}\n.sp-hoop-burst-flaps{position:absolute;inset:0;z-index:1;perspective:900px;pointer-events:none}\n.sp-hoop-burst-flap{position:absolute;inset:0;transform-style:preserve-3d;backface-visibility:hidden}\n.sp-hoop-burst-flap>*{height:100%;border-radius:16px;background:var(--sp-card);overflow:clip}\n@media (forced-colors:active){.sp-hoop-burst{border:1px solid}}\n`;\n\nexport interface HoopBurstProps extends ComponentProps<'div'> {\n  /** What tells one view from the next. When it changes, the new view comes through the old one. */\n  view: string;\n  children: ReactNode;\n}\n\n/** Eight flaps: where each is hinged, and its corners in percent. The tear is not quite straight, as in paper. */\nconst FLAPS = [\n  { hinge: '50% 0', turn: 'rotateX', way: 1, shape: '0 0,52% 0,51% 27%,50% 50%,23% 27%' },\n  { hinge: '50% 0', turn: 'rotateX', way: 1, shape: '52% 0,100% 0,74% 24%,50% 50%,51% 27%' },\n  { hinge: '100% 50%', turn: 'rotateY', way: 1, shape: '100% 0,100% 47%,76% 51%,50% 50%,74% 24%' },\n  { hinge: '100% 50%', turn: 'rotateY', way: 1, shape: '100% 47%,100% 100%,77% 73%,50% 50%,76% 51%' },\n  { hinge: '50% 100%', turn: 'rotateX', way: -1, shape: '100% 100%,49% 100%,48% 74%,50% 50%,77% 73%' },\n  { hinge: '50% 100%', turn: 'rotateX', way: -1, shape: '49% 100%,0 100%,26% 77%,50% 50%,48% 74%' },\n  { hinge: '0 50%', turn: 'rotateY', way: -1, shape: '0 100%,0 52%,25% 49%,50% 50%,26% 77%' },\n  { hinge: '0 50%', turn: 'rotateY', way: -1, shape: '0 52%,0 0,23% 27%,50% 50%,25% 49%' },\n] as const;\n\n/** The next view leaps through the old one like a circus dog through a paper hoop: the paper bulges, splits into a star, and its flaps fold back out of the frame. */\nexport function HoopBurst({ view, children, className, ...props }: HoopBurstProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const front = useRef<HTMLDivElement>(null);\n  const paper = useRef<{ view: string; copy: HTMLElement } | null>(null);\n\n  useLayoutEffect(() => {\n    const element = front.current;\n    if (!element || !root.current) return;\n    const old = paper.current;\n    // A picture of what is there now, for the next time it is torn.\n    paper.current = { view, copy: element.cloneNode(true) as HTMLElement };\n    if (!old || old.view === view) return;\n    root.current.querySelector('.sp-hoop-burst-flaps')?.remove();\n    const flaps = document.createElement('div');\n    flaps.className = 'sp-hoop-burst-flaps';\n    flaps.setAttribute('aria-hidden', 'true');\n    flaps.inert = true;\n    const running = FLAPS.map(({ hinge, turn, way, shape }, index) => {\n      const flap = document.createElement('div');\n      flap.className = 'sp-hoop-burst-flap';\n      const side = old.copy.cloneNode(true) as HTMLElement;\n      side.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));\n      side.style.clipPath = `polygon(${shape})`;\n      flap.append(side);\n      flap.style.transformOrigin = hinge;\n      flaps.append(flap);\n      const at = (degrees: number, near = 0): string => `translateZ(${near}px) ${turn}(${way * degrees}deg)`;\n      // First it bulges towards you, all at once. Then every flap goes at its own moment.\n      return animate(flap, { transform: [at(0), at(-7, 16), at(-5, 12), at(74), at(112)], offset: [0, 0.2, 0.27, 0.7, 1], easing: ['ease-out', 'linear', 'cubic-bezier(.3,0,.9,.6)', 'ease-out'] }, { duration: 760 + ((index * 5) % 8) * 16, easing: 'linear', fill: 'forwards' });\n    });\n    root.current.append(flaps);\n    // What comes through is still on its way when the paper opens.\n    animate(element, { scale: ['0.86', '0.86', '1.03', '1'], offset: [0, 0.2, 0.62, 1] }, { duration: 820, easing: 'ease-out' });\n    const clear = (): void => flaps.remove();\n    void Promise.allSettled(running.map((run) => run?.finished)).then(clear);\n    return clear;\n  }, [view]);\n\n  return (\n    <>\n      <Style name=\"hoop-burst\">{css}</Style>\n      <div {...props} ref={root} className={classes('sp sp-hoop-burst', className)}>\n        <div ref={front} className=\"sp-hoop-burst-view\">\n          {children}\n        </div>\n      </div>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

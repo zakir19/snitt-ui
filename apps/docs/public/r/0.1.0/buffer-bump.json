@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "buffer-bump",
+  "type": "registry:component",
+  "title": "Buffer bump",
+  "description": "The changing word is pressed together like a buffer, springs out as the next one, and the words behind it ride on its end.",
+  "categories": [
+    "pieces",
+    "text"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-live",
+    "@snitt/pieces-split",
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/buffer-bump.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/buffer-bump.tsx",
+      "content": "'use client';\n\nimport { useLayoutEffect, useRef, useState, type ComponentProps } from 'react';\nimport { useFrame } from '@/components/pieces/kit/live';\nimport { vars } from '@/components/pieces/kit/split';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-buffer-bump{display:block;container-type:inline-size;line-height:1.2;text-align:start}\n.sp-buffer-bump-text{display:block;font-size:min(1em,calc(100cqi / (var(--n)*.5)))}\n.sp-buffer-bump-line{display:block;white-space:nowrap}\n.sp-buffer-bump-word{display:inline-block;color:var(--sp-tone-ink);transform-origin:0 85%}\n.sp-buffer-bump-word:dir(rtl){transform-origin:100% 85%}\n.sp-buffer-bump-after{display:inline-block;white-space:pre}\n`;\n\nconst SPRING_MS = 900;\nconst STEPS = 45;\n/** A soft buffer let go: past its length, back, and still. */\nconst released = (t: number): number => (t >= 1 ? 1 : 1 - Math.exp(-5.2 * t) * Math.cos(13 * t));\nconst LOAD = 0.76;\n\nexport interface BufferBumpProps extends Omit<ComponentProps<'span'>, 'children'> {\n  /** The line above the changing word. */\n  before: string;\n  /** The words that take turns. Very different lengths show it best. */\n  words: readonly string[];\n  /** What follows the changing word on its line, and gets pushed about. */\n  after: string;\n  /** Time each word stays, in milliseconds. */\n  stay?: number;\n}\n\n/**\n * The changing word is a rubber buffer. It is pressed together, comes back as\n * the next word and springs out to its full length, and the words behind it\n * ride on its end.\n */\nexport function BufferBump({ before, words, after, stay = 1800, className, ...props }: BufferBumpProps) {\n  const longest = Math.max(before.length, ...words.map((text) => text.length + after.length + 1));\n  const root = useRef<HTMLSpanElement>(null);\n  const word = useRef<HTMLSpanElement>(null);\n  const tail = useRef<HTMLSpanElement>(null);\n  const [index, setIndex] = useState(0);\n  const clock = useRef(0);\n  const loading = useRef(false);\n  /** How long the pressed word was, so the next one starts at that length. */\n  const pressed = useRef(0);\n\n  /** Moves both together: the word takes `from` to `to` of its length, the rest stays on its end. */\n  const squeeze = (scale: (t: number) => number, duration: number): Animation | undefined => {\n    const element = word.current;\n    if (!element || !tail.current) return undefined;\n    const width = element.offsetWidth;\n    const side = getComputedStyle(element).direction === 'rtl' ? -1 : 1;\n    const at = Array.from({ length: STEPS + 1 }, (_, step) => scale(step / STEPS));\n    const timing: KeyframeAnimationOptions = { duration, fill: 'forwards' };\n    tail.current.animate(\n      at.map((x) => ({ translate: `${(side * width * (x - 1)).toFixed(2)}px 0` })),\n      timing,\n    );\n    return element.animate(\n      at.map((x) => ({ scale: `${x.toFixed(4)} ${Math.min(1.16, Math.max(0.9, 1 + (1 - x) * 0.34)).toFixed(4)}` })),\n      timing,\n    );\n  };\n\n  useFrame(root, ({ delta, still }) => {\n    if (still || loading.current || words.length < 2) return;\n    clock.current += delta;\n    if (clock.current < stay / 1000) return;\n    loading.current = true;\n    const load = squeeze((t) => 1 - (1 - LOAD) * t * t, 230);\n    void load?.finished.then(() => {\n      pressed.current = (word.current?.offsetWidth ?? 0) * LOAD;\n      setIndex((old) => (old + 1) % words.length);\n    });\n  });\n\n  useLayoutEffect(() => {\n    const element = word.current;\n    if (!element || !pressed.current) return;\n    for (const animation of [...element.getAnimations(), ...(tail.current?.getAnimations() ?? [])]) animation.cancel();\n    const from = pressed.current / element.offsetWidth;\n    squeeze((t) => from + (1 - from) * released(t), SPRING_MS);\n    element.animate({ opacity: [0.2, 1] }, 120);\n    pressed.current = 0;\n    clock.current = 0;\n    loading.current = false;\n  }, [index]);\n\n  return (\n    <>\n      <Style name=\"buffer-bump\">{css}</Style>\n      <span dir=\"auto\" {...props} ref={root} className={classes('sp sp-buffer-bump', className)}>\n        <span className=\"sp-sr\">{`${before} ${words.join(', ')} ${after}`}</span>\n        <span className=\"sp-buffer-bump-text\" aria-hidden=\"true\" style={vars({ '--n': longest })}>\n          <span className=\"sp-buffer-bump-line\">{before}</span>\n          <span className=\"sp-buffer-bump-line\">\n            <span ref={word} className=\"sp-buffer-bump-word\">\n              {words[index % words.length]}\n            </span>\n            <span ref={tail} className=\"sp-buffer-bump-after\">{` ${after}`}</span>\n          </span>\n        </span>\n      </span>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

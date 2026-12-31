@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "running-stitch",
+  "type": "registry:component",
+  "title": "Running stitch",
+  "description": "A needle sews a seam down the side of a list as you scroll and ties a knot at every step it passes.",
+  "categories": [
+    "pieces",
+    "scroll"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-style",
+    "@snitt/pieces-split"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/running-stitch.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/running-stitch.tsx",
+      "content": "import type { ComponentProps, ReactNode } from 'react';\nimport { Style, classes } from '@/components/pieces/kit/style';\nimport { vars } from '@/components/pieces/kit/split';\n\nconst css = `\n.sp-running-stitch{position:relative;display:grid;gap:40px;padding-inline-start:44px}\n.sp-running-stitch-seam{position:absolute;inset-block:6px;inset-inline-start:15px;width:3px;background:repeating-linear-gradient(var(--sp-line) 0 11px,transparent 11px 18px)}\n.sp-running-stitch-thread{position:absolute;inset:0;background:repeating-linear-gradient(var(--sp-tone) 0 11px,transparent 11px 18px)}\n.sp-running-stitch-needle{position:absolute;inset-inline-start:-3px;top:100%;width:9px;height:34px;display:none}\n.sp-running-stitch-item{position:relative}\n.sp-running-stitch-item::before{content:'';position:absolute;inset-inline-start:-37px;top:3px;width:19px;height:19px;border-radius:50%;background:var(--sp-card);border:3px solid var(--sp-tone)}\n@supports (animation-timeline:scroll()){\n@media (prefers-reduced-motion:no-preference){\n.sp-running-stitch{view-timeline:--sp-running-stitch block}\n.sp-running-stitch-thread{clip-path:inset(0 -6px 100% -6px);animation:sp-running-stitch-sew linear both;animation-timeline:--sp-running-stitch;animation-range:entry 60% exit 20%}\n.sp-running-stitch-carry{position:absolute;inset:0;translate:0 -100%;animation:sp-running-stitch-carry linear both;animation-timeline:--sp-running-stitch;animation-range:entry 60% exit 20%}\n.sp-running-stitch-needle{display:block}\n.sp-running-stitch-item::before{animation:sp-running-stitch-knot linear both;animation-timeline:view();animation-range:cover 38% cover 50%}\n}}\n@keyframes sp-running-stitch-sew{to{clip-path:inset(0 -6px 0 -6px)}}\n@keyframes sp-running-stitch-carry{to{translate:0 0}}\n@keyframes sp-running-stitch-knot{from{border-color:var(--sp-line);scale:.7}60%{scale:1.25}}\n`;\n\nexport interface RunningStitchProps extends Omit<ComponentProps<'ol'>, 'children'> {\n  /** One entry per step of the story. */\n  items: readonly ReactNode[];\n}\n\n/** A list along a seam. A needle sews it shut as you scroll, and ties a knot at every step it passes. */\nexport function RunningStitch({ items, className, ...props }: RunningStitchProps) {\n  return (\n    <>\n      <Style name=\"running-stitch\">{css}</Style>\n      <ol {...props} className={classes('sp sp-running-stitch', className)}>\n        <li className=\"sp-running-stitch-seam\" aria-hidden=\"true\">\n          <span className=\"sp-running-stitch-thread\" />\n          <span className=\"sp-running-stitch-carry\">\n            <svg className=\"sp-running-stitch-needle\" viewBox=\"0 0 9 34\">\n              <path d=\"M4.5 34C3 24 1.5 14 1.5 5a3 3 0 0 1 6 0c0 9-1.500 19-3 29Z\" fill=\"var(--sp-ink)\" />\n              <ellipse cx=\"4.5\" cy=\"6\" rx=\"1\" ry=\"3\" fill=\"var(--sp-paper)\" />\n            </svg>\n          </span>\n        </li>\n        {items.map((item, index) => (\n          <li key={index} className=\"sp-running-stitch-item\" style={vars({ '--i': index })}>\n            {item}\n          </li>\n        ))}\n      </ol>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

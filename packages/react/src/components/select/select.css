@@ -1,0 +1,32 @@
+/* A list whose chosen row lies over the trigger opens out of the trigger itself:
+ * it starts as exactly that box and parts upwards and downwards. The measurements
+ * come from the component, because CSS cannot know where the trigger is. It is
+ * solid from the first frame, so the two texts never show through each other.
+ * A picked row travels onto the trigger on the way out, for the same reason. */
+@utility snitt-unfold-over {
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-side='none'][data-side]:not([data-instant]) {
+      clip-path: inset(-2.5rem round calc(var(--radius) * 1.4 + 2.5rem));
+      transition:
+        clip-path var(--spring-pop),
+        translate var(--spring-pop),
+        opacity 100ms ease;
+    }
+
+    &[data-side='none'][data-side]:is([data-starting-style], [data-ending-style]) {
+      translate: 0 var(--pick-shift, 0px);
+      clip-path: inset(var(--pick-top, 45%) var(--pick-right, 0px) var(--pick-bottom, 45%) var(--pick-left, 0px) round var(--radius));
+    }
+
+    &[data-side='none'][data-side][data-starting-style] {
+      opacity: 1;
+    }
+
+    &[data-side='none'][data-side][data-ending-style]:not([data-instant]) {
+      transition:
+        clip-path 160ms var(--ease-snap),
+        translate 160ms var(--ease-snap),
+        opacity 80ms ease var(--pick-wait, 60ms);
+    }
+  }
+}

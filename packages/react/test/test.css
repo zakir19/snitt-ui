@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '../src/styles/snitt.css';
+
+@source '../src/blocks';
+@source '.';

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "linchpin-menu",
+  "type": "registry:component",
+  "title": "Linchpin menu",
+  "description": "The middle bar of the menu is pulled out like a pin, and the two bars it held apart drop into a cross.",
+  "categories": [
+    "pieces",
+    "icons"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/linchpin-menu.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/linchpin-menu.tsx",
+      "content": "'use client';\n\nimport { useState, type ComponentProps } from 'react';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\n// The pin resists for a moment before it comes free.\nconst PULL = 'linear(0,.07 18%,.1 36%,.13 42%,.55 66%,1)';\n\nconst css = `\n.sp-linchpin-menu{display:inline-grid;place-items:center;width:var(--size);height:var(--size);border-radius:22%;background:var(--sp-card);color:var(--sp-ink);transition:scale var(--sp-press)}\n.sp-linchpin-menu:active{scale:.94}\n.sp-linchpin-menu svg{width:68%;height:68%;overflow:visible;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round}\n[dir=rtl] .sp-linchpin-menu svg{scale:-1 1}\n.sp-linchpin-menu-top{transform-origin:10px 15px;transition:translate 240ms var(--sp-out),rotate 240ms var(--sp-out)}\n.sp-linchpin-menu-low{transform-origin:10px 33px;transition:translate 240ms var(--sp-out),rotate 240ms var(--sp-out)}\n.sp-linchpin-menu-pin{transition:translate 260ms var(--sp-out) 90ms,opacity 120ms 90ms}\n.sp-linchpin-menu-head{stroke:var(--sp-tone);stroke-width:3;opacity:0;scale:0;transform-origin:41.5px 24px;transition:scale 160ms,opacity 160ms}\n.sp-linchpin-menu[aria-expanded=true] .sp-linchpin-menu-pin{translate:34px 0;opacity:0;transition:translate 420ms ${PULL},opacity 110ms 320ms}\n.sp-linchpin-menu[aria-expanded=true] .sp-linchpin-menu-head{opacity:1;scale:1;transition:scale var(--sp-pop),opacity 80ms}\n.sp-linchpin-menu[aria-expanded=true] .sp-linchpin-menu-top{translate:4px -1px;rotate:45deg;transition:translate var(--sp-loose) 210ms,rotate var(--sp-loose) 210ms}\n.sp-linchpin-menu[aria-expanded=true] .sp-linchpin-menu-low{translate:4px 1px;rotate:-45deg;transition:translate var(--sp-loose) 250ms,rotate var(--sp-loose) 250ms}\n@media (prefers-reduced-motion:reduce){.sp-linchpin-menu *,.sp-linchpin-menu[aria-expanded] *{transition:none}.sp-linchpin-menu{transition:none}}\n`;\n\nexport interface LinchpinMenuProps extends ComponentProps<'button'> {\n  /** Width and height in pixels. */\n  size?: number;\n  /** Name of the button for screen readers. */\n  label?: string;\n  /** Whether it starts open. */\n  defaultOpen?: boolean;\n  /** Called when a press opens or closes it. */\n  onOpenChange?: (open: boolean) => void;\n}\n\n/** A menu button held together by a linchpin: pull the middle bar out and the other two drop into a cross. */\nexport function LinchpinMenu({ size = 48, label = 'Menu', defaultOpen = false, onOpenChange, onClick, className, style, ...props }: LinchpinMenuProps) {\n  const [open, setOpen] = useState(defaultOpen);\n  return (\n    <>\n      <Style name=\"linchpin-menu\">{css}</Style>\n      <button\n        {...props}\n        type=\"button\"\n        aria-label={label}\n        aria-expanded={open}\n        className={classes('sp sp-linchpin-menu', className)}\n        style={{ ['--size' as string]: `${size}px`, ...style }}\n        onClick={(event) => {\n          onClick?.(event);\n          setOpen(!open);\n          onOpenChange?.(!open);\n        }}\n      >\n        <svg viewBox=\"0 0 48 48\" aria-hidden=\"true\">\n          <path className=\"sp-linchpin-menu-top\" d=\"M10 15h28\" />\n          <g className=\"sp-linchpin-menu-pin\">\n            <path d=\"M10 24h28\" />\n            <circle className=\"sp-linchpin-menu-head\" cx=\"41.5\" cy=\"24\" r=\"4\" />\n          </g>\n          <path className=\"sp-linchpin-menu-low\" d=\"M10 33h28\" />\n        </svg>\n      </button>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

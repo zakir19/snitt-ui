@@ -1,0 +1,59 @@
+/*
+ * What the home page needs of Tailwind and of Snitt, and nothing else: it must open
+ * at once. The stylesheet of the documentation is several times as large.
+ * A component that is used here for the first time has to be added to both lists.
+ */
+@import 'tailwindcss' source(none);
+@import '../../../../packages/react/src/styles/core.css';
+@import '../../../../packages/react/src/styles/springs.css';
+@import '../../../../packages/react/src/components/accordion/accordion.css';
+@import '../../../../packages/react/src/components/animated-icon/animated-icon.css';
+@import '../../../../packages/react/src/components/avatar/avatar.css';
+@import '../../../../packages/react/src/components/badge/badge.css';
+@import '../../../../packages/react/src/components/button/button.css';
+@import '../../../../packages/react/src/components/checkbox/checkbox.css';
+@import '../../../../packages/react/src/components/data-grid/data-grid.css';
+@import '../../../../packages/react/src/components/native-select/native-select.css';
+@import '../../../../packages/react/src/components/popover/popover.css';
+@import '../../../../packages/react/src/components/progress/progress.css';
+@import '../../../../packages/react/src/components/skeleton/skeleton.css';
+@import '../../../../packages/react/src/components/slider/slider.css';
+@import '../../../../packages/react/src/components/spinner/spinner.css';
+@import '../../../../packages/react/src/components/status-icon/status-icon.css';
+@import '../../../../packages/react/src/components/switch/switch.css';
+@import '../../../../packages/react/src/components/table/table.css';
+@import '../../../../packages/react/src/styles/tokens.css';
+@import '../../../../packages/react/src/styles/base.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@source './*.tsx';
+@source '../root.tsx';
+@source '../ui/logo.tsx';
+@source '../ui/message.tsx';
+@source '../ui/{block-preview,piece,speed-control}.tsx';
+@source '../../../../packages/react/src/blocks/catalog/garment.tsx';
+/* Everything the page uses, and what that is made of. `node tools/check-home.mjs` fails when one is missing. */
+@source '../../../../packages/react/src/components/{accordion,action-bar,animated-icon,approval,auto-height,avatar,badge,button,calendar,chart,checkbox,collapsible,conversation,copy-button,data-grid,dialog,dropdown-menu,empty,field,form,glider,hold-button,input,input-group,kbd,locale-provider,message,meter,native-select,number-field,number-ticker,pagination,popover,progress,search-field,segmented-control,skeleton,slider,spinner,status-icon,swap,switch,text-morph,toggle-group,tool-call,tooltip,visually-hidden}/*.{ts,tsx}';
+
+@theme inline {
+  --font-sans: 'Snitt Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Used by our own styles, so it has to be there even when no class asks for it. */
+@theme static {
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}

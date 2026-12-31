@@ -1,0 +1,19 @@
+/* What shows through a see-through colour. */
+@utility snitt-color-checker {
+  background: repeating-conic-gradient(var(--border) 0 25%, var(--card) 0 50%) 0 0 / 8px 8px;
+}
+
+/* White inside a dark hairline in both modes: it has to be seen on any colour
+ * the person can reach, not on the theme. */
+@utility snitt-color-thumb {
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 1px oklch(0 0 0 / 0.45),
+    inset 0 0 0 1px oklch(0 0 0 / 0.3);
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    outline: 1px solid Canvas;
+  }
+}

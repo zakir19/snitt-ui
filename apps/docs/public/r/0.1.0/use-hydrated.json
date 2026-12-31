@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-hydrated",
+  "type": "registry:hook",
+  "title": "use-hydrated",
+  "description": "False on the server and during hydration, true right after. Use it to hold back anything only the browser knows, such as the time zone or the platform.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/snitt/hooks/use-hydrated.ts",
+      "type": "registry:hook",
+      "content": "'use client';\n// snitt use-hydrated 0.1.0 6accb87053. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { useSyncExternalStore } from 'react';\n\nconst subscribe = (): (() => void) => () => {};\n\n/**\n * False on the server and during hydration, true right after. Use it to hold\n * back anything only the browser knows, such as the time zone or the platform.\n */\nexport function useHydrated(): boolean {\n  return useSyncExternalStore(\n    subscribe,\n    () => true,\n    () => false,\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

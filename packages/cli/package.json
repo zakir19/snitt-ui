@@ -1,0 +1,22 @@
+{
+  "name": "@snitt/cli",
+  "version": "0.1.0",
+  "description": "Keeps the Snitt components you copied up to date, without losing your changes.",
+  "homepage": "https://snitt.example/docs/updating",
+  "keywords": ["shadcn", "react", "components", "cli", "update"],
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "snitt": "./src/index.mjs"
+  },
+  "files": ["src"],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

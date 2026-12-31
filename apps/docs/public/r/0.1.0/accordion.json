@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "Accordion",
+  "description": "A stack of headings that each open to show more.",
+  "categories": [
+    "navigation"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "lucide-react@^1.90.0"
+  ],
+  "registryDependencies": [
+    "@snitt/core"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/accordion.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt accordion 0.1.0 81fb3276d6. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { Accordion as AccordionPrimitive } from '@base-ui/react/accordion';\nimport { ChevronDownIcon } from 'lucide-react';\nimport { createContext, use } from 'react';\nimport { cn } from '@/registry/snitt/lib/utils';\n\nexport type AccordionHeadingLevel = 2 | 3 | 4 | 5 | 6;\n\nconst HeadingContext = createContext<AccordionHeadingLevel>(3);\n\nexport interface AccordionProps extends Omit<AccordionPrimitive.Root.Props, 'className'> {\n  /**\n   * The level of every row’s heading. Pick the one that fits under the heading\n   * above the accordion.\n   * @default 3\n   */\n  headingLevel?: AccordionHeadingLevel;\n  /**\n   * Lets the browser’s own page search look inside closed rows and open the\n   * one that matches.\n   * @default true\n   */\n  hiddenUntilFound?: boolean;\n  className?: string;\n}\n\n/**\n * Rows that open to show more, cut from one block. Set `multiple` to let\n * several stay open.\n */\nfunction Accordion({ headingLevel = 3, hiddenUntilFound = true, className, ...props }: AccordionProps) {\n  return (\n    <HeadingContext value={headingLevel}>\n      <AccordionPrimitive.Root\n        data-slot=\"accordion\"\n        hiddenUntilFound={hiddenUntilFound}\n        className={cn('snitt-accordion w-full min-w-0', className)}\n        {...props}\n      />\n    </HeadingContext>\n  );\n}\n\nexport interface AccordionItemProps extends Omit<AccordionPrimitive.Item.Props, 'className'> {\n  className?: string;\n}\n\n/** One row and what it opens. */\nfunction AccordionItem({ className, ...props }: AccordionItemProps) {\n  return <AccordionPrimitive.Item data-slot=\"accordion-item\" className={cn('min-w-0', className)} {...props} />;\n}\n\nexport interface AccordionTriggerProps extends Omit<AccordionPrimitive.Trigger.Props, 'className'> {\n  className?: string;\n}\n\n/** The heading of a row. It is a button that opens and closes it. */\nfunction AccordionTrigger({ className, children, ...props }: AccordionTriggerProps) {\n  const level = use(HeadingContext);\n  const Heading = `h${level}` as const;\n  return (\n    <AccordionPrimitive.Header data-slot=\"accordion-header\" className=\"m-0 flex rounded-[inherit]\" render={<Heading />}>\n      <AccordionPrimitive.Trigger\n        data-slot=\"accordion-trigger\"\n        className={cn(\n          'sn-focus-inset group/trigger flex min-h-11 w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-[inherit] px-4 py-2.5 text-start text-sm font-medium',\n          '[transition:background-color_120ms_ease] not-data-disabled:hover:bg-block-hover not-data-disabled:active:bg-block-hover',\n          'data-disabled:cursor-not-allowed data-disabled:opacity-50',\n          \"[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n          className,\n        )}\n        {...props}\n      >\n        <span className=\"flex min-w-0 flex-1 items-center gap-2 break-words\">{children}</span>\n        <ChevronDownIcon\n          aria-hidden=\"true\"\n          className=\"text-muted-foreground [transition:rotate_var(--spring-pop)] group-data-panel-open/trigger:rotate-180 motion-reduce:transition-none\"\n        />\n      </AccordionPrimitive.Trigger>\n    </AccordionPrimitive.Header>\n  );\n}\n\nexport interface AccordionContentProps extends Omit<AccordionPrimitive.Panel.Props, 'className'> {\n  /** Classes for the box around your content, inside the part that changes height. */\n  className?: string;\n}\n\n/** What a row shows when it is open. */\nfunction AccordionContent({ className, children, ...props }: AccordionContentProps) {\n  return (\n    <AccordionPrimitive.Panel\n      data-slot=\"accordion-content\"\n      className={cn(\n        'group/panel h-(--accordion-panel-height) overflow-clip [transition:height_var(--spring-settle)] motion-reduce:transition-none',\n        'data-starting-style:h-0 data-ending-style:h-0 data-ending-style:[transition:height_200ms_var(--ease-snap)]',\n      )}\n      {...props}\n    >\n      {/* The wrapper stays put: Base UI reads the panel's scroll height, and content moved up does not count. */}\n      <div className=\"flow-root\">\n        <div\n          className={cn(\n            'px-4 pt-1 pb-4 text-sm [transition:opacity_200ms_ease_60ms,translate_var(--spring-settle)]',\n            'group-data-starting-style/panel:-translate-y-2 group-data-starting-style/panel:opacity-0',\n            'group-data-ending-style/panel:opacity-0 group-data-ending-style/panel:[transition:opacity_120ms_ease]',\n            'motion-reduce:translate-none!',\n            className,\n          )}\n        >\n          {children}\n        </div>\n      </div>\n    </AccordionPrimitive.Panel>\n  );\n}\n\nexport { Accordion, AccordionContent, AccordionItem, AccordionTrigger };\n"
+    }
+  ]
+}

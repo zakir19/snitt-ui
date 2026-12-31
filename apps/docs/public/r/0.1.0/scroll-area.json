@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "Scroll area",
+  "description": "A box that scrolls, with thin bars and faded edges that show there is more.",
+  "categories": [
+    "layout"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@snitt/core"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/scroll-area.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt scroll-area 0.1.0 da373efad5. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';\nimport type { ComponentProps, Ref } from 'react';\nimport { cn } from '@/registry/snitt/lib/utils';\n\nexport type ScrollAreaOrientation = 'vertical' | 'horizontal' | 'both';\n\nexport interface ScrollAreaProps extends Omit<ScrollAreaPrimitive.Root.Props, 'className'> {\n  /**\n   * Which way the content can run.\n   * @default 'vertical'\n   */\n  orientation?: ScrollAreaOrientation;\n  /**\n   * Fades the sides that have more to show.\n   * @default true\n   */\n  fade?: boolean;\n  /**\n   * Passed to the element that scrolls, for `onScroll` or an `id`. It becomes a\n   * named region when you give it `aria-label` or `aria-labelledby`.\n   */\n  viewportProps?: Omit<ComponentProps<'div'>, 'ref' | 'children'>;\n  /** The element that scrolls. */\n  viewportRef?: Ref<HTMLDivElement>;\n  className?: string;\n}\n\n/** A box that scrolls natively, with thin bars that show up while you need them. */\nfunction ScrollArea({ orientation = 'vertical', fade = true, viewportProps, viewportRef, className, children, ...props }: ScrollAreaProps) {\n  const named = viewportProps?.['aria-label'] ?? viewportProps?.['aria-labelledby'];\n  return (\n    <ScrollAreaPrimitive.Root data-slot=\"scroll-area\" className={cn('relative flex min-h-0 flex-col overflow-hidden', className)} {...props}>\n      <ScrollAreaPrimitive.Viewport\n        data-slot=\"scroll-area-viewport\"\n        role={named ? 'region' : undefined}\n        {...viewportProps}\n        ref={viewportRef}\n        className={cn(\n          'sn-focus-inset min-h-0 flex-1 overscroll-contain rounded-[inherit]',\n          fade && 'snitt-scroll-fade',\n          viewportProps?.className,\n        )}\n      >\n        <ScrollAreaPrimitive.Content\n          data-slot=\"scroll-area-content\"\n          // Without this a vertical list would grow sideways with its longest line.\n          style={orientation === 'vertical' ? { minWidth: '100%', width: '100%' } : undefined}\n        >\n          {children}\n        </ScrollAreaPrimitive.Content>\n      </ScrollAreaPrimitive.Viewport>\n      {orientation !== 'horizontal' ? <ScrollBar /> : null}\n      {orientation !== 'vertical' ? <ScrollBar orientation=\"horizontal\" /> : null}\n      {orientation === 'both' ? <ScrollAreaPrimitive.Corner /> : null}\n    </ScrollAreaPrimitive.Root>\n  );\n}\n\nexport interface ScrollBarProps extends Omit<ScrollAreaPrimitive.Scrollbar.Props, 'className'> {\n  className?: string;\n}\n\n/** One bar. `ScrollArea` already has the ones it needs. */\nfunction ScrollBar({ orientation = 'vertical', className, ...props }: ScrollBarProps) {\n  return (\n    <ScrollAreaPrimitive.Scrollbar\n      data-slot=\"scroll-bar\"\n      orientation={orientation}\n      className={cn(\n        'group/bar z-10 flex touch-none justify-center p-0.5 opacity-0 transition-opacity delay-600 duration-400 select-none',\n        'data-hovering:opacity-100 data-hovering:delay-0 data-hovering:duration-100 data-scrolling:opacity-100 data-scrolling:delay-0 data-scrolling:duration-100',\n        'data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:w-3',\n        className,\n      )}\n      {...props}\n    >\n      <ScrollAreaPrimitive.Thumb\n        data-slot=\"scroll-thumb\"\n        className={cn(\n          // Thin at rest. Pointing at the bar fills it out, ready to be grabbed.\n          'rounded-full bg-input [transition:clip-path_var(--spring-press),background-color_120ms] motion-reduce:transition-[background-color]',\n          'group-data-[orientation=vertical]/bar:w-full group-data-[orientation=vertical]/bar:[clip-path:inset(0_2px_round_99px)]',\n          'group-data-[orientation=horizontal]/bar:h-full group-data-[orientation=horizontal]/bar:[clip-path:inset(2px_0_round_99px)]',\n          'group-hover/bar:bg-muted-foreground group-hover/bar:[clip-path:inset(0_0_round_99px)]! active:bg-muted-foreground active:[clip-path:inset(0_0_round_99px)]!',\n          'forced-colors:bg-[CanvasText]',\n        )}\n      />\n    </ScrollAreaPrimitive.Scrollbar>\n  );\n}\n\nexport { ScrollArea, ScrollBar };\n"
+    }
+  ]
+}

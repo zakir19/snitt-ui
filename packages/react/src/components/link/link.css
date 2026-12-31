@@ -1,0 +1,56 @@
+/*
+ * The underline of a link. A thick line runs along it from one end, and just
+ * ahead of the line a small cut is taken out of the thin one.
+ */
+@property --snitt-line {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@utility snitt-link {
+  --snitt-line-to: to right;
+  --snitt-thin: color-mix(in oklab, currentColor 45%, transparent);
+  padding-bottom: 1px;
+  background-image:
+    linear-gradient(var(--snitt-line-to), currentColor var(--snitt-line), transparent var(--snitt-line)),
+    linear-gradient(
+      var(--snitt-line-to),
+      transparent calc(var(--snitt-line) + min(6px, var(--snitt-line))),
+      var(--snitt-thin) 0
+    );
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size:
+    100% 2px,
+    100% 1px;
+  transition:
+    --snitt-line 180ms var(--ease-snap),
+    color 120ms ease;
+
+  &:dir(rtl) {
+    --snitt-line-to: to left;
+  }
+
+  &[data-from='left'] {
+    --snitt-line-to: to right;
+  }
+
+  &[data-from='right'] {
+    --snitt-line-to: to left;
+  }
+
+  &:is(:hover, :focus-visible) {
+    --snitt-line: 100%;
+    transition-duration: 260ms, 120ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: color 120ms ease;
+  }
+
+  @media (forced-colors: active) {
+    background-image: none;
+    text-decoration: underline;
+  }
+}

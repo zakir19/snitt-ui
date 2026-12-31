@@ -1,0 +1,122 @@
+/* Where the browser can style the platform's own list, and there is a mouse, the
+ * list looks like ours and opens out of the field. Phones and older browsers keep
+ * the picker of the system, which is the better one there. */
+@utility snitt-native-select {
+  @supports (appearance: base-select) {
+    @media (hover: hover) and (pointer: fine) {
+      &:not([multiple], [size]),
+      &:not([multiple], [size])::picker(select) {
+        appearance: base-select;
+      }
+
+      &::picker-icon {
+        display: none;
+      }
+
+      &::picker(select) {
+        margin-block: 6px;
+        min-inline-size: anchor-size(width);
+        max-block-size: min(24rem, stretch);
+        padding: calc(var(--spacing) * 1);
+        border: 1px solid transparent;
+        border-radius: calc(var(--radius) * 1.4);
+        background-color: var(--popover);
+        color: var(--popover-foreground);
+        box-shadow: var(--shadow-lg);
+        font-size: var(--text-sm);
+        line-height: 1.25rem;
+        opacity: 0;
+        clip-path: inset(0 0 calc(100% - var(--spacing) * 9) 0 round calc(var(--radius) * 2));
+        transition:
+          clip-path 170ms var(--ease-snap),
+          opacity 130ms ease 30ms,
+          overlay 170ms allow-discrete,
+          display 170ms allow-discrete;
+        transition-property: var(--snitt-picker-parts, clip-path, opacity, overlay, display);
+      }
+
+      &:open::picker(select) {
+        opacity: 1;
+        clip-path: inset(-2.5rem round calc(var(--radius) * 1.4 + 2.5rem));
+        transition:
+          clip-path var(--spring-pop),
+          opacity 60ms linear,
+          overlay 170ms allow-discrete,
+          display 170ms allow-discrete;
+        transition-property: var(--snitt-picker-parts, clip-path, opacity, overlay, display);
+
+        @starting-style {
+          opacity: 0;
+          clip-path: inset(0 0 calc(100% - var(--spacing) * 9) 0 round calc(var(--radius) * 2));
+        }
+      }
+
+      /* Opened from the keyboard it is there at once. */
+      &:has(option:focus-visible) {
+        --snitt-picker-parts: none;
+      }
+
+      & option {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 2);
+        min-block-size: calc(var(--spacing) * 8);
+        padding: calc(var(--spacing) * 1.25) calc(var(--spacing) * 2.5);
+        border-radius: calc(var(--radius) * 1.4 - var(--spacing));
+        background-color: transparent;
+        color: var(--popover-foreground);
+        font-weight: 400;
+        outline: none;
+        cursor: default;
+      }
+
+      & option::checkmark {
+        order: 1;
+        margin-inline-start: auto;
+      }
+
+      & option:not(:disabled):is(:hover, :focus) {
+        background-color: var(--accent);
+        color: var(--accent-foreground);
+      }
+
+      & option:disabled {
+        opacity: 0.5;
+      }
+
+      /* The heading lines up with the rows and has air above it. */
+      & optgroup {
+        padding-block-start: calc(var(--spacing) * 1.5);
+        color: var(--muted-foreground);
+        font-size: var(--text-xs);
+        font-weight: 500;
+        text-indent: var(--spacing);
+      }
+
+      & optgroup option {
+        font-size: var(--text-sm);
+        text-indent: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        &::picker(select),
+        &:open::picker(select) {
+          clip-path: none;
+          transition: opacity 120ms ease;
+        }
+      }
+
+      @media (forced-colors: active) {
+        &::picker(select) {
+          border-color: CanvasText;
+        }
+
+        & option:not(:disabled):is(:hover, :focus) {
+          forced-color-adjust: none;
+          background-color: Highlight;
+          color: HighlightText;
+        }
+      }
+    }
+  }
+}

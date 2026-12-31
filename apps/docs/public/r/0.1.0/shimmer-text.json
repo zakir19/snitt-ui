@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-text",
+  "type": "registry:ui",
+  "title": "Shimmer text",
+  "description": "A short status such as “Thinking” with a band of stronger ink that passes over it while the work starts.",
+  "categories": [
+    "ai"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [],
+  "registryDependencies": [
+    "@snitt/core"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/shimmer-text.tsx",
+      "type": "registry:ui",
+      "content": "// snitt shimmer-text 0.1.0 d809006a05. Keep this line: `npx @snitt/cli upgrade` reads it.\nimport type { ComponentProps, CSSProperties } from 'react';\r\nimport { cn } from '@/registry/snitt/lib/utils';\r\n\r\nexport interface ShimmerTextProps extends ComponentProps<'span'> {\r\n  /**\r\n   * Whether the work it names is still going on. When it is not, the text is\r\n   * plain text.\r\n   * @default true\r\n   */\r\n  active?: boolean;\r\n  /**\r\n   * How often the light passes, from one to three. It then rests, so nothing\r\n   * moves for ever.\r\n   * @default 3\r\n   */\r\n  times?: 1 | 2 | 3;\r\n}\r\n\r\n/**\r\n * A short status such as “Thinking”, in quiet ink, that a full strength copy of\r\n * itself passes over. Both inks are readable.\r\n */\r\nfunction ShimmerText({ active = true, times = 3, className, style, children, ...props }: ShimmerTextProps) {\r\n  return (\r\n    <span\r\n      data-slot=\"shimmer-text\"\r\n      data-active={active || undefined}\r\n      className={cn('relative inline-block max-w-full', active && 'text-muted-foreground', className)}\r\n      style={{ '--snitt-shimmer-times': times, ...style } as CSSProperties}\r\n      {...props}\r\n    >\r\n      {children}\r\n      {active ? (\r\n        <span\r\n          // A new step gets its own passes.\r\n          key={typeof children === 'string' ? children : undefined}\r\n          aria-hidden=\"true\"\r\n          data-slot=\"shimmer-text-light\"\r\n          className=\"pointer-events-none absolute inset-0 snitt-shimmer text-foreground select-none motion-reduce:hidden forced-colors:hidden\"\r\n        >\r\n          {children}\r\n        </span>\r\n      ) : null}\r\n    </span>\r\n  );\r\n}\r\n\r\nexport { ShimmerText };\r\n"
+    }
+  ]
+}

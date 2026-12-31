@@ -1,0 +1,9 @@
+/*
+ * The reading as a registered number, so one transition can drive the needle
+ * and the segments it passes. It counts in segments, not in the gauge's unit.
+ */
+@property --snitt-gauge-at {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}

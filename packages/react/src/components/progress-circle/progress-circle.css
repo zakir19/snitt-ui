@@ -1,0 +1,5 @@
+@keyframes snitt-circle-wait {
+  50% {
+    opacity: 0.35;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "type": "registry:ui",
+  "title": "Toggle group",
+  "description": "Things that are on or off, side by side in one block, several at once.",
+  "categories": [
+    "actions"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "class-variance-authority@^0.7.1"
+  ],
+  "registryDependencies": [
+    "@snitt/core"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/toggle-group.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt toggle-group 0.1.0 184c5d6619. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { Toggle as TogglePrimitive } from '@base-ui/react/toggle';\nimport { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group';\nimport { cva } from 'class-variance-authority';\nimport { createContext, use, useMemo, type ReactNode } from 'react';\nimport { cn } from '@/registry/snitt/lib/utils';\n\nexport type ToggleGroupSize = 'sm' | 'default' | 'lg';\n\nconst itemVariants = cva(\n  [\n    'sn-press sn-focus sn-target relative inline-flex min-w-0 cursor-pointer items-center justify-center rounded-lg border border-transparent font-medium whitespace-nowrap text-secondary-foreground select-none',\n    'disabled:cursor-not-allowed disabled:opacity-50',\n    // The block itself is a layer behind the text, so the chosen piece can slide in between.\n    'before:absolute before:-inset-px before:-z-2 before:rounded-[inherit] before:bg-block before:transition-[background-color,scale,opacity] before:duration-150 hover:before:bg-block-hover',\n    'data-pressed:sn-loose data-pressed:text-primary-foreground data-pressed:before:bg-primary forced-colors:data-pressed:text-[HighlightText]',\n    \"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n  ],\n  {\n    variants: {\n      size: {\n        sm: 'h-8 min-w-8 gap-1.5 px-2.5 text-sm',\n        default: 'h-9 min-w-9 gap-2 px-3 text-sm',\n        lg: 'h-11 min-w-11 gap-2 px-4 text-base',\n      } satisfies Record<ToggleGroupSize, string>,\n    },\n  },\n);\n\n// Truncation sits on the words: `overflow: hidden` on the option would also clip\n// the block behind it, which reaches over its border.\nconst label = (children: ReactNode): ReactNode =>\n  typeof children === 'string' ? <span className=\"min-w-0 truncate\">{children}</span> : children;\n\nconst ToggleGroupContext = createContext<{ size: ToggleGroupSize; chosen?: string }>({ size: 'default' });\n\nexport interface ToggleGroupProps extends Omit<ToggleGroupPrimitive.Props, 'className'> {\n  /**\n   * Height of every option in the group.\n   * @default 'default'\n   */\n  size?: ToggleGroupSize;\n  className?: string;\n}\n\n/**\n * Things that are on or off, cut from one block. The ones that are on come loose\n * from it. For one choice out of a few, use `SegmentedControl`.\n */\nfunction ToggleGroup({\n  size = 'default',\n  orientation = 'horizontal',\n  multiple = false,\n  className,\n  children,\n  ...props\n}: ToggleGroupProps) {\n  // Tab has to land on an option that is on, and Base UI starts at the first one.\n  const chosen = (props.value ?? props.defaultValue)?.[0];\n  const style = useMemo(() => ({ size, chosen }), [size, chosen]);\n  return (\n    <ToggleGroupContext value={style}>\n      <ToggleGroupPrimitive\n        data-slot=\"toggle-group\"\n        orientation={orientation}\n        multiple={multiple}\n        className={cn('relative isolate w-fit max-w-full', orientation === 'vertical' ? 'sn-cut-y' : 'sn-cut-x', className)}\n        {...props}\n      >\n        {children}\n      </ToggleGroupPrimitive>\n    </ToggleGroupContext>\n  );\n}\n\nexport interface ToggleGroupItemProps extends Omit<TogglePrimitive.Props<string>, 'className' | 'value'> {\n  /** What the group reports when this one is on. */\n  value: string;\n  className?: string;\n}\n\n/** One option. Without visible text it needs an `aria-label`. */\nfunction ToggleGroupItem({ className, children, ...props }: ToggleGroupItemProps) {\n  const style = use(ToggleGroupContext);\n  return (\n    <TogglePrimitive\n      data-slot=\"toggle-group-item\"\n      className={cn(itemVariants({ size: style.size }), className)}\n      // Base UI's mark for the item that takes the one tab stop.\n      data-composite-item-active={style.chosen === props.value ? '' : undefined}\n      {...props}\n    >\n      {label(children)}\n    </TogglePrimitive>\n  );\n}\n\nexport { ToggleGroup, ToggleGroupItem };\n"
+    }
+  ]
+}

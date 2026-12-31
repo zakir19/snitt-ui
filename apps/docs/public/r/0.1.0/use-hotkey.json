@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-hotkey",
+  "type": "registry:hook",
+  "title": "use-hotkey",
+  "description": "@default true",
+  "dependencies": [],
+  "registryDependencies": [
+    "@snitt/lib-keys"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/hooks/use-hotkey.ts",
+      "type": "registry:hook",
+      "content": "'use client';\n// snitt use-hotkey 0.1.0 4b78e18f90. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { useEffect, useEffectEvent } from 'react';\nimport { isApplePlatform, isComposing, isEditable } from '@/registry/snitt/lib/keys';\n\nexport interface HotkeyOptions {\n  /** @default true */\n  enabled?: boolean;\n  /**\n   * Also run while typing in a field. Shortcuts with a modifier always do.\n   * @default false\n   */\n  allowInInputs?: boolean;\n  /** @default true */\n  preventDefault?: boolean;\n}\n\nfunction matches(event: KeyboardEvent, combo: string): boolean {\n  const parts = combo.toLowerCase().split(/\\+(?!$)/); // the plus key itself stays: 'mod++'\n  const key = parts.pop() ?? '';\n  const apple = isApplePlatform();\n  const wants = {\n    meta: parts.includes('meta') || (apple && parts.includes('mod')),\n    ctrl: parts.includes('ctrl') || (!apple && parts.includes('mod')),\n    alt: parts.includes('alt'),\n    shift: parts.includes('shift'),\n  };\n  if (event.metaKey !== wants.meta || event.ctrlKey !== wants.ctrl || event.altKey !== wants.alt) return false;\n  // Shift is part of how symbols like ? are typed, so it only counts for letters and named keys.\n  if (event.shiftKey !== wants.shift && (wants.shift || /^[a-z]$|^.{2,}$/.test(key))) return false;\n\n  if (event.key.toLowerCase() === (key === 'space' ? ' ' : key)) return true;\n  // On a Greek or Cyrillic layout the K key does not type \"k\", but it is still the K key.\n  return /^[a-z]$/.test(key) && !/^[a-z]$/i.test(event.key) && event.code === `Key${key.toUpperCase()}`;\n}\n\n/**\n * Runs a handler for a keyboard shortcut anywhere on the page.\n *\n *   useHotkey('mod+k', openSearch)   Command K on Apple, Control K elsewhere\n */\nexport function useHotkey(combo: string, handler: (event: KeyboardEvent) => void, options: HotkeyOptions = {}): void {\n  const { enabled = true, allowInInputs = false, preventDefault = true } = options;\n\n  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {\n    if (event.defaultPrevented || isComposing(event) || !matches(event, combo)) return;\n    const hasModifier = event.metaKey || event.ctrlKey || event.altKey;\n    if (isEditable(event.target) && !hasModifier && !allowInInputs) return;\n    if (preventDefault) event.preventDefault();\n    handler(event);\n  });\n\n  useEffect(() => {\n    if (!enabled) return;\n    document.addEventListener('keydown', onKeyDown);\n    return () => document.removeEventListener('keydown', onKeyDown);\n  }, [enabled]);\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

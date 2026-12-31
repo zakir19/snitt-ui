@@ -1,0 +1,79 @@
+/*
+ * Two copies of the same words, one on each side of the cut. They lean away
+ * from it while it is between them, and lie on each other at both ends.
+ */
+@utility snitt-cut-before {
+  --lean: -0.13em;
+  animation: snitt-cut-before 1.5s cubic-bezier(0.45, 0.1, 0.55, 0.9) var(--snitt-times, 3) both alternate;
+
+  &:dir(rtl) {
+    --lean: 0.13em;
+    animation-name: snitt-cut-before-rtl;
+  }
+
+  @media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    animation: none;
+  }
+}
+
+@utility snitt-cut-after {
+  --lean: 0.13em;
+  animation: snitt-cut-after 1.5s cubic-bezier(0.45, 0.1, 0.55, 0.9) var(--snitt-times, 3) both alternate;
+
+  &:dir(rtl) {
+    --lean: -0.13em;
+    animation-name: snitt-cut-after-rtl;
+  }
+}
+
+@keyframes snitt-cut-before {
+  from {
+    clip-path: inset(-0.3em 100% -0.3em -0.3em);
+  }
+  12%,
+  88% {
+    translate: var(--lean) 0;
+  }
+  to {
+    clip-path: inset(-0.3em -0.3em -0.3em -0.3em);
+  }
+}
+
+@keyframes snitt-cut-after {
+  from {
+    clip-path: inset(-0.3em -0.3em -0.3em 0);
+  }
+  12%,
+  88% {
+    translate: var(--lean) 0;
+  }
+  to {
+    clip-path: inset(-0.3em -0.3em -0.3em 100%);
+  }
+}
+
+@keyframes snitt-cut-before-rtl {
+  from {
+    clip-path: inset(-0.3em -0.3em -0.3em 100%);
+  }
+  12%,
+  88% {
+    translate: var(--lean) 0;
+  }
+  to {
+    clip-path: inset(-0.3em -0.3em -0.3em -0.3em);
+  }
+}
+
+@keyframes snitt-cut-after-rtl {
+  from {
+    clip-path: inset(-0.3em 0 -0.3em -0.3em);
+  }
+  12%,
+  88% {
+    translate: var(--lean) 0;
+  }
+  to {
+    clip-path: inset(-0.3em 100% -0.3em -0.3em);
+  }
+}

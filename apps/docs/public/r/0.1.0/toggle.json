@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "type": "registry:ui",
+  "title": "Toggle",
+  "description": "A button that is either on or off.",
+  "categories": [
+    "actions"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "class-variance-authority@^0.7.1"
+  ],
+  "registryDependencies": [
+    "@snitt/core"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/toggle.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt toggle 0.1.0 52d1938758. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { Toggle as TogglePrimitive } from '@base-ui/react/toggle';\nimport { cva } from 'class-variance-authority';\nimport { cn } from '@/registry/snitt/lib/utils';\n\nexport type ToggleVariant = 'solid' | 'primary' | 'outline';\nexport type ToggleSize = 'sm' | 'default' | 'lg';\n\nconst toggleVariants = cva(\n  [\n    'sn-press sn-focus sn-target group/toggle relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent font-medium whitespace-nowrap text-secondary-foreground select-none',\n    'disabled:cursor-not-allowed disabled:opacity-50',\n    // The block is a layer behind the label, so the ink can land between the two.\n    'before:absolute before:-inset-px before:-z-2 before:rounded-[inherit] before:transition-[background-color] before:duration-150 forced-colors:before:hidden',\n    'data-pressed:sn-loose forced-colors:data-pressed:text-[HighlightText]',\n    // Turning on, the label changes colour in the same frame as the ink lands. Fading\n    // from one to the other would pass through grey text on grey. A name that is not a\n    // property stands where `color` was, so the press timings keep their places.\n    'motion-safe:data-pressed:[transition-property:background-color,border-color,--sn-instant,opacity,border-radius,translate,scale]',\n    \"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n  ],\n  {\n    variants: {\n      variant: {\n        solid: 'before:bg-block hover:before:bg-block-hover data-pressed:text-background',\n        primary: 'before:bg-block hover:before:bg-block-hover data-pressed:text-primary-foreground',\n        // The layer behind the label covers the button's own border, so it draws the edge.\n        outline:\n          'text-foreground before:border before:border-input before:bg-card hover:before:bg-accent data-pressed:text-background data-pressed:before:border-transparent',\n      } satisfies Record<ToggleVariant, string>,\n      size: {\n        sm: 'h-8 min-w-8 gap-1.5 px-2.5 text-sm',\n        default: 'h-9 min-w-9 gap-2 px-3 text-sm',\n        lg: 'h-11 min-w-11 gap-2 px-4 text-base',\n      } satisfies Record<ToggleSize, string>,\n    },\n    defaultVariants: { variant: 'solid', size: 'default' },\n  },\n);\n\nconst INK: Record<ToggleVariant, string> = {\n  solid: 'bg-foreground',\n  primary: 'bg-primary',\n  outline: 'bg-foreground',\n};\n\n// A real element rather than `::after`, which the touch target needs for itself.\n// Going off is quick. Coming on is a spring: the ink lands while the corners let go.\nconst inkStyles = [\n  'pointer-events-none absolute -inset-px -z-1 scale-90 rounded-[inherit] opacity-0 forced-colors:hidden',\n  '[transition:scale_140ms_var(--ease-snap),opacity_140ms_var(--ease-snap),border-radius_var(--spring-loose)]',\n  'group-data-pressed/toggle:scale-100 group-data-pressed/toggle:opacity-100',\n  'motion-safe:group-data-pressed/toggle:[transition:scale_var(--spring-pop),border-radius_var(--spring-loose)]',\n  'motion-reduce:scale-100 motion-reduce:[transition:opacity_120ms]',\n];\n\nexport interface ToggleProps extends Omit<TogglePrimitive.Props<string>, 'className'> {\n  /**\n   * `solid` turns to ink when on. `primary` turns to your brand colour, for a\n   * choice that is saved. `outline` has an edge while it is off.\n   * @default 'solid'\n   */\n  variant?: ToggleVariant;\n  /**\n   * Height of the button. The same sizes as `ToggleGroup`.\n   * @default 'default'\n   */\n  size?: ToggleSize;\n  className?: string;\n}\n\n/** A button that stays on until it is pressed again. Without text it needs an `aria-label`. */\nfunction Toggle({ variant = 'solid', size, className, children, ...props }: ToggleProps) {\n  return (\n    <TogglePrimitive data-slot=\"toggle\" className={cn(toggleVariants({ variant, size }), className)} {...props}>\n      <span aria-hidden=\"true\" data-slot=\"toggle-ink\" className={cn(inkStyles, INK[variant])} />\n      {children}\n    </TogglePrimitive>\n  );\n}\n\nexport { Toggle, toggleVariants };\n"
+    }
+  ]
+}

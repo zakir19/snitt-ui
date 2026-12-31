@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cork-stone",
+  "type": "registry:component",
+  "title": "Cork and stone",
+  "description": "When a list changes, old rows sink like stones and new ones rise past the line like corks and bob to rest, while the others ride the swell.",
+  "categories": [
+    "pieces",
+    "transitions"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-spring",
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/cork-stone.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/cork-stone.tsx",
+      "content": "'use client';\n\nimport { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from 'react';\nimport { animate } from '@/components/pieces/kit/spring';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-cork-stone{position:relative;overflow:clip;width:min(100%,400px);border-radius:14px;background:var(--sp-card)}\n.sp-cork-stone ul{position:relative;display:grid;gap:4px;padding:6px 6px 26px}\n.sp-cork-stone li{padding:11px 14px;border-radius:9px;background:var(--sp-soft)}\n.sp-cork-stone-water{position:absolute;inset:auto 0 0;height:20px;background:color-mix(in oklab,var(--sp-1) 42%,var(--sp-card));border-top:2.5px solid var(--sp-1)}\n@media (forced-colors:active){.sp-cork-stone,.sp-cork-stone li{border:1px solid}}\n`;\n\nexport interface FloatingRow {\n  id: string;\n  content: ReactNode;\n}\n\nexport interface CorkStoneProps extends Omit<ComponentProps<'div'>, 'children'> {\n  /** The list. Give it another one and what is gone sinks, and what is new floats up. */\n  rows: readonly FloatingRow[];\n}\n\nconst CORK = 'linear(0,.09 5%,.34 11%,.7 18%,1 25%,1.14 32%,1.16 37%,1.08 45%,.97 54%,.945 60%,.98 69%,1.015 79%,1.01 88%,1)';\n\n/** When a list changes, old rows go down like stones and new ones come up like corks: past the line, back, and at rest, while the others ride the swell they make. */\nexport function CorkStone({ rows, className, ...props }: CorkStoneProps) {\n  const list = useRef<HTMLUListElement>(null);\n  const before = useRef<Map<string, { top: number; row: HTMLElement }> | null>(null);\n  const key = rows.map(({ id }) => id).join(' ');\n\n  useLayoutEffect(() => {\n    const element = list.current;\n    if (!element) return;\n    const now = new Map([...element.querySelectorAll<HTMLElement>(':scope > li:not([data-sinking])')].map((row) => [row.dataset.row!, { top: row.offsetTop, row }]));\n    const old = before.current;\n    before.current = now;\n    if (!old) return;\n    const floor = element.offsetHeight;\n    let nth = 0;\n    for (const [id, { top, row }] of now) {\n      const was = old.get(id);\n      if (!was) {\n        animate(row, { translate: [`0 ${floor - top + 30}px`, '0 0'] }, { duration: 1300, easing: CORK, delay: 160 + 90 * nth++, fill: 'backwards' });\n        animate(row, { rotate: ['4deg', '-1.8deg', '1deg', '0deg'] }, { duration: 1300, easing: 'ease-in-out', delay: 160 + 90 * nth, fill: 'backwards' });\n      } else {\n        const by = was.top - top;\n        // The ones that stay are lifted by the wave, one after another.\n        animate(row, { translate: [`0 ${by}px`, `0 ${by * 0.4 - 7}px`, '0 5px', '0 -2px', '0 0'] }, { duration: 900, easing: 'ease-in-out', delay: 40 + top * 0.5, fill: 'backwards' });\n      }\n    }\n    for (const [id, { top, row }] of old) {\n      if (now.has(id)) continue;\n      const stone = row.cloneNode(true) as HTMLElement;\n      stone.setAttribute('aria-hidden', 'true');\n      stone.dataset.sinking = '';\n      stone.inert = true;\n      Object.assign(stone.style, { position: 'absolute', insetInline: '6px', top: `${top}px`, zIndex: '1' });\n      element.append(stone);\n      const sinks = animate(stone, { translate: ['0 0', '0 -3px', `0 ${floor - top + 40}px`], rotate: ['0deg', '0.5deg', top % 2 ? '-7deg' : '6deg'], offset: [0, 0.14, 1] }, { duration: 620, easing: 'cubic-bezier(.5,.02,.86,.5)', fill: 'forwards' });\n      const gone = (): void => stone.remove();\n      if (sinks) void sinks.finished.then(gone, gone);\n      else gone();\n    }\n  }, [key]);\n\n  return (\n    <>\n      <Style name=\"cork-stone\">{css}</Style>\n      <div {...props} className={classes('sp sp-cork-stone', className)}>\n        <ul ref={list}>\n          {rows.map(({ id, content }) => (\n            <li key={id} data-row={id}>\n              {content}\n            </li>\n          ))}\n        </ul>\n        <span className=\"sp-cork-stone-water\" aria-hidden=\"true\" />\n      </div>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

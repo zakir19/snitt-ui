@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "unit-rollover",
+  "type": "registry:component",
+  "title": "Unit rollover",
+  "description": "A distance grows in blocks of a hundred metres. When ten are full they are squeezed into one kilometre, the unit changes, and counting goes on.",
+  "categories": [
+    "pieces",
+    "numbers"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-live",
+    "@snitt/pieces-scale",
+    "@snitt/pieces-split",
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/unit-rollover.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/unit-rollover.tsx",
+      "content": "'use client';\n\nimport { useRef, useState, type ComponentProps } from 'react';\nimport { useFrame, useSeen } from '@/components/pieces/kit/live';\nimport { formatNumber } from '@/components/pieces/kit/scale';\nimport { vars } from '@/components/pieces/kit/split';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-unit-rollover{display:grid;gap:12px;width:min(100%,420px)}\n.sp-unit-rollover-sum{display:flex;align-items:baseline;gap:.22em;font-size:52px;font-weight:750;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}\n.sp-unit-rollover-unit{font-size:.5em;letter-spacing:-.02em;color:var(--sp-quiet)}\n.sp-unit-rollover-road{display:flex;gap:3px;height:34px}\n.sp-unit-rollover-big{flex:0 0 calc((100% - 3px*var(--most))/(var(--most) + 1));display:grid;place-items:center;border-radius:6px;background:var(--sp-tone);color:var(--sp-on-tone);font-size:13px;font-weight:700;overflow:clip;white-space:nowrap}\n.sp-unit-rollover-big[data-new]{transform-origin:0 50%;animation:sp-unit-rollover-in var(--sp-pop) backwards}\n[dir=rtl] .sp-unit-rollover-big[data-new]{transform-origin:100% 50%}\n@keyframes sp-unit-rollover-in{0%{scale:1.5 .8}}\n.sp-unit-rollover-small{flex:0 0 calc((100% - 3px*var(--most))/(var(--most) + 1));display:grid;grid-template-columns:repeat(10,1fr);gap:1.5px}\n.sp-unit-rollover-small i{border-radius:2px;background:var(--sp-ink);transform-origin:50% 100%;scale:1 var(--full);transition:scale 90ms linear}\n.sp-unit-rollover p{font-size:15px;color:var(--sp-quiet)}\n@media (prefers-reduced-motion:reduce){.sp-unit-rollover-big[data-new]{animation:none}.sp-unit-rollover-small i{transition:none}}\n@media (forced-colors:active){.sp-unit-rollover-big{border:1px solid}.sp-unit-rollover-small i{background:CanvasText}}\n`;\n\nexport interface UnitRolloverProps extends Omit<ComponentProps<'div'>, 'children'> {\n  /** How far it is, in metres. */\n  metres: number;\n  /** What was measured. */\n  label: string;\n  /** Seconds it takes to get there. */\n  lasts?: number;\n}\n\n/** A distance that grows in blocks of a hundred metres. When ten are full they are squeezed into one kilometre, the unit changes, and counting goes on. */\nexport function UnitRollover({ metres, label, lasts = 4, className, ...props }: UnitRolloverProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const hasBeenSeen = useSeen(root);\n  // The server sends the whole distance. Counting starts when somebody is there to see it.\n  const [at, setAt] = useState(metres);\n  const began = useRef<number | null>(null);\n  useFrame(\n    root,\n    ({ time, still }) => {\n      if (still) return void setAt(metres);\n      began.current ??= time;\n      const part = Math.min(1, (time - began.current) / lasts);\n      // A steady walk that slows down for the last few steps.\n      setAt(Math.round(metres * (part < 0.8 ? part * 1.12 : 1 - 0.104 * ((1 - part) / 0.2) ** 1.6)));\n      if (part === 1) return false;\n    },\n    { active: hasBeenSeen },\n  );\n  const [big, rest] = [Math.floor(at / 1000), at % 1000];\n  const most = Math.max(1, Math.floor(metres / 1000));\n  const inKilometres = at >= 1000;\n  const shown = inKilometres ? formatNumber(at / 1000, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : String(at);\n  return (\n    <>\n      <Style name=\"unit-rollover\">{css}</Style>\n      <div {...props} ref={root} className={classes('sp sp-unit-rollover', className)}>\n        <div className=\"sp-unit-rollover-sum\" aria-hidden=\"true\">\n          {shown}\n          <span className=\"sp-unit-rollover-unit\">{inKilometres ? 'km' : 'm'}</span>\n        </div>\n        <div className=\"sp-unit-rollover-road\" aria-hidden=\"true\" style={vars({ '--most': most })}>\n          {Array.from({ length: big }, (_, index) => (\n            <span key={index} className=\"sp-unit-rollover-big\" data-new={at < metres && index === big - 1 ? '' : undefined}>\n              1 km\n            </span>\n          ))}\n          <span className=\"sp-unit-rollover-small\">\n            {Array.from({ length: 10 }, (_, index) => (\n              <i key={index} style={vars({ '--full': Math.max(0, Math.min(1, rest / 100 - index)).toFixed(2) })} />\n            ))}\n          </span>\n        </div>\n        <p>\n          {label}\n          <span className=\"sp-sr\">: {metres >= 1000 ? `${formatNumber(metres / 1000, { maximumFractionDigits: 1 })} km` : `${metres} m`}</span>\n        </p>\n      </div>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

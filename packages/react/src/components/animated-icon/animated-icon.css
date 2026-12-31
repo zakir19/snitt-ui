@@ -1,0 +1,38 @@
+/* One stroke or shape inside an animated icon. Each part turns and moves around
+ * its own middle, and springs between the two states. */
+@utility snitt-part {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    translate var(--spring-pop),
+    rotate var(--spring-pop),
+    scale var(--spring-pop),
+    opacity 120ms ease,
+    stroke-dashoffset 240ms var(--ease-snap);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 120ms ease;
+  }
+}
+
+/* A bell that was just touched. */
+@keyframes snitt-ring {
+  0% {
+    rotate: 0deg;
+  }
+  18% {
+    rotate: 16deg;
+  }
+  38% {
+    rotate: -13deg;
+  }
+  58% {
+    rotate: 8deg;
+  }
+  78% {
+    rotate: -4deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}

@@ -1,0 +1,105 @@
+/*
+ * The thumb is placed by its two sides. The side in front moves on a quicker
+ * spring than the one behind, so it stretches on the way. Held down, it already
+ * reaches for where it will go. Logical sides mirror it right to left.
+ *
+ * Track inside its edge: 38 by 22, and 30 by 18 when small.
+ */
+@utility snitt-thumb {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background-color: var(--color-muted-foreground);
+  color: var(--color-background);
+  top: 5px;
+  bottom: 5px;
+  inset-inline-start: 5px;
+  inset-inline-end: 21px;
+  transition:
+    inset-inline-start var(--spring-press),
+    inset-inline-end var(--spring-move),
+    top var(--spring-pop),
+    bottom var(--spring-pop),
+    background-color 160ms;
+
+  &[data-pending] {
+    top: 2px;
+    bottom: 2px;
+    inset-inline-start: 2px;
+    inset-inline-end: 18px;
+  }
+
+  &[data-checked] {
+    top: 2px;
+    bottom: 2px;
+    inset-inline-start: 18px;
+    inset-inline-end: 2px;
+    background-color: var(--color-primary-foreground);
+    color: var(--color-primary);
+    transition:
+      inset-inline-start var(--spring-move),
+      inset-inline-end var(--spring-press),
+      top var(--spring-loose),
+      bottom var(--spring-loose),
+      background-color 160ms;
+  }
+
+  :is([data-slot='switch']:active, label:active [data-slot='switch'], [data-slot='field']:has(> label:active) [data-slot='switch']):not([data-disabled], [data-readonly])
+    > & {
+    inset-inline-end: 15px;
+  }
+
+  :is([data-slot='switch']:active, label:active [data-slot='switch'], [data-slot='field']:has(> label:active) [data-slot='switch']):not([data-disabled], [data-readonly])
+    > &[data-checked] {
+    inset-inline-start: 12px;
+    inset-inline-end: 2px;
+  }
+
+  [data-size='sm'] > & {
+    top: 4px;
+    bottom: 4px;
+    inset-inline-start: 4px;
+    inset-inline-end: 16px;
+  }
+
+  [data-size='sm'] > &[data-pending] {
+    top: 2px;
+    bottom: 2px;
+    inset-inline-start: 2px;
+    inset-inline-end: 14px;
+  }
+
+  [data-size='sm'] > &[data-checked] {
+    top: 2px;
+    bottom: 2px;
+    inset-inline-start: 14px;
+    inset-inline-end: 2px;
+  }
+
+  :is([data-size='sm']:active, label:active [data-size='sm'], [data-slot='field']:has(> label:active) [data-size='sm']):not([data-disabled], [data-readonly])
+    > & {
+    inset-inline-end: 11px;
+  }
+
+  :is([data-size='sm']:active, label:active [data-size='sm'], [data-slot='field']:has(> label:active) [data-size='sm']):not([data-disabled], [data-readonly])
+    > &[data-checked] {
+    inset-inline-start: 9px;
+    inset-inline-end: 2px;
+  }
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+    color: Canvas;
+
+    &[data-checked] {
+      background-color: HighlightText;
+      color: Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: background-color 160ms !important;
+  }
+}

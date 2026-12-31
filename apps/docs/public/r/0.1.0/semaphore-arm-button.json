@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "semaphore-arm-button",
+  "type": "registry:component",
+  "title": "Semaphore arm button",
+  "description": "A railway signal on the button stands at stop while the form is missing something, and drops to clear when it is complete.",
+  "categories": [
+    "pieces",
+    "buttons"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/semaphore-arm-button.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/semaphore-arm-button.tsx",
+      "content": "import type { ComponentProps, ReactNode } from 'react';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-semaphore-arm-button{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:272px;min-height:72px;padding-block:0;padding-inline:24px 116px;border:1px solid transparent;border-radius:14px;background:var(--sp-ink);color:var(--sp-paper);font-size:17px;font-weight:650;transition:background-color 150ms 150ms,color 150ms 150ms,scale var(--sp-press)}\n.sp-semaphore-arm-button:active{scale:.98}\n.sp-semaphore-arm-button svg{position:absolute;inset-inline-end:8px;top:-14px;overflow:visible}\n[dir=rtl] .sp-semaphore-arm-button svg{scale:-1 1}\n.sp-semaphore-arm-button-mast{fill:currentColor}\n.sp-semaphore-arm-button-blade{fill:var(--sp-bad)}\n.sp-semaphore-arm-button-band{fill:#fff}\n.sp-semaphore-arm-button-spectacle{fill:currentColor}\n.sp-semaphore-arm-button-lens{fill:var(--sp-bad);stroke:currentColor;stroke-width:2}\n.sp-semaphore-arm-button-go{fill:var(--sp-good)}\n.sp-semaphore-arm-button-glow{fill:#fff;opacity:.55}\n.sp-semaphore-arm-button-arm{transform-origin:30px 36px;rotate:38deg;transition:rotate 900ms linear(0,.05 8%,.2 17%,.46 25%,.8 33%,1 38%,.87 46%,.84 50%,.88 55%,1 64%,.95 71%,.945 74%,1 82%,.985 89%,1)}\nform:invalid .sp-semaphore-arm-button{background:var(--sp-soft);color:var(--sp-ink);transition-delay:0s}\nform:invalid .sp-semaphore-arm-button-arm{rotate:0deg;transition:rotate var(--sp-pop)}\n@media (prefers-reduced-motion:reduce){.sp-semaphore-arm-button,.sp-semaphore-arm-button-arm,form:invalid .sp-semaphore-arm-button-arm{transition:none}}\n@media (forced-colors:active){.sp-semaphore-arm-button{border-color:ButtonText}.sp-semaphore-arm-button-blade{fill:CanvasText}.sp-semaphore-arm-button-band{fill:Canvas}}\n`;\n\nexport interface SemaphoreArmButtonProps extends ComponentProps<'button'> {\n  /** What the button does, in a word or two. */\n  children: ReactNode;\n}\n\n/**\n * A submit button with a railway signal. While its form is missing something the\n * arm stands at stop, and when the form is complete it drops to clear. CSS only:\n * put it in any form with required fields. Pressing it early lets the browser say\n * what is missing.\n */\nexport function SemaphoreArmButton({ children, className, type = 'submit', ...props }: SemaphoreArmButtonProps) {\n  return (\n    <>\n      <Style name=\"semaphore-arm-button\">{css}</Style>\n      <button {...props} type={type} className={classes('sp sp-semaphore-arm-button', className)}>\n        {children}\n        <svg width=\"104\" height=\"88\" viewBox=\"0 0 104 88\" aria-hidden=\"true\">\n          <path className=\"sp-semaphore-arm-button-mast\" d=\"M27 36h6v39h6v4H21v-4h6Z\" />\n          <circle className=\"sp-semaphore-arm-button-mast\" cx=\"30\" cy=\"22\" r=\"4\" />\n          <path className=\"sp-semaphore-arm-button-mast\" d=\"M28.500 24h3v12h-3Z\" />\n          <g className=\"sp-semaphore-arm-button-arm\">\n            {/* Two glasses on the short end. The green one comes round to the lamp as the arm drops. */}\n            <path className=\"sp-semaphore-arm-button-spectacle\" d=\"M30 30 12 29Q4 31 5 39L11 52Q17 56 23 52L30 42Z\" />\n            <circle className=\"sp-semaphore-arm-button-lens\" cx=\"13\" cy=\"36\" r=\"6\" />\n            <circle className=\"sp-semaphore-arm-button-lens sp-semaphore-arm-button-go\" cx=\"18\" cy=\"48\" r=\"6\" />\n            <path className=\"sp-semaphore-arm-button-blade\" d=\"M27 30h67v12H27Z\" />\n            <path className=\"sp-semaphore-arm-button-band\" d=\"M76 30h8v12h-8Z\" />\n          </g>\n          <circle className=\"sp-semaphore-arm-button-glow\" cx=\"13\" cy=\"36\" r=\"2.500\" />\n          <circle className=\"sp-semaphore-arm-button-mast\" cx=\"30\" cy=\"36\" r=\"4.500\" />\n        </svg>\n      </button>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

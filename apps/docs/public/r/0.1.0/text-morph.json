@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-morph",
+  "type": "registry:ui",
+  "title": "Text morph",
+  "description": "Turns one short label into another by moving the letters they share.",
+  "categories": [
+    "motion"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [],
+  "registryDependencies": [
+    "@snitt/core",
+    "@snitt/lib-motion"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/text-morph.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt text-morph 0.1.0 1890cd6e03. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { Component, createRef, type ComponentProps, type ReactNode } from 'react';\nimport { glideFrom, motion } from '@/registry/snitt/lib/motion';\nimport { cn } from '@/registry/snitt/lib/utils';\n\nexport interface TextMorphProps extends Omit<ComponentProps<'span'>, 'children' | 'ref'> {\n  /** The text. Letters it shares with the previous one move to their new place. */\n  children: string;\n}\n\ninterface Letter {\n  key: string;\n  text: string;\n}\n\n/** Arabic, Hebrew vowels, Indic and Southeast Asian scripts: their letters join, so they cannot move alone. */\nconst JOINED_SCRIPT = /[\\u0590-\\u08FF\\u0900-\\u0DFF\\u0E00-\\u0FFF\\u1000-\\u109F\\u1780-\\u17FF]/;\nconst LONGEST = 32;\n\n/** The same letter keeps its key, so “Save” and “Saved” share four elements. */\nfunction toLetters(text: string): Letter[] {\n  if (text.length > LONGEST || JOINED_SCRIPT.test(text)) return [{ key: text, text }];\n  const seen = new Map<string, number>();\n  const segments = new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text);\n  return Array.from(segments, ({ segment }) => {\n    const count = seen.get(segment) ?? 0;\n    seen.set(segment, count + 1);\n    return { key: `${segment}${count}`, text: segment };\n  });\n}\n\ninterface Snapshot {\n  width: number;\n  letters: Map<string, { left: number; ghost: HTMLElement }>;\n}\n\n/**\n * Turns one short text into another: shared letters slide over, the rest fade.\n * For labels that change with a state, such as “Save” to “Saved”.\n */\nclass TextMorph extends Component<TextMorphProps> {\n  private readonly box = createRef<HTMLSpanElement>();\n  private widening?: Animation;\n\n  private letterElements(): HTMLElement[] {\n    return [...(this.box.current?.querySelectorAll<HTMLElement>('[data-letter]:not([data-ghost])') ?? [])];\n  }\n\n  override getSnapshotBeforeUpdate(previous: TextMorphProps): Snapshot | null {\n    const { current: box } = this.box;\n    if (previous.children === this.props.children || !box) return null;\n    return {\n      width: box.offsetWidth,\n      letters: new Map(\n        this.letterElements().map((letter) => [\n          letter.dataset.letter ?? '',\n          { left: letter.offsetLeft, ghost: letter.cloneNode(true) as HTMLElement },\n        ]),\n      ),\n    };\n  }\n\n  override componentDidUpdate(_props: TextMorphProps, _state: unknown, before: Snapshot | null): void {\n    const { current: box } = this.box;\n    if (!before || !box) return;\n    // Letters are measured in the box the new text needs, not one still on its way there.\n    this.widening?.cancel();\n\n    for (const letter of this.letterElements()) {\n      const key = letter.dataset.letter ?? '';\n      const old = before.letters.get(key);\n      before.letters.delete(key);\n      if (old) glideFrom(letter, { x: old.left - letter.offsetLeft });\n      else {\n        motion(letter, { opacity: [0, 1], filter: ['blur(2px)', 'blur(0px)'] }, { duration: 200 });\n        motion(letter, { translate: ['0 0.3em', '0 0'] }, { spring: 'pop' });\n      }\n    }\n    for (const { left, ghost } of before.letters.values()) {\n      ghost.setAttribute('data-ghost', '');\n      ghost.style.position = 'absolute';\n      ghost.style.left = `${left}px`;\n      ghost.style.top = '0';\n      box.append(ghost);\n      const finish = (): void => ghost.remove();\n      const animation = motion(ghost, { opacity: [1, 0], filter: ['blur(0px)', 'blur(2px)'] }, { duration: 110, fill: 'forwards' });\n      if (animation) animation.finished.then(finish, finish);\n      else finish();\n    }\n    const width = box.offsetWidth;\n    if (width !== before.width) this.widening = motion(box, { width: [`${before.width}px`, `${width}px`] }, { spring: 'move' });\n  }\n\n  override render(): ReactNode {\n    const { children, className, ...props } = this.props;\n    return (\n      <span data-slot=\"text-morph\" className={cn('inline-block', className)} {...props}>\n        <span className=\"sr-only\">{children}</span>\n        <span ref={this.box} aria-hidden=\"true\" dir=\"auto\" className=\"relative inline-block whitespace-pre text-start\">\n          {toLetters(children).map(({ key, text }) => (\n            <span key={key} data-letter={key} className=\"inline-block whitespace-pre\">\n              {text}\n            </span>\n          ))}\n        </span>\n      </span>\n    );\n  }\n}\n\nexport { TextMorph };\n"
+    }
+  ]
+}

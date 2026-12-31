@@ -1,0 +1,153 @@
+/*
+ * The card peels away from its link: the leading edge runs at a slant, the way a
+ * sheet comes off a stack, and lies flat when it arrives. The text underneath
+ * stands still.
+ */
+@utility snitt-peel {
+  --lead: 0%;
+  --trail: 32%;
+  clip-path: polygon(-20% -30%, 120% -30%, 120% 130%, -20% 130%);
+  transition:
+    clip-path var(--spring-settle),
+    translate var(--spring-settle),
+    opacity 80ms linear,
+    width var(--spring-move),
+    height var(--spring-move);
+
+  &:dir(rtl) {
+    --lead: 32%;
+    --trail: 0%;
+  }
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    clip-path: polygon(-20% -30%, 120% -30%, 120% var(--lead), -20% var(--trail));
+    translate: 0 -0.375rem;
+  }
+
+  &[data-side='top'] {
+    &[data-starting-style],
+    &[data-ending-style] {
+      clip-path: polygon(-20% calc(100% - var(--trail)), 120% calc(100% - var(--lead)), 120% 130%, -20% 130%);
+      translate: 0 0.375rem;
+    }
+  }
+
+  &[data-side='inline-end'],
+  &[data-side='right'],
+  &[data-side='inline-start'],
+  &[data-side='left'] {
+    &[data-starting-style],
+    &[data-ending-style] {
+      clip-path: polygon(-20% -30%, 0% -30%, 32% 130%, -20% 130%);
+      translate: -0.375rem 0;
+    }
+  }
+
+  &[data-side='inline-start'],
+  &[data-side='left'],
+  &[data-side='inline-end']:dir(rtl) {
+    &[data-starting-style],
+    &[data-ending-style] {
+      clip-path: polygon(100% -30%, 120% -30%, 120% 130%, 68% 130%);
+      translate: 0.375rem 0;
+    }
+  }
+
+  /* Right to left, the start of a line is on the right of its link. */
+  &[data-side='inline-start']:dir(rtl) {
+    &[data-starting-style],
+    &[data-ending-style] {
+      clip-path: polygon(-20% -30%, 0% -30%, 32% 130%, -20% 130%);
+      translate: -0.375rem 0;
+    }
+  }
+
+  &[data-side][data-ending-style] {
+    transition:
+      clip-path 180ms var(--ease-snap),
+      translate 180ms var(--ease-snap),
+      opacity 120ms ease 50ms;
+  }
+
+  &[data-instant='dismiss'],
+  &[data-instant='focus'] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &[data-side][data-starting-style],
+    &[data-side][data-ending-style] {
+      clip-path: none;
+      translate: none;
+      transition: opacity 120ms ease;
+    }
+  }
+}
+
+/* Between two links that share one card. */
+@utility snitt-hover-card-mover {
+  height: var(--positioner-height);
+  width: var(--positioner-width);
+  max-width: var(--available-width);
+  transition:
+    top var(--spring-move),
+    bottom var(--spring-move),
+    left var(--spring-move),
+    right var(--spring-move),
+    transform var(--spring-move);
+
+  &[data-instant] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility snitt-hover-card-viewport {
+  position: relative;
+  overflow: clip;
+  border-radius: inherit;
+
+  /* What leaves is gone before what arrives is readable, so two texts never
+   * lie on top of each other. */
+  & [data-current] {
+    transition:
+      translate var(--spring-move),
+      opacity 160ms ease-out 70ms;
+  }
+
+  & [data-previous] {
+    width: var(--popup-width);
+    transition:
+      translate var(--spring-move),
+      opacity 70ms linear;
+  }
+
+  & [data-starting-style],
+  & [data-ending-style] {
+    opacity: 0;
+  }
+
+  &[data-activation-direction~='right'] [data-current][data-starting-style],
+  &[data-activation-direction~='left'] [data-previous][data-ending-style] {
+    translate: 2rem 0;
+  }
+
+  &[data-activation-direction~='left'] [data-current][data-starting-style],
+  &[data-activation-direction~='right'] [data-previous][data-ending-style] {
+    translate: -2rem 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & [data-current],
+    & [data-previous] {
+      translate: none !important;
+      transition: opacity 120ms ease !important;
+    }
+  }
+}

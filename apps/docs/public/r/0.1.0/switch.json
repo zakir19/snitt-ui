@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "A setting that is on or off and applies as soon as you flip it.",
+  "categories": [
+    "forms"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@snitt/core",
+    "@snitt/lib-announce",
+    "@snitt/lib-refs",
+    "@snitt/locale-provider",
+    "@snitt/spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/switch.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt switch 0.1.0 3259c43304. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { Switch as SwitchPrimitive } from '@base-ui/react/switch';\nimport { useCallback, useEffect, useMemo, useRef, useState } from 'react';\nimport { announce, prepareAnnouncer } from '@/registry/snitt/lib/announce';\nimport { mergeRefs } from '@/registry/snitt/lib/refs';\nimport { cn } from '@/registry/snitt/lib/utils';\nimport { useLabels } from '@/registry/snitt/ui/locale-provider';\nimport { Spinner } from '@/registry/snitt/ui/spinner';\n\nexport type SwitchSize = 'sm' | 'default';\n\nconst defaultLabels = { saving: 'Saving' };\n\nexport interface SwitchProps extends Omit<SwitchPrimitive.Root.Props, 'className' | 'children'> {\n  /**\n   * `sm` for dense lists and tables.\n   * @default 'default'\n   */\n  size?: SwitchSize;\n  /**\n   * Set it while the change is being saved. The switch shows a spinner, ignores\n   * presses and keeps focus. Keep `checked` at the new value, and set it back if\n   * saving fails.\n   * @default false\n   */\n  pending?: boolean;\n  className?: string;\n}\n\n/** A setting that is on or off and applies at once. */\nfunction Switch({\n  size = 'default',\n  pending = false,\n  readOnly = false,\n  className,\n  checked,\n  defaultChecked,\n  onCheckedChange,\n  ref,\n  ...props\n}: SwitchProps) {\n  const labels = useLabels('switch', defaultLabels);\n  const [own, setOwn] = useState(defaultChecked ?? false);\n  const initial = useRef(own);\n  // A form reset puts the hidden inputs back, so what is shown has to go with them.\n  const watchForm = useCallback((node: HTMLElement | null) => {\n    const form = node?.closest('form');\n    if (!form) return;\n    const restore = (event: Event): void => {\n      if (!event.defaultPrevented) setOwn(initial.current);\n    };\n    form.addEventListener('reset', restore);\n    return () => form.removeEventListener('reset', restore);\n  }, []);\n  const refs = useMemo(() => mergeRefs<HTMLElement>(watchForm, ref), [watchForm, ref]);\n\n  useEffect(() => {\n    prepareAnnouncer();\n  }, []);\n  // Only a change is news. A row that is drawn already saving says nothing.\n  const wasPending = useRef(pending);\n  useEffect(() => {\n    if (pending && !wasPending.current) announce(labels.saving);\n    wasPending.current = pending;\n  }, [pending, labels.saving]);\n\n  return (\n    <SwitchPrimitive.Root\n      ref={refs}\n      checked={checked ?? own}\n      onCheckedChange={(next, details) => {\n        onCheckedChange?.(next, details);\n        if (!details.isCanceled) setOwn(next);\n      }}\n      data-slot=\"switch\"\n      data-size={size}\n      data-pending={pending ? '' : undefined}\n      aria-busy={pending || undefined}\n      readOnly={readOnly || pending}\n      className={cn(\n        'sn-focus sn-target relative inline-block shrink-0 cursor-pointer rounded-full border border-input bg-card align-middle select-none',\n        size === 'sm' ? 'h-5 w-8' : 'h-6 w-10',\n        '[transition:background-color_160ms,border-color_160ms] group-data-[orientation=inline]/field:mt-0!',\n        'data-checked:border-primary data-checked:bg-primary',\n        'data-invalid:border-destructive-edge',\n        'data-readonly:cursor-default data-pending:cursor-progress data-disabled:cursor-not-allowed data-disabled:opacity-50',\n        'forced-colors:forced-color-adjust-none forced-colors:border-[CanvasText] forced-colors:data-checked:border-[Highlight] forced-colors:data-checked:bg-[Highlight]',\n        className,\n      )}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb data-slot=\"switch-thumb\" data-pending={pending ? '' : undefined} className=\"snitt-thumb\">\n        {pending ? (\n          <Spinner label=\"\" className={cn('starting:opacity-0', size === 'sm' ? 'size-2.5' : 'size-3')} />\n        ) : null}\n      </SwitchPrimitive.Thumb>\n    </SwitchPrimitive.Root>\n  );\n}\n\nexport { Switch };\n"
+    }
+  ]
+}

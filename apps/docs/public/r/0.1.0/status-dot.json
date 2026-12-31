@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-dot",
+  "type": "registry:ui",
+  "title": "Status dot",
+  "description": "Online, away, busy or offline, told apart by shape and colour.",
+  "categories": [
+    "feedback"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [],
+  "registryDependencies": [
+    "@snitt/core",
+    "@snitt/lib-motion",
+    "@snitt/locale-provider"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/status-dot.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt status-dot 0.1.0 1c63bb9980. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { useEffect, useId, useRef, type ComponentProps } from 'react';\nimport { motion } from '@/registry/snitt/lib/motion';\nimport { cn } from '@/registry/snitt/lib/utils';\nimport { useLabels } from '@/registry/snitt/ui/locale-provider';\n\nexport type Status = 'online' | 'away' | 'busy' | 'offline';\n\nconst defaultLabels: Record<Status, string> = { online: 'Online', away: 'Away', busy: 'Busy', offline: 'Offline' };\n\nconst COLORS: Record<Status, string> = {\n  online: 'text-success-edge',\n  away: 'text-warning-edge',\n  busy: 'text-destructive-edge',\n  offline: 'text-muted-foreground',\n};\n\n/** A piece cut out of the dot, there or not. It grows in and out, so one shape turns into the next. */\nconst cut = 'origin-center [transform-box:fill-box] [transition:scale_var(--spring-pop)] motion-reduce:transition-none';\nconst size = (on: boolean) => (on ? '[scale:1]' : '[scale:0]');\n\nexport interface StatusDotProps extends Omit<ComponentProps<'span'>, 'children'> {\n  /** Each has its own shape as well as its own colour. */\n  status: Status;\n  /**\n   * Read by screen readers. Defaults to the name of the status. Pass an empty\n   * string when the text beside the dot already says it.\n   */\n  label?: string;\n}\n\n/** Whether someone or something is there: online, away, busy or offline. */\nfunction StatusDot({ status, label, className, ...props }: StatusDotProps) {\n  const labels = useLabels('status-dot', defaultLabels);\n  const name = label ?? labels[status];\n  const mask = useId();\n  const ripple = useRef<HTMLSpanElement>(null);\n  const was = useRef(status);\n\n  useEffect(() => {\n    if (was.current === status) return;\n    was.current = status;\n    // One ripple says \"this changed\", then it is still again.\n    if (ripple.current) motion(ripple.current, { scale: ['1', '2.4'], opacity: [0.7, 0] }, { duration: 600 });\n  }, [status]);\n\n  return (\n    <span\n      role={name ? 'img' : undefined}\n      aria-label={name || undefined}\n      aria-hidden={name ? undefined : true}\n      data-slot=\"status-dot\"\n      data-status={status}\n      className={cn('relative inline-block size-2.5 shrink-0 transition-colors duration-150', COLORS[status], className)}\n      {...props}\n    >\n      <span ref={ripple} aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 rounded-full border-2 border-current opacity-0\" />\n      <svg viewBox=\"0 0 12 12\" aria-hidden=\"true\" className=\"block size-full forced-colors:text-[CanvasText]\">\n        <mask id={mask} maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"12\" height=\"12\">\n          <rect width=\"12\" height=\"12\" fill=\"white\" />\n          <circle cx=\"3\" cy=\"3.4\" r=\"4\" fill=\"black\" className={cn(cut, size(status === 'away'))} />\n          <rect x=\"2\" y=\"4.75\" width=\"8\" height=\"2.5\" rx=\"1\" fill=\"black\" className={cn(cut, size(status === 'busy'))} />\n          <circle cx=\"6\" cy=\"6\" r=\"3\" fill=\"black\" className={cn(cut, size(status === 'offline'))} />\n        </mask>\n        <circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"currentColor\" mask={`url(#${mask})`} />\n      </svg>\n    </span>\n  );\n}\n\nexport { StatusDot };\n"
+    }
+  ]
+}

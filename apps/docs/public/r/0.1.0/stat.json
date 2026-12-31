@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat",
+  "type": "registry:ui",
+  "title": "Stat",
+  "description": "A figure with its name and how it has changed.",
+  "categories": [
+    "data"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "status": "stable"
+  },
+  "dependencies": [
+    "lucide-react@^1.90.0"
+  ],
+  "registryDependencies": [
+    "@snitt/core",
+    "@snitt/lib-intl",
+    "@snitt/lib-motion",
+    "@snitt/locale-provider",
+    "@snitt/number-ticker"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/ui/stat.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n// snitt stat 0.1.0 026a77aa75. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { ArrowUpIcon, MinusIcon } from 'lucide-react';\nimport { useLayoutEffect, useRef, type ComponentProps } from 'react';\nimport { numberFormat } from '@/registry/snitt/lib/intl';\nimport { motion } from '@/registry/snitt/lib/motion';\nimport { cn } from '@/registry/snitt/lib/utils';\nimport { useLabels, useLocale } from '@/registry/snitt/ui/locale-provider';\nimport { NumberTicker } from '@/registry/snitt/ui/number-ticker';\n\nconst defaultLabels = { up: 'Up {amount}', down: 'Down {amount}', same: 'No change' };\n\n/** One figure with its name, and how it has changed. */\nfunction Stat({ className, ...props }: ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"stat\"\n      className={cn(\n        'flex min-w-0 flex-col gap-1 rounded-xl border border-transparent bg-card px-5 py-4 text-card-foreground in-data-[slot=stat-group]:rounded-cut',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\n/** What is counted. */\nfunction StatLabel({ className, ...props }: ComponentProps<'div'>) {\n  return <div data-slot=\"stat-label\" className={cn('text-sm text-muted-foreground', className)} {...props} />;\n}\n\nexport interface StatValueProps extends ComponentProps<'div'> {\n  /** The figure. When it changes, its digits roll. Leave it out to write your own children. */\n  value?: number;\n  /** How to write the figure, for example `{ style: 'currency', currency: 'SEK' }`. */\n  format?: Intl.NumberFormatOptions;\n}\n\n/** Large figures look torn apart when every digit gets the same room, so they keep their own widths. */\nconst figures = 'proportional-nums';\n\n/** The figure itself, large. */\nfunction StatValue({ value, format, className, children, ...props }: StatValueProps) {\n  return (\n    <div data-slot=\"stat-value\" className={cn('text-3xl leading-tight font-semibold tracking-tight wrap-anywhere', className)} {...props}>\n      {value === undefined ? children : <NumberTicker value={value} format={format} className={figures} />}\n    </div>\n  );\n}\n\nexport interface StatDeltaProps extends ComponentProps<'div'> {\n  /** The change. As a share it is `0.12` for 12 percent. */\n  value: number;\n  /**\n   * How to write the change.\n   * @default { style: 'percent', maximumFractionDigits: 1 }\n   */\n  format?: Intl.NumberFormatOptions;\n  /**\n   * Which direction is good news. Sales going up is good, returns going up is\n   * not. `neither` leaves it uncoloured.\n   * @default 'up'\n   */\n  good?: 'up' | 'down' | 'neither';\n  /** Your translations of “Up {amount}”, “Down {amount}” and “No change”. */\n  labels?: Partial<typeof defaultLabels>;\n}\n\nconst percent: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 1 };\n\n/** Which way the figure went, in an arrow and in words. Children say compared with what. */\nfunction StatDelta({ value, format = percent, good = 'up', labels, className, children, ...props }: StatDeltaProps) {\n  const text = useLabels('stat', defaultLabels, labels);\n  // A change too small to show is no change: “Up 0%” says nothing.\n  const written = numberFormat(useLocale(), format);\n  const still = written.format(Math.abs(value)) === written.format(0);\n  const direction = !still && value > 0 ? 'up' : !still && value < 0 ? 'down' : 'same';\n  const tone = direction === 'same' || good === 'neither' ? 'text-muted-foreground' : direction === good ? 'text-success-ink' : 'text-destructive-ink';\n\n  const change = useRef<HTMLSpanElement>(null);\n  const previous = useRef(value);\n  useLayoutEffect(() => {\n    const before = previous.current;\n    previous.current = value;\n    if (before === value || !change.current) return;\n    // It comes from the side it went to: from below when it rose.\n    motion(change.current, { translate: [`0px ${value > before ? 8 : -8}px`, '0px 0px'] }, { spring: 'pop' });\n  }, [value]);\n\n  const [before, after] = text[direction].split('{amount}');\n\n  return (\n    <div data-slot=\"stat-delta\" data-direction={direction} className={cn('flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground', className)} {...props}>\n      <span ref={change} className={cn('inline-flex items-center gap-1 font-medium', tone)}>\n        {direction === 'same' ? (\n          <MinusIcon aria-hidden=\"true\" className=\"size-4\" />\n        ) : (\n          // One arrow that swings round, so a change of direction is seen to happen.\n          <ArrowUpIcon\n            aria-hidden=\"true\"\n            className={cn('size-4 [transition:rotate_var(--spring-loose)] motion-reduce:transition-none', direction === 'down' && 'rotate-180')}\n          />\n        )}\n        <span className=\"inline-flex items-center whitespace-pre\">\n          {before}\n          {direction === 'same' ? null : <NumberTicker value={Math.abs(value)} format={format} className={figures} />}\n          {after}\n        </span>\n      </span>\n      {children ? <span>{children}</span> : null}\n    </div>\n  );\n}\n\n/** Several figures cut from one block. */\nfunction StatGroup({ className, ...props }: ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"stat-group\"\n      className={cn('flex w-full flex-wrap gap-(--cut,2px) overflow-clip rounded-xl *:grow *:basis-48', className)}\n      {...props}\n    />\n  );\n}\n\nexport { Stat, StatDelta, StatGroup, StatLabel, StatValue };\n"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+/* A slow, flat breath. It means "on its way", which is the one thing allowed to loop. */
+@keyframes snitt-skeleton {
+  50% {
+    opacity: 0.55;
+  }
+}

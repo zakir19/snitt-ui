@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pieces-hold",
+  "type": "registry:component",
+  "title": "Pieces kit: hold",
+  "description": "Pixels from the left and top edge of the element. The middle for a key.",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/kit/hold.ts",
+      "type": "registry:component",
+      "target": "components/pieces/kit/hold.ts",
+      "content": "'use client';\n\nimport { useRef, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react';\n\nexport interface HoldPoint {\n  /** Pixels from the left and top edge of the element. The middle for a key. */\n  x: number;\n  y: number;\n}\n\nexport interface HoldHandlers {\n  onPointerDown: (event: PointerEvent<HTMLElement>) => void;\n  onPointerUp: () => void;\n  onPointerLeave: () => void;\n  onPointerCancel: () => void;\n  onKeyDown: (event: KeyboardEvent<HTMLElement>) => void;\n  onKeyUp: (event: KeyboardEvent<HTMLElement>) => void;\n  onBlur: (event: FocusEvent<HTMLElement>) => void;\n}\n\n/**\n * Tells when something is held down, by pointer, finger, Enter or Space. Spread\n * what it returns on a button. `onEnd` always follows, also when the pointer\n * leaves or the window loses focus.\n */\nexport function useHold({ onStart, onEnd }: { onStart: (point: HoldPoint) => void; onEnd?: () => void }): HoldHandlers {\n  const held = useRef(false);\n  const end = (): void => {\n    if (!held.current) return;\n    held.current = false;\n    onEnd?.();\n  };\n  const isKey = (key: string): boolean => key === 'Enter' || key === ' ';\n  return {\n    onPointerDown: ({ currentTarget, clientX, clientY, button }) => {\n      if (button !== 0) return;\n      const box = currentTarget.getBoundingClientRect();\n      held.current = true;\n      onStart({ x: ((clientX - box.left) / (box.width || 1)) * currentTarget.offsetWidth, y: ((clientY - box.top) / (box.height || 1)) * currentTarget.offsetHeight });\n    },\n    onPointerUp: end,\n    onPointerLeave: end,\n    onPointerCancel: end,\n    onKeyDown: ({ key, repeat, currentTarget }) => {\n      if (!isKey(key) || repeat || held.current) return;\n      held.current = true;\n      onStart({ x: currentTarget.offsetWidth / 2, y: currentTarget.offsetHeight / 2 });\n    },\n    onKeyUp: ({ key }) => {\n      if (isKey(key)) end();\n    },\n    onBlur: end,\n  };\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

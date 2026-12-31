@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "register-nudge",
+  "type": "registry:component",
+  "title": "Register nudge",
+  "description": "The picture is printed one ink plate at a time, each slightly off, and the plates then nudge into register until the corner crosses meet.",
+  "categories": [
+    "pieces",
+    "images"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-style",
+    "@snitt/pieces-split"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/register-nudge.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/register-nudge.tsx",
+      "content": "import { useId, type ComponentProps, type ReactNode } from 'react';\nimport { Style, classes } from '@/components/pieces/kit/style';\nimport { vars } from '@/components/pieces/kit/split';\n\nconst PLATES = [\n  { ink: '#00ffff', x: -11, y: 7 },\n  { ink: '#ff00ff', x: 11, y: -6 },\n  { ink: '#ffff00', x: 6, y: 11 },\n] as const;\n\n/** Keeps one channel of the picture and turns the other two white, so the three plates multiplied give the picture back. */\nconst only = (channel: number): string =>\n  [0, 1, 2, 3].flatMap((row) => [0, 1, 2, 3, 4].map((column) => Number(row < 3 && row !== channel ? column === 4 : row === column))).join(' ');\n\nconst css = `\n.sp-register-nudge{position:relative;isolation:isolate;width:min(100%,340px);aspect-ratio:4/5;margin:0;overflow:clip;border-radius:6px;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25)}\n.sp-register-nudge-plate{position:absolute;inset:0;mix-blend-mode:multiply;animation:sp-register-nudge-home 2400ms 1900ms steps(1) both}\n.sp-register-nudge-print{position:absolute;inset:36px;animation:sp-register-nudge-roll 460ms calc(var(--i)*520ms) var(--sp-both) both}\n.sp-register-nudge-print>*{width:100%;height:100%}\n.sp-register-nudge-cross{position:absolute;width:20px;height:20px;margin:12px;animation:sp-register-nudge-mark 1ms calc(var(--i)*520ms) both}\n.sp-register-nudge-cross:nth-of-type(1){left:0;top:0}\n.sp-register-nudge-cross:nth-of-type(2){right:0;top:0}\n.sp-register-nudge-cross:nth-of-type(3){left:0;bottom:0}\n.sp-register-nudge-cross:nth-of-type(4){right:0;bottom:0}\n.sp-register-nudge-bar{position:absolute;bottom:11px;left:50%;display:flex;translate:-50% 0}\n.sp-register-nudge-bar i{width:16px;height:12px;animation:sp-register-nudge-mark 1ms calc(var(--i)*520ms) both}\n@keyframes sp-register-nudge-roll{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}\n@keyframes sp-register-nudge-mark{from{opacity:0}}\n@keyframes sp-register-nudge-home{0%{translate:var(--x) var(--y)}18%{translate:calc(var(--x)*.6) calc(var(--y)*.6)}36%{translate:calc(var(--x)*.33) calc(var(--y)*.33)}54%{translate:calc(var(--x)*.15) calc(var(--y)*.15)}72%{translate:calc(var(--x)*.05) calc(var(--y)*.05)}90%,100%{translate:0 0}}\n@media (prefers-reduced-motion:reduce){.sp-register-nudge-plate,.sp-register-nudge-print,.sp-register-nudge-cross,.sp-register-nudge-bar i{animation:none}}\n@media (forced-colors:active){.sp-register-nudge{forced-color-adjust:none}}\n`;\n\nexport interface RegisterNudgeProps extends ComponentProps<'figure'> {\n  /** The picture to print. It should fill a box four wide and five high. */\n  children: ReactNode;\n  /** What the picture shows, for screen readers. */\n  label: string;\n}\n\n/** A picture that arrives as a colour print: one ink plate at a time, each a little off, then nudged until the crosses meet. */\nexport function RegisterNudge({ children, label, className, ...props }: RegisterNudgeProps) {\n  const id = useId().replaceAll(':', '');\n  return (\n    <>\n      <Style name=\"register-nudge\">{css}</Style>\n      <figure role=\"img\" aria-label={label} {...props} className={classes('sp sp-register-nudge', className)} dir=\"ltr\">\n        {PLATES.map((plate, index) => (\n          <div key={plate.ink} className=\"sp-register-nudge-plate\" style={vars({ '--x': `${plate.x}px`, '--y': `${plate.y}px`, '--i': index })} aria-hidden=\"true\" inert>\n            <div className=\"sp-register-nudge-print\" style={{ filter: `url(#${id}-${index})` }}>\n              {children}\n            </div>\n            {[0, 1, 2, 3].map((corner) => (\n              <svg key={corner} className=\"sp-register-nudge-cross\" viewBox=\"0 0 22 22\">\n                <path fill=\"none\" stroke={plate.ink} strokeWidth=\"1.5\" d=\"M11 0v22M0 11h22M5 11a6 6 0 1 0 12 0 6 6 0 1 0-12 0\" />\n              </svg>\n            ))}\n            <span className=\"sp-register-nudge-bar\">\n              {PLATES.map((other, at) => (\n                <i key={other.ink} style={{ background: at === index ? plate.ink : undefined }} />\n              ))}\n            </span>\n          </div>\n        ))}\n        <svg width=\"0\" height=\"0\" aria-hidden=\"true\" style={{ position: 'absolute' }}>\n          {PLATES.map((plate, channel) => (\n            <filter key={plate.ink} id={`${id}-${channel}`} colorInterpolationFilters=\"sRGB\">\n              <feColorMatrix values={only(channel)} />\n            </filter>\n          ))}\n        </svg>\n      </figure>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

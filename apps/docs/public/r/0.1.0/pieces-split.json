@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pieces-split",
+  "type": "registry:component",
+  "title": "Pieces kit: split",
+  "description": "Scripts whose letters join up or stack. Cutting them apart breaks the word.",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/kit/split.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/kit/split.tsx",
+      "content": "import { Fragment, type CSSProperties, type ReactNode } from 'react';\n\n/** Scripts whose letters join up or stack. Cutting them apart breaks the word. */\nconst JOINED = /[\\u0590-\\u08FF\\u0900-\\u0DFF\\u0E00-\\u0FFF\\u1000-\\u109F\\u1780-\\u17FF\\uFB1D-\\uFEFC]/;\n\nlet segmenter: Intl.Segmenter | undefined;\n\n/** Letters as people see them: an emoji or an accented letter is one. */\nexport function letters(text: string): string[] {\n  segmenter ??= new Intl.Segmenter('en', { granularity: 'grapheme' });\n  return Array.from(segmenter.segment(text), ({ segment }) => segment);\n}\n\n/** Custom properties for a `style`, such as `vars({ '--i': 2 })`. */\nexport function vars(values: Record<`--${string}`, string | number | undefined>): CSSProperties {\n  return values as CSSProperties;\n}\n\nexport interface SplitProps {\n  /** The text to cut up. */\n  children: string;\n  /** What one piece is. Scripts with joined letters are always cut by word. */\n  by?: 'letter' | 'word';\n  /** Extra class on every piece. */\n  className?: string;\n  /** Draws a piece yourself. Leave it out to get a plain span. */\n  render?: (part: { text: string; index: number; word: number }) => ReactNode;\n}\n\n/**\n * Cuts text into words and letters that can move on their own. Screen readers\n * and search engines get the whole sentence once, not a row of letters.\n *\n * Every piece has `--i`, its place in the whole text, and `--w`, the place of\n * its word. The wrapper has `--n`, the number of pieces.\n */\nexport function Split({ children, by = 'letter', className = '', render }: SplitProps) {\n  const byWord = by === 'word' || JOINED.test(children);\n  const words = children.split(/(\\s+)/).filter(Boolean);\n  let index = 0;\n  let word = -1;\n  const parts = words.map((text, at) => {\n    if (/^\\s+$/.test(text)) return <Fragment key={`space ${at}`}> </Fragment>;\n    word += 1;\n    const own = word;\n    const piece = (content: string, base: string): ReactNode => {\n      const place = index;\n      index += 1;\n      return render ? (\n        <Fragment key={place}>{render({ text: content, index: place, word: own })}</Fragment>\n      ) : (\n        <span key={place} className={`${base} ${className}`} style={vars({ '--i': place, '--w': own })}>\n          {content}\n        </span>\n      );\n    };\n    if (byWord) return piece(text, 'sp-word');\n    return (\n      <span key={`word ${at}`} className=\"sp-word\">\n        {letters(text).map((letter) => piece(letter, 'sp-letter'))}\n      </span>\n    );\n  });\n  return (\n    <>\n      <span className=\"sp-sr\">{children}</span>\n      {/* The order of the pieces follows the language of the text, not of the page around it. */}\n      <span aria-hidden=\"true\" dir=\"auto\" style={vars({ '--n': index })}>\n        {parts}\n      </span>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

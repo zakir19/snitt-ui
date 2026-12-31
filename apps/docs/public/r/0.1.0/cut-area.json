@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cut-area",
+  "type": "registry:component",
+  "title": "Cut area",
+  "description": "Point at a day and the area comes apart there, with everything before it on one side and everything after on the other.",
+  "categories": [
+    "pieces",
+    "charts"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-chart",
+    "@snitt/pieces-scale",
+    "@snitt/pieces-shape",
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/cut-area.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/cut-area.tsx",
+      "content": "'use client';\n\nimport { AxisX, AxisY, Chart, useTween, type ChartProps, type Plot } from '@/components/pieces/kit/chart';\nimport { extent, formatNumber, linear, nice } from '@/components/pieces/kit/scale';\nimport { area, line, type Point } from '@/components/pieces/kit/shape';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-cut-area-part{transition:translate var(--sp-press)}\n.sp-cut-area-fill{fill:var(--sp-1);opacity:.16;transition:opacity 160ms}\n.sp-cut-area-line{fill:none;stroke:var(--sp-1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}\n.sp-cut-area-part[data-later] :is(.sp-cut-area-fill){opacity:.07}\n.sp-cut-area-dot{fill:var(--sp-1);stroke:var(--sp-card);stroke-width:2}\n@media (prefers-reduced-motion:reduce){.sp-cut-area-part{transition:none}}\n`;\n\nexport interface CutAreaProps extends Omit<ChartProps, 'table' | 'children' | 'explore'> {\n  /** One number per step, oldest first. */\n  data: readonly { name: string; value: number }[];\n  /** What a value counts, for the table and the tooltip, such as “orders”. */\n  unit: string;\n}\n\nconst GAP = 5;\n\n/** An area you can cut. Point at a day and the surface comes apart there: what came before on one side, what came after on the other. */\nexport function CutArea({ data, unit, className, height = 260, ...props }: CutAreaProps) {\n  const values = useTween(data.map(({ value }) => value));\n  const domain = nice([0, extent(data.map(({ value }) => value))[1]], { count: 4, zero: true });\n\n  const place = (plot: Plot): Point[] => {\n    const x = linear([0, Math.max(1, data.length - 1)], [plot.left, plot.right]);\n    const y = linear(domain, [plot.bottom, plot.top]);\n    return values.map((value, index) => [x(index), y(value)]);\n  };\n\n  return (\n    <>\n      <Style name=\"cut-area\">{css}</Style>\n      <Chart\n        {...props}\n        className={classes('sp-cut-area', className)}\n        height={height}\n        margin={{ right: 16, left: 44 }}\n        table={{ columns: ['Day', unit], rows: data.map(({ name, value }) => [name, formatNumber(value)]) }}\n        explore={(plot) => ({\n          count: data.length,\n          at: (index) => place(plot)[index] ?? [0, 0],\n          text: (index) => `${data[index]?.name}: ${formatNumber(data[index]?.value ?? 0)} ${unit}`,\n          tip: (index) => (\n            <>\n              <b>{`${formatNumber(data[index]?.value ?? 0)} ${unit}`}</b>\n              {data[index]?.name}\n            </>\n          ),\n        })}\n      >\n        {(plot) => {\n          const points = place(plot);\n          const cut = plot.active ?? points.length - 1;\n          const parts = [\n            { points: points.slice(0, cut + 1), move: plot.active === null ? 0 : -GAP / 2 },\n            { points: points.slice(cut), move: plot.active === null ? 0 : GAP / 2 },\n          ];\n          const y = linear(domain, [plot.bottom, plot.top]);\n          const at = plot.active === null ? undefined : points[plot.active];\n          return (\n            <>\n              <AxisY plot={plot} base={y(0)} ticks={y.ticks(4).map((value) => ({ at: y(value), label: formatNumber(value) }))} />\n              <AxisX plot={plot} ticks={data.map(({ name }, index) => ({ at: points[index]?.[0] ?? 0, label: name }))} />\n              {parts.map((part, index) =>\n                part.points.length < 2 ? null : (\n                  <g key={index} className=\"sp-cut-area-part\" data-later={index === 1 || undefined} style={{ translate: `${part.move}px 0` }}>\n                    <path className=\"sp-cut-area-fill\" d={area(part.points, part.points.map(([x]) => [x, plot.bottom]), 'straight')} />\n                    <path className=\"sp-cut-area-line\" d={line(part.points)} />\n                  </g>\n                ),\n              )}\n              {at && <circle className=\"sp-cut-area-dot\" cx={at[0]} cy={at[1]} r={5} />}\n            </>\n          );\n        }}\n      </Chart>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

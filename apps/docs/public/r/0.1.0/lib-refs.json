@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lib-refs",
+  "type": "registry:lib",
+  "title": "refs",
+  "description": "Hands the element to one ref and says how to take it back.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/snitt/lib/refs.ts",
+      "type": "registry:lib",
+      "content": "// snitt lib-refs 0.1.0 8d3e1d071c. Keep this line: `npx @snitt/cli upgrade` reads it.\nimport type { Ref, RefCallback } from 'react';\n\n/** Hands the element to one ref and says how to take it back. */\nfunction attach<T>(ref: Ref<T> | undefined, element: T): () => void {\n  if (typeof ref === 'function') {\n    const cleanup = ref(element);\n    return typeof cleanup === 'function' ? cleanup : () => void ref(null);\n  }\n  if (!ref) return () => undefined;\n  ref.current = element;\n  return () => {\n    ref.current = null;\n  };\n}\n\n/**\n * One ref for an element that several want to have: ours, and the one the\n * person using the component passed. Each is cleared when the element goes, or\n * gets to run the clean-up it returned.\n *\n * It is a new function every time. Wrap it in `useMemo` when one of the refs\n * starts something that must not start again on every render.\n */\nexport function mergeRefs<T>(...refs: readonly (Ref<T> | undefined)[]): RefCallback<T> {\n  return (element) => {\n    if (element === null) return;\n    const cleanups = refs.map((ref) => attach(ref, element));\n    return () => {\n      for (const cleanup of cleanups) cleanup();\n    };\n  };\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

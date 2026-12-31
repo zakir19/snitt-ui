@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-in-view",
+  "type": "registry:hook",
+  "title": "use-in-view",
+  "description": "Grows or shrinks the viewport, for example `200px` to start early.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/snitt/hooks/use-in-view.ts",
+      "type": "registry:hook",
+      "content": "'use client';\n// snitt use-in-view 0.1.0 bef7418cab. Keep this line: `npx @snitt/cli upgrade` reads it.\n\nimport { useEffect, useState, type RefObject } from 'react';\n\nexport interface InViewOptions {\n  /** Grows or shrinks the viewport, for example `200px` to start early. */\n  margin?: string;\n  /** How much of the element has to be visible, 0 to 1. */\n  amount?: number;\n  /** Stays true after the first time. */\n  once?: boolean;\n}\n\n/** Whether an element is on screen. False on the server and on the first render. */\nexport function useInView(\n  ref: RefObject<Element | null>,\n  { margin = '0px', amount = 0, once = false }: InViewOptions = {},\n): boolean {\n  const [inView, setInView] = useState(false);\n\n  useEffect(() => {\n    const element = ref.current;\n    if (!element) return;\n    const observer = new IntersectionObserver(\n      ([entry]) => {\n        if (!entry) return;\n        setInView(entry.isIntersecting);\n        if (entry.isIntersecting && once) observer.disconnect();\n      },\n      { rootMargin: margin, threshold: amount },\n    );\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, [ref, margin, amount, once]);\n\n  return inView;\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

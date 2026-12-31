@@ -1,0 +1,43 @@
+{
+  "name": "snitt",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Snitt, a complete React component library you can install or own.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.33.1",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "workbench": "node packages/react/workbench/server.mjs --open",
+    "check": "node tools/check.mjs",
+    "shot": "node tools/shot.mjs",
+    "film": "node tools/film.mjs",
+    "pieces": "node packages/pieces/workbench/server.mjs",
+    "piece": "node tools/pieces.mjs",
+    "test:some": "node tools/test.mjs",
+    "docs": "pnpm --filter docs dev",
+    "check:home": "node tools/check-home.mjs",
+    "lint": "node tools/lint.mjs --links && node tools/lint.mjs --block && node tools/build-styles.mjs --check && node tools/pieces.mjs lint && oxlint",
+    "typecheck": "pnpm -r run typecheck",
+    "test:unit": "pnpm --filter @snitt/react exec vitest run --project node && pnpm --filter @snitt/cli test",
+    "test:browser": "pnpm --filter @snitt/react exec vitest run --project browser",
+    "build:styles": "node tools/build-styles.mjs",
+    "build": "node packages/react/build.mjs && publint packages/react && publint packages/tailwind && pnpm --filter docs build && node tools/check-site.mjs",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test:unit && pnpm test:browser && pnpm build"
+  },
+  "devDependencies": {
+    "@babel/core": "catalog:",
+    "@babel/preset-react": "catalog:",
+    "@babel/preset-typescript": "catalog:",
+    "@types/node": "catalog:",
+    "babel-plugin-react-compiler": "catalog:",
+    "oxc-parser": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "publint": "catalog:",
+    "shiki": "catalog:",
+    "typescript": "catalog:"
+  }
+}

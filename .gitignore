@@ -1,0 +1,28 @@
+node_modules/
+dist/
+build/
+coverage/
+.react-router/
+.turbo/
+*.log
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Written by the test and screenshot tools
+.snitt/
+__screenshots__/
+
+# Written by tools/build-docs.mjs. The registry of each released version stays.
+apps/docs/data/
+apps/docs/public/components/
+apps/docs/public/docs/
+apps/docs/public/llms*.txt
+apps/docs/public/r/*.json
+apps/docs/public/pieces/
+apps/docs/app/demos/
+.react-router/
+build/
+packages/react/docs/

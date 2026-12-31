@@ -1,0 +1,802 @@
+/*
+ * Snitt core: maps the design tokens to Tailwind and defines the few utilities
+ * every component shares. It has no opinion on colour values, so it also works
+ * on top of an existing shadcn/ui theme: tokens that theme does not have fall
+ * back to something derived from the ones it does.
+ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay, oklch(0 0 0 / 0.5));
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover, color-mix(in oklab, var(--secondary), var(--foreground) 8%));
+
+  /*
+   * What parts are cut from. It depends on what they lie on: see `sn-surface` below. On the page it
+   * is what a card looks like there: white, or a step up in the dark. In a theme where the page is
+   * as white as its cards, such as the one of shadcn/ui, that could not be seen, so there it is a
+   * light grey. Set --block-page to choose it yourself.
+   */
+  --color-block: color-mix(in oklab, var(--secondary) calc(var(--block-on, 0) * 100%), var(--block-page, oklch(from var(--background) calc(min(1, l + 0.077) * (1 - clamp(0, (l - 0.965) * 1000, 1)) + 0.965 * clamp(0, (l - 0.965) * 1000, 1)) calc(c * 1.4 * clamp(0, (0.6 - l) * 100, 1)) h)));
+  --color-block-hover: color-mix(in oklab, var(--secondary-hover, color-mix(in oklab, var(--secondary), var(--foreground) 8%)) calc(var(--block-on, 0) * 100%), var(--accent));
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover, color-mix(in oklab, var(--primary), var(--background) 12%));
+  --color-primary-soft: var(--primary-soft, color-mix(in oklab, var(--primary) 12%, var(--background)));
+  --color-primary-ink: var(--primary-ink, var(--primary));
+  --color-primary-edge: var(--primary-edge, var(--primary));
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground, white);
+  --color-destructive-hover: var(--destructive-hover, color-mix(in oklab, var(--destructive), var(--background) 12%));
+  --color-destructive-soft: var(--destructive-soft, color-mix(in oklab, var(--destructive) 12%, var(--background)));
+  --color-destructive-ink: var(--destructive-ink, var(--destructive));
+  --color-destructive-edge: var(--destructive-edge, var(--destructive));
+
+  --color-success: var(--success, oklch(0.53 0.14 152));
+  --color-success-foreground: var(--success-foreground, white);
+  --color-success-hover: var(--success-hover, color-mix(in oklab, var(--color-success), var(--background) 12%));
+  --color-success-soft: var(--success-soft, color-mix(in oklab, var(--color-success) 14%, var(--background)));
+  --color-success-ink: var(--success-ink, color-mix(in oklab, var(--color-success), var(--foreground) 35%));
+  --color-success-edge: var(--success-edge, var(--color-success));
+
+  --color-warning: var(--warning, oklch(0.8 0.16 78));
+  --color-warning-foreground: var(--warning-foreground, oklch(0.2 0.04 78));
+  --color-warning-hover: var(--warning-hover, color-mix(in oklab, var(--color-warning), var(--background) 12%));
+  --color-warning-soft: var(--warning-soft, color-mix(in oklab, var(--color-warning) 18%, var(--background)));
+  --color-warning-ink: var(--warning-ink, color-mix(in oklab, var(--color-warning), var(--foreground) 60%));
+  --color-warning-edge: var(--warning-edge, color-mix(in oklab, var(--color-warning), var(--foreground) 35%));
+
+  --color-info: var(--info, oklch(0.52 0.12 235));
+  --color-info-foreground: var(--info-foreground, white);
+  --color-info-hover: var(--info-hover, color-mix(in oklab, var(--color-info), var(--background) 12%));
+  --color-info-soft: var(--info-soft, color-mix(in oklab, var(--color-info) 12%, var(--background)));
+  --color-info-ink: var(--info-ink, color-mix(in oklab, var(--color-info), var(--foreground) 35%));
+  --color-info-edge: var(--info-edge, var(--color-info));
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6, var(--chart-1));
+  --color-chart-7: var(--chart-7, var(--chart-2));
+  --color-chart-8: var(--chart-8, var(--chart-3));
+
+  /* Outer corners scale from --radius. Inner corners, next to a cut, stay tight. */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-cut: var(--cut-radius, 3px);
+  --radius-loose: calc(var(--radius) * 2);
+}
+
+@theme {
+  /* Snap: anything that answers a press. Glide: things that move across the screen. */
+  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-glide: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: linear(
+    0, 0.008 1.5%, 0.045 3.9%, 0.119 6.8%, 0.222 10%, 0.345 13.5%, 0.474 17.3%, 0.598 21.3%,
+    0.709 25.5%, 0.802 29.9%, 0.875 34.5%, 0.929 39.2%, 0.967 44.1%, 0.99 49.2%, 1.003 54.3%,
+    1.009 59.6%, 1.011 65.1%, 1.01 70.6%, 1.008 76.3%, 1.006 82%, 1.004 87.9%, 1.002 93.9%, 1
+  );
+}
+
+/*
+ * Tailwind puts these on the root, where a variable that points at another one is worked out once
+ * and for all. A part of the page with a theme of its own has to work them out again, or a switch
+ * in it would keep the colour of the page.
+ */
+@layer base {
+  :where(.light, .dark, [data-snitt-theme]) {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-overlay: var(--overlay, oklch(0 0 0 / 0.5));
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary-hover: var(--secondary-hover, color-mix(in oklab, var(--secondary), var(--foreground) 8%));
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary-hover: var(--primary-hover, color-mix(in oklab, var(--primary), var(--background) 12%));
+    --color-primary-soft: var(--primary-soft, color-mix(in oklab, var(--primary) 12%, var(--background)));
+    --color-primary-ink: var(--primary-ink, var(--primary));
+    --color-primary-edge: var(--primary-edge, var(--primary));
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground, white);
+    --color-destructive-hover: var(--destructive-hover, color-mix(in oklab, var(--destructive), var(--background) 12%));
+    --color-destructive-soft: var(--destructive-soft, color-mix(in oklab, var(--destructive) 12%, var(--background)));
+    --color-destructive-ink: var(--destructive-ink, var(--destructive));
+    --color-destructive-edge: var(--destructive-edge, var(--destructive));
+    --color-success: var(--success, oklch(0.53 0.14 152));
+    --color-success-foreground: var(--success-foreground, white);
+    --color-success-hover: var(--success-hover, color-mix(in oklab, var(--color-success), var(--background) 12%));
+    --color-success-soft: var(--success-soft, color-mix(in oklab, var(--color-success) 14%, var(--background)));
+    --color-success-ink: var(--success-ink, color-mix(in oklab, var(--color-success), var(--foreground) 35%));
+    --color-success-edge: var(--success-edge, var(--color-success));
+    --color-warning: var(--warning, oklch(0.8 0.16 78));
+    --color-warning-foreground: var(--warning-foreground, oklch(0.2 0.04 78));
+    --color-warning-hover: var(--warning-hover, color-mix(in oklab, var(--color-warning), var(--background) 12%));
+    --color-warning-soft: var(--warning-soft, color-mix(in oklab, var(--color-warning) 18%, var(--background)));
+    --color-warning-ink: var(--warning-ink, color-mix(in oklab, var(--color-warning), var(--foreground) 60%));
+    --color-warning-edge: var(--warning-edge, color-mix(in oklab, var(--color-warning), var(--foreground) 35%));
+    --color-info: var(--info, oklch(0.52 0.12 235));
+    --color-info-foreground: var(--info-foreground, white);
+    --color-info-hover: var(--info-hover, color-mix(in oklab, var(--color-info), var(--background) 12%));
+    --color-info-soft: var(--info-soft, color-mix(in oklab, var(--color-info) 12%, var(--background)));
+    --color-info-ink: var(--info-ink, color-mix(in oklab, var(--color-info), var(--foreground) 35%));
+    --color-info-edge: var(--info-edge, var(--color-info));
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-chart-6: var(--chart-6, var(--chart-1));
+    --color-chart-7: var(--chart-7, var(--chart-2));
+    --color-chart-8: var(--chart-8, var(--chart-3));
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The block. A part has to stand out from what it lies on, and one grey cannot do
+ * that on a grey page and on a white card at once. So a surface says what is inside
+ * it: 0 is the page and 1 is something white. `bg-block` is white on the page, grey
+ * on a card, and white again inside a grey block. Tailwind makes the colour of
+ * `bg-card` itself; these rules only add to it.
+ *
+ * They are numbers and not colours, so a part of the page with its own theme works
+ * out its own fills, whatever it lies on.
+ * ------------------------------------------------------------------------- */
+
+@utility sn-surface {
+  /* What is inside it, not itself: an element can be a card and turn into a block. */
+  :where(& > *) {
+    --block-on: 1;
+    --block-in: 0;
+  }
+
+  &::before,
+  &::after {
+    --block-on: 1;
+  }
+}
+
+@utility bg-card {
+  @apply sn-surface;
+
+  :where(& > *) {
+    --sheet: var(--card);
+  }
+}
+
+@utility bg-popover {
+  @apply sn-surface;
+
+  :where(& > *) {
+    --sheet: var(--popover);
+  }
+}
+
+@utility bg-background {
+  :where(& > *) {
+    --block-on: 0;
+    --block-in: 1;
+    --sheet: var(--card);
+  }
+}
+
+@utility bg-block {
+  :where(& > *) {
+    --block-on: var(--block-in, 1);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The cut. Parts of one control are one block with a thin gap sliced through
+ * it: tight corners at the gap, full corners on the outside.
+ *
+ * The gliding piece and the copies left by leaving items are not parts, so they
+ * are skipped when looking for the first and last one. `:where()` keeps the
+ * weight of these rules at two classes: more than a plain utility, less than a
+ * state variant that comes later. Add `sn-whole` to a part to leave it alone.
+ * ------------------------------------------------------------------------- */
+
+@utility sn-cut-x {
+  --give: calc(var(--cut, 2px) * 0.75);
+  display: flex;
+  gap: var(--cut, 2px);
+
+  &:dir(rtl) {
+    --give: calc(var(--cut, 2px) * -0.75);
+  }
+
+  /* Pressing a part opens the cuts on both sides of it. Only a part that is
+   * itself pressable counts: a button inside a part must not split the block. */
+  @media (prefers-reduced-motion: no-preference) {
+    & > :has(~ :is(button, a, label, [role='button'], [role='radio'], [role='tab']):active:not(:disabled, [data-disabled])) {
+      translate: calc(var(--give) * -1) 0;
+    }
+
+    & > :is(button, a, label, [role='button'], [role='radio'], [role='tab']):active:not(:disabled, [data-disabled]) ~ :not([data-slot='glider']) {
+      translate: var(--give) 0;
+    }
+  }
+
+  & > :not(.sn-whole):where(:not([data-slot='glider'], :first-child)) {
+    border-start-start-radius: var(--cut-radius, 3px);
+    border-end-start-radius: var(--cut-radius, 3px);
+  }
+
+  & > :not(.sn-whole):where(:not([data-slot='glider'], :nth-last-child(1 of :not([data-slot='glider'], [data-ghost])))) {
+    border-start-end-radius: var(--cut-radius, 3px);
+    border-end-end-radius: var(--cut-radius, 3px);
+  }
+}
+
+@utility sn-cut-y {
+  --give: calc(var(--cut, 2px) * 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cut, 2px);
+
+  @media (prefers-reduced-motion: no-preference) {
+    & > :has(~ :is(button, a, label, [role='button'], [role='radio'], [role='tab']):active:not(:disabled, [data-disabled])) {
+      translate: 0 calc(var(--give) * -1);
+    }
+
+    & > :is(button, a, label, [role='button'], [role='radio'], [role='tab']):active:not(:disabled, [data-disabled]) ~ :not([data-slot='glider']) {
+      translate: 0 var(--give);
+    }
+  }
+
+  & > :not(.sn-whole):where(:not([data-slot='glider'], :first-child)) {
+    border-start-start-radius: var(--cut-radius, 3px);
+    border-start-end-radius: var(--cut-radius, 3px);
+  }
+
+  & > :not(.sn-whole):where(:not([data-slot='glider'], :nth-last-child(1 of :not([data-slot='glider'], [data-ghost])))) {
+    border-end-start-radius: var(--cut-radius, 3px);
+    border-end-end-radius: var(--cut-radius, 3px);
+  }
+}
+
+/* The chosen part comes loose: every corner rounds off, so the state shows in
+ * shape as well as colour. Use it behind a state variant, for example
+ * `data-pressed:sn-loose`. Forced colours drop backgrounds, so there the part
+ * takes the system's own selection colours. */
+@utility sn-loose {
+  border-radius: calc(var(--radius) * 2);
+
+  /* Important, or a fill or text colour behind the same state variant wins and
+   * the chosen part cannot be read. */
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    border-color: Highlight !important;
+    background-color: Highlight !important;
+    color: HighlightText !important;
+  }
+}
+
+/* Goes with a cut group. The block comes apart around an open or chosen part:
+ * its neighbours take outer corners where they face it, so three pieces read
+ * where there was one. */
+@utility sn-split-x {
+  & > :not(.sn-whole):has(+ :is([data-open], [data-pressed], [data-checked], [data-selected])) {
+    border-start-end-radius: var(--radius);
+    border-end-end-radius: var(--radius);
+  }
+
+  & > :is([data-open], [data-pressed], [data-checked], [data-selected]) + :not(.sn-whole, [data-slot='glider']) {
+    border-start-start-radius: var(--radius);
+    border-end-start-radius: var(--radius);
+  }
+}
+
+@utility sn-split-y {
+  & > :not(.sn-whole):has(+ :is([data-open], [data-pressed], [data-checked], [data-selected])) {
+    border-end-start-radius: var(--radius);
+    border-end-end-radius: var(--radius);
+  }
+
+  & > :is([data-open], [data-pressed], [data-checked], [data-selected]) + :not(.sn-whole, [data-slot='glider']) {
+    border-start-start-radius: var(--radius);
+    border-start-end-radius: var(--radius);
+  }
+}
+
+/* A cut across a surface that is one element, such as a menu or a dialog. */
+@utility sn-slice {
+  flex-shrink: 0;
+  height: max(1px, var(--cut, 2px));
+  background-color: var(--background);
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Interaction
+ * ------------------------------------------------------------------------- */
+
+/* One focus ring for everything. An outline survives forced colours and is not
+ * clipped by the element's own overflow, which a box shadow is not. */
+@utility sn-focus {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    z-index: 1;
+  }
+}
+
+/* For rows, cells and tabs that touch their neighbours. */
+@utility sn-focus-inset {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+    z-index: 1;
+  }
+}
+
+/* Feedback on press, plus the transitions a control needs between states. It
+ * gives way at once and springs back when let go. */
+@utility sn-press {
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    opacity 120ms ease,
+    border-radius var(--spring-loose),
+    translate var(--spring-pop),
+    scale var(--spring-pop);
+
+  &:active:not(:disabled, [aria-disabled='true'], [data-disabled]) {
+    scale: 0.965;
+    transition-duration: 120ms, 120ms, 120ms, 120ms, 120ms, 90ms, 90ms;
+    transition-timing-function: ease-out;
+  }
+
+  &:focus-visible:active {
+    transition-duration: 0ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-property: background-color, border-color, color, opacity;
+
+    &:active:not(:disabled, [aria-disabled='true'], [data-disabled]) {
+      scale: 1;
+    }
+  }
+}
+
+/* Gives small controls a 44px target on touch screens without changing how
+ * they look. The element needs `relative`. */
+@utility sn-target {
+  @media (pointer: coarse) {
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 2.75rem);
+      height: max(100%, 2.75rem);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Enter and exit. These read the attributes Base UI sets, so closing always
+ * animates and a keyboard-triggered open is instant.
+ * ------------------------------------------------------------------------- */
+
+/* Something small arrives next to what it is about: a tooltip, a badge. */
+@utility sn-pop {
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 120ms var(--ease-snap),
+    scale var(--spring-pop);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    scale: 0.92;
+  }
+
+  &[data-ending-style] {
+    transition-duration: 110ms;
+    transition-timing-function: ease-out;
+  }
+
+  &[data-instant] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-starting-style],
+    &[data-ending-style] {
+      scale: 1;
+    }
+  }
+}
+
+/* A menu or popover opens out of the button that was pressed: first a piece the
+ * size of the button, then the whole surface. Only the window grows. The
+ * content stands still, so its text is sharp from the first frame. */
+@utility sn-unfold {
+  --fold-size: calc(var(--spacing) * 9);
+  --fold-across: max(0px, 100% - var(--anchor-width, 6rem));
+  --fold-start: 0px;
+  --fold-end: var(--fold-across);
+  --fold-top: 0px;
+  --fold-bottom: calc(100% - var(--fold-size));
+  /* Resting outside the box leaves room for the shadow. */
+  clip-path: inset(-2.5rem round calc(var(--radius) * 1.4 + 2.5rem));
+  transition:
+    clip-path var(--spring-pop),
+    translate var(--spring-pop),
+    opacity 60ms linear;
+
+  &[data-align='center'] {
+    --fold-start: calc(var(--fold-across) / 2);
+    --fold-end: calc(var(--fold-across) / 2);
+  }
+
+  &[data-align='end'] {
+    --fold-start: var(--fold-across);
+    --fold-end: 0px;
+  }
+
+  &[data-side='top'] {
+    --fold-top: calc(100% - var(--fold-size));
+    --fold-bottom: 0px;
+  }
+
+  /* Beside its trigger, as a submenu is, it opens sideways. */
+  &:is([data-side='left'], [data-side='right'], [data-side='inline-start'], [data-side='inline-end']) {
+    --fold-start: 0px;
+    --fold-end: 60%;
+    --fold-top: 0px;
+    --fold-bottom: 0px;
+  }
+
+  &:is([data-side='left'], [data-side='inline-start']) {
+    --fold-start: 60%;
+    --fold-end: 0px;
+  }
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    clip-path: inset(var(--fold-top) var(--fold-end) var(--fold-bottom) var(--fold-start) round calc(var(--radius) * 2));
+  }
+
+  &:is([data-starting-style], [data-ending-style]):dir(rtl) {
+    clip-path: inset(var(--fold-top) var(--fold-start) var(--fold-bottom) var(--fold-end) round calc(var(--radius) * 2));
+  }
+
+  &[data-starting-style][data-side='bottom'] {
+    translate: 0 -6px;
+  }
+
+  &[data-starting-style][data-side='top'] {
+    translate: 0 6px;
+  }
+
+  &[data-ending-style] {
+    transition:
+      clip-path 150ms var(--ease-snap),
+      opacity 110ms ease 30ms;
+  }
+
+  /* A select that lies over its trigger has nowhere to unfold from. */
+  &[data-side='none'] {
+    clip-path: none;
+    translate: none;
+    transition: opacity 100ms ease;
+  }
+
+  &[data-instant] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    clip-path: none;
+    translate: none;
+    transition: opacity 120ms ease;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      clip-path: none;
+      translate: none;
+    }
+  }
+}
+
+/* A dialog belongs to the page, but it comes from somewhere: the component sets
+ * the origin to the button that opened it. */
+@utility sn-settle {
+  transition:
+    opacity 160ms ease-out,
+    scale var(--spring-settle),
+    translate var(--spring-settle);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    scale: 0.92;
+  }
+
+  &[data-ending-style] {
+    transition:
+      opacity 130ms ease-in,
+      scale 170ms var(--ease-snap),
+      translate 220ms var(--ease-drawer);
+  }
+
+  &[data-instant] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-starting-style],
+    &[data-ending-style] {
+      scale: 1;
+      translate: none;
+    }
+  }
+}
+
+@utility sn-fade {
+  transition: opacity 200ms ease;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+
+  &[data-ending-style] {
+    transition-duration: 150ms;
+  }
+
+  &[data-instant] {
+    transition: none;
+  }
+}
+
+/* A stroke that draws itself, for ticks. Give the path pathLength={1} and
+ * strokeDasharray="1 2", and move stroke-dashoffset from 1 to 0. */
+@utility sn-draw {
+  transition:
+    stroke-dashoffset 240ms var(--ease-snap),
+    opacity 60ms linear;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 120ms ease;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Three surfaces that many components share, so they cannot drift apart.
+ * Any single Tailwind class on the same element still wins over them.
+ * ------------------------------------------------------------------------- */
+
+/* Where you type or pick. The edge is 3:1 against the page on purpose: a
+ * strong edge means "you can use this". Size it with height and padding. */
+@utility sn-well {
+  @apply sn-surface;
+  border-radius: var(--radius);
+  border: 1px solid var(--input);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+
+  &:focus-visible,
+  &:has(:is(input, textarea, [contenteditable='true']):focus-visible) {
+    border-color: var(--ring);
+    outline: 1px solid var(--ring);
+    outline-offset: 0;
+    z-index: 1;
+  }
+
+  &:is([data-invalid], [aria-invalid='true']),
+  &:has([aria-invalid='true']) {
+    border-color: var(--destructive-edge, var(--destructive));
+
+    &:focus-visible,
+    &:has(:is(input, textarea, [contenteditable='true']):focus-visible) {
+      outline-color: var(--destructive-edge, var(--destructive));
+    }
+  }
+
+  &:is(:disabled, [data-disabled], [aria-disabled='true']) {
+    cursor: not-allowed;
+    border-color: var(--border);
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+  }
+
+  &:is(:read-only, [data-readonly]):is(input, textarea, [data-readonly]) {
+    background-color: var(--muted);
+  }
+
+  /* The fills and greys above are dropped here, so the system's own grey says it. */
+  @media (forced-colors: active) {
+    &:is(:disabled, [data-disabled], [aria-disabled='true']),
+    &:has(> :is(input, textarea):disabled) {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
+}
+
+/* Menus, selects, popovers: anything that floats above the page. */
+@utility sn-popup {
+  @apply sn-surface;
+  max-height: var(--available-height);
+  max-width: var(--available-width);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: calc(var(--radius) * 1.4);
+  /* Invisible, except in forced colours, where it becomes the only edge. */
+  border: 1px solid transparent;
+  background-color: var(--popover);
+  padding: calc(var(--spacing) * 1);
+  font-size: var(--text-sm);
+  line-height: 1.25rem;
+  color: var(--popover-foreground);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+
+  :where(& > *) {
+    --sheet: var(--popover);
+  }
+}
+
+/*
+ * What is put straight into a window, or into a form in it, without the body
+ * part around it. Many shadcn/ui examples are written that way. It has no
+ * specificity at all, so any class on the content itself wins.
+ */
+@utility sn-window {
+  :where(& > :not([data-slot], [aria-hidden], span, .sn-slice)) {
+    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 6);
+  }
+
+  /*
+   * An element around those parts, such as a form, has none itself and hands it to its content.
+   * It does so with a variable: a selector that goes on after :has() with something as general
+   * as "any element" makes the browser look at the whole page again whenever something is added.
+   */
+  :where(& > :has(> [data-slot$='-header'], > [data-slot$='-body'], > [data-slot$='-footer'])) {
+    --sn-window-inside: calc(var(--spacing) * 3) calc(var(--spacing) * 6);
+  }
+
+  :where(& > :not([data-slot], [aria-hidden], span, .sn-slice):has(> [data-slot$='-header'], > [data-slot$='-body'], > [data-slot$='-footer'])) {
+    padding: 0;
+  }
+
+  :where(& > * > :not([data-slot], [aria-hidden], span, .sn-slice)) {
+    padding: var(--sn-window-inside, revert-layer);
+  }
+
+  :where(& > [data-slot$='-title']) {
+    padding-block: calc(var(--spacing) * 5) calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 6) calc(var(--spacing) * 14);
+  }
+
+  :where(& > [data-slot$='-description']) {
+    padding: 0 calc(var(--spacing) * 6) calc(var(--spacing) * 3);
+  }
+}
+
+/* One row in a menu, select or list. Its corners follow the popup's. */
+@utility sn-option {
+  position: relative;
+  display: flex;
+  min-height: calc(var(--spacing) * 8);
+  cursor: default;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  border-radius: calc(var(--radius) * 1.4 - var(--spacing) * 1);
+  padding: calc(var(--spacing) * 1.25) calc(var(--spacing) * 2.5);
+  outline: none;
+  user-select: none;
+
+  &[data-highlighted] {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* A Glider in the same popup draws the highlight instead. */
+  :where([data-gliding]) &[data-highlighted] {
+    background-color: transparent;
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+
+  @media (pointer: coarse) {
+    min-height: 2.75rem;
+  }
+
+  @media (forced-colors: active) {
+    &[data-highlighted] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+
+      /* Quieter text inside keeps its own colour otherwise, which cannot be read here. */
+      & * {
+        color: inherit;
+      }
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Density. Tailwind sizes everything from --spacing, so one attribute on any
+ * element makes everything inside it tighter or roomier.
+ * ------------------------------------------------------------------------- */
+
+@layer base {
+  [data-density='compact'] {
+    --spacing: 0.22rem;
+  }
+
+  [data-density='default'] {
+    --spacing: 0.25rem;
+  }
+
+  [data-density='roomy'] {
+    --spacing: 0.285rem;
+  }
+}

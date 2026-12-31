@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "core",
+  "type": "registry:item",
+  "title": "Core styles",
+  "description": "The shared utilities, springs and keyframes every Snitt component uses. Works on top of your own theme.",
+  "dependencies": [
+    "@snitt/tailwind@^0.1.0"
+  ],
+  "css": {
+    "@import \"@snitt/tailwind\"": {}
+  },
+  "meta": {
+    "version": "0.1.0"
+  }
+}

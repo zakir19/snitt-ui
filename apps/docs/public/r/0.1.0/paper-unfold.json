@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-unfold",
+  "type": "registry:component",
+  "title": "Paper unfold",
+  "description": "Each word hangs folded behind its upper edge and drops open, one after the other, when the heading appears.",
+  "categories": [
+    "pieces",
+    "text"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-split",
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/paper-unfold.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/paper-unfold.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { Split } from '@/components/pieces/kit/split';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-paper-unfold{display:inline-block;perspective:600px;text-wrap:balance}\n.sp-paper-unfold-word{position:relative;transform-origin:50% 0;backface-visibility:hidden;animation:sp-paper-unfold-drop var(--sp-loose) calc(var(--i)*70ms) both}\n.sp-paper-unfold-word::after{content:'';position:absolute;inset:0;background:linear-gradient(var(--sp-paper),transparent);animation:sp-paper-unfold-light 380ms ease-out calc(var(--i)*70ms) both}\n@keyframes sp-paper-unfold-drop{from{rotate:x -96deg}}\n@keyframes sp-paper-unfold-light{to{opacity:0}}\n@media (prefers-reduced-motion:reduce){\n.sp-paper-unfold-word{animation:none}\n.sp-paper-unfold-word::after{animation-duration:200ms;animation-delay:0s}\n}\n`;\n\nexport interface PaperUnfoldProps extends Omit<ComponentProps<'span'>, 'children'> {\n  /** The sentence to unfold. */\n  children: string;\n}\n\n/** Words that hang folded behind their upper edge and drop open one after another. Runs before any script has loaded. */\nexport function PaperUnfold({ children, className, ...props }: PaperUnfoldProps) {\n  return (\n    <>\n      <Style name=\"paper-unfold\">{css}</Style>\n      <span {...props} className={classes('sp sp-paper-unfold', className)}>\n        <Split by=\"word\" className=\"sp-paper-unfold-word\">\n          {children}\n        </Split>\n      </span>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

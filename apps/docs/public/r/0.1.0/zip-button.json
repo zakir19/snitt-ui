@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "zip-button",
+  "type": "registry:component",
+  "title": "Zip button",
+  "description": "An open zip runs along the lower edge, and its slider closes it from one end to the other when you point at the button.",
+  "categories": [
+    "pieces",
+    "buttons"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/zip-button.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/zip-button.tsx",
+      "content": "import type { ComponentProps, ReactNode } from 'react';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-zip-button{--tooth:6px;--t:520ms;position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px 12px;border-radius:10px;background:var(--sp-ink);color:var(--sp-paper);font-weight:600;overflow:clip;transition:scale var(--sp-press)}\n.sp-zip-button:active{scale:.97}\n.sp-zip-button-teeth{position:absolute;inset-inline:0;bottom:0;height:14px;background:var(--sp-paper)}\n.sp-zip-button-teeth::before,.sp-zip-button-teeth::after{content:'';position:absolute;inset-inline:0;height:4px;background:repeating-linear-gradient(90deg,var(--sp-ink) 0 3px,transparent 3px var(--tooth))}\n.sp-zip-button-teeth::before{top:0}\n.sp-zip-button-teeth::after{bottom:0;background-position-x:3px}\n.sp-zip-button-shut{position:absolute;inset:0;background:var(--sp-ink);clip-path:inset(0 100% 0 0);transition:clip-path var(--t) var(--sp-both)}\n.sp-zip-button-shut::before{content:'';position:absolute;inset-inline:0;top:5px;height:4px;background:repeating-linear-gradient(90deg,var(--sp-paper) 0 1px,transparent 1px 3px);opacity:.55}\n.sp-zip-button-pull{position:absolute;z-index:1;bottom:1px;inset-inline-start:0;width:100%;height:12px;translate:3px 0;transition:translate var(--t) var(--sp-both)}\n.sp-zip-button-pull::before{content:'';position:absolute;inset-inline-start:0;top:0;width:14px;height:12px;border-radius:3px 6px 6px 3px;background:var(--sp-tone)}\n.sp-zip-button:is(:hover,:focus-visible) .sp-zip-button-shut{clip-path:inset(0)}\n.sp-zip-button:is(:hover,:focus-visible) .sp-zip-button-pull{translate:calc(100% - 17px) 0}\n[dir=rtl] .sp-zip-button-shut{clip-path:inset(0 0 0 100%)}\n[dir=rtl] .sp-zip-button-pull{translate:-3px 0}\n[dir=rtl] .sp-zip-button-pull::before{border-radius:6px 3px 3px 6px}\n[dir=rtl] .sp-zip-button:is(:hover,:focus-visible) .sp-zip-button-pull{translate:calc(-100% + 17px) 0}\n.sp-zip-button:not(:hover,:focus-visible){--t:300ms}\n@media (prefers-reduced-motion:reduce){.sp-zip-button,.sp-zip-button-pull{transition:none}.sp-zip-button-shut{transition:none}}\n`;\n\nexport interface ZipButtonProps extends ComponentProps<'button'> {\n  /** What the button does, in a word or two. */\n  children: ReactNode;\n}\n\n/** A button with an open zip along its lower edge. The slider runs across and closes it when you point at it. */\nexport function ZipButton({ className, children, type = 'button', ...props }: ZipButtonProps) {\n  return (\n    <>\n      <Style name=\"zip-button\">{css}</Style>\n      <button {...props} type={type} className={classes('sp sp-zip-button', className)}>\n        {children}\n        <span className=\"sp-zip-button-teeth\" aria-hidden=\"true\">\n          <span className=\"sp-zip-button-shut\" />\n          <span className=\"sp-zip-button-pull\" />\n        </span>\n      </button>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

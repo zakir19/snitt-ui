@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tent-card-tabs",
+  "type": "registry:component",
+  "title": "Tent card tabs",
+  "description": "Tabs are folded place cards lying almost flat. The one you choose stands up with its shaded back behind it, while the last one tips over again.",
+  "categories": [
+    "pieces",
+    "navigation"
+  ],
+  "registryDependencies": [
+    "@snitt/pieces-style"
+  ],
+  "files": [
+    {
+      "path": "registry/snitt/components/pieces/tent-card-tabs.tsx",
+      "type": "registry:component",
+      "target": "components/pieces/tent-card-tabs.tsx",
+      "content": "'use client';\n\nimport { useId, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';\nimport { Style, classes } from '@/components/pieces/kit/style';\n\nconst css = `\n.sp-tent-card-tabs{display:grid;gap:14px;width:min(100%,460px)}\n.sp-tent-card-tabs-table{display:flex;gap:10px;padding:26px 10px 12px;perspective:420px;perspective-origin:50% -40%;border-bottom:2px solid var(--sp-ink)}\n.sp-tent-card-tabs-tab{position:relative;flex:1 1 0;min-width:0;height:46px;font-weight:650;font-size:15px;transform-style:preserve-3d;border-radius:4px}\n.sp-tent-card-tabs-front,.sp-tent-card-tabs-back{position:absolute;inset:0;display:grid;place-items:center;border-radius:4px;transform-origin:50% 100%;transition:transform var(--sp-loose),background-color 160ms}\n.sp-tent-card-tabs-front{padding-inline:4px;background:var(--sp-soft);color:var(--sp-ink);transform:rotateX(64deg);overflow:hidden;white-space:nowrap}\n.sp-tent-card-tabs-back{background:color-mix(in oklab,var(--sp-ink) 34%,var(--sp-soft));transform:translateZ(-20px) rotateX(70deg)}\n.sp-tent-card-tabs-tab:hover .sp-tent-card-tabs-front{transform:rotateX(52deg)}\n.sp-tent-card-tabs-tab[aria-selected=true] .sp-tent-card-tabs-front{background:var(--sp-card);box-shadow:inset 0 0 0 1.5px var(--sp-ink);transform:rotateX(14deg)}\n.sp-tent-card-tabs-tab[aria-selected=true] .sp-tent-card-tabs-back{transform:translateZ(-24px) rotateX(-22deg)}\n.sp-tent-card-tabs-panel{padding:0 4px;min-height:3em}\n@media (prefers-reduced-motion:reduce){.sp-tent-card-tabs-front,.sp-tent-card-tabs-back{transition:none}}\n@media (forced-colors:active){.sp-tent-card-tabs-front{border:1px solid}.sp-tent-card-tabs-tab[aria-selected=true] .sp-tent-card-tabs-front{background:Highlight;color:HighlightText}}\n`;\n\nexport interface TentCardTabsProps extends Omit<ComponentProps<'div'>, 'children' | 'onChange'> {\n  /** The tabs, each with what belongs to it. */\n  tabs: readonly { name: string; content: ReactNode }[];\n  /** What the tabs choose between, for screen readers. */\n  label: string;\n  /** The tab that stands at first, counted from 0. */\n  defaultTab?: number;\n  /** Called with the tab somebody chose. */\n  onTabChange?: (tab: number) => void;\n}\n\n/** Tabs like the place cards on a laid table. They lie almost flat, and the chosen one stands up with its shaded back behind it while the last one tips over. */\nexport function TentCardTabs({ tabs, label, defaultTab = 0, onTabChange, className, ...props }: TentCardTabsProps) {\n  const [chosen, setChosen] = useState(defaultTab);\n  const table = useRef<HTMLDivElement>(null);\n  const id = useId();\n  const choose = (next: number): void => {\n    setChosen(next);\n    onTabChange?.(next);\n  };\n  const keys = (event: KeyboardEvent<HTMLElement>): void => {\n    const forward = getComputedStyle(event.currentTarget).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight';\n    const back = forward === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';\n    const next = { [forward]: chosen + 1, [back]: chosen - 1, Home: 0, End: tabs.length - 1 }[event.key];\n    if (next === undefined) return;\n    event.preventDefault();\n    const at = (next + tabs.length) % tabs.length;\n    choose(at);\n    table.current?.querySelectorAll<HTMLElement>('[role=tab]')[at]?.focus();\n  };\n  return (\n    <>\n      <Style name=\"tent-card-tabs\">{css}</Style>\n      <div {...props} className={classes('sp sp-tent-card-tabs', className)}>\n        <div ref={table} className=\"sp-tent-card-tabs-table\" role=\"tablist\" aria-label={label} onKeyDown={keys}>\n          {tabs.map(({ name }, index) => (\n            <button\n              key={name}\n              type=\"button\"\n              role=\"tab\"\n              id={`${id}${index}`}\n              aria-controls={`${id}panel`}\n              aria-selected={index === chosen}\n              tabIndex={index === chosen ? 0 : -1}\n              className=\"sp-tent-card-tabs-tab\"\n              onClick={() => choose(index)}\n            >\n              <span className=\"sp-tent-card-tabs-back\" />\n              <span className=\"sp-tent-card-tabs-front\">{name}</span>\n            </button>\n          ))}\n        </div>\n        <div role=\"tabpanel\" id={`${id}panel`} aria-labelledby={`${id}${chosen}`} tabIndex={0} className=\"sp-tent-card-tabs-panel\">\n          {tabs[chosen]?.content}\n        </div>\n      </div>\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0"
+  }
+}

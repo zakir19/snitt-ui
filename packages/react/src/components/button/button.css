@@ -1,0 +1,48 @@
+/*
+ * A button with a `ButtonIcon` is two pieces: one with the icon and one with the words. The button
+ * keeps its colour but does not paint it, because its background is clipped to the letters. The
+ * pieces inherit that colour, so every variant, hover and transition works as before and the page
+ * shows through the cut.
+ */
+@utility snitt-button-cut {
+  --snitt-part: 0px;
+  isolation: isolate;
+  background-clip: text;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: -1px;
+    inset-inline: calc(var(--snitt-size) + var(--cut, 2px) - 1px + var(--snitt-part)) -1px;
+    border-radius: inherit;
+    border-start-start-radius: var(--cut-radius, 3px);
+    border-end-start-radius: var(--cut-radius, 3px);
+    background-color: inherit;
+    transition: inset var(--spring-pop);
+  }
+
+  &:has([data-slot='button-icon'][data-side='end'])::before {
+    inset-inline: -1px calc(var(--snitt-size) + var(--cut, 2px) - 1px + var(--snitt-part));
+    border-radius: inherit;
+    border-start-end-radius: var(--cut-radius, 3px);
+    border-end-end-radius: var(--cut-radius, 3px);
+  }
+
+  /* Pressing opens the cut. */
+  &:active:not([aria-disabled='true'], :disabled) {
+    --snitt-part: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --snitt-part: 0px !important;
+  }
+
+  @media (forced-colors: active) {
+    background-clip: border-box;
+
+    &::before {
+      display: none;
+    }
+  }
+}
