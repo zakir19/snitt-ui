@@ -35,7 +35,15 @@ export default defineConfig({
       },
       {
         extends: true,
-        test: { name: 'node', include: ['src/**/*.test.ts', 'test/ssr.test.tsx'], environment: 'node', maxWorkers },
+        // Node would look for the built package. These tests are about the source, whether anything was built or not.
+        ssr: { resolve: { conditions: ['snitt-source', 'module', 'node', 'development|production'] } },
+        test: {
+          name: 'node',
+          include: ['src/**/*.test.ts', 'test/ssr.test.tsx'],
+          environment: 'node',
+          maxWorkers,
+          server: { deps: { inline: [/@snitt-ui\/react/] } },
+        },
       },
     ],
   },
