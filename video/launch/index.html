@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Snitt, the launch film</title>
+    <script>
+      /*
+       * The film has its own clock. Everything that asks for the time, a timer or a frame gets
+       * it from here, and so does every CSS transition. The library runs as it always does, only
+       * one drawn frame at a time. So a frame is the same however long it takes to draw.
+       */
+      (() => {
+        const real = { timer: setTimeout.bind(window), frame: requestAnimationFrame.bind(window) };
+        const START = Date.parse('2026-06-10T08:00:00Z');
+        let now = 0;
+        let ids = 1;
+        const timers = new Map();
+        let frames = new Map();
+        const seen = new WeakMap();
+        performance.now = () => now;
+        const RealDate = Date;
+        window.Date = class extends RealDate {
+          constructor(...parts) {
+            if (parts.length) super(...parts);
+            else super(START + now);
+          }
+          static now() {
+            return START + now;
+          }
+        };
+        window.setTimeout = (job, wait = 0, ...rest) => (timers.set(ids, { at: now + Math.max(0, +wait || 0), job: () => job(...rest) }), ids++);
+        window.setInterval = (job, wait = 0, ...rest) => (timers.set(ids, { at: now + Math.max(4, +wait || 0), every: Math.max(4, +wait || 0), job: () => job(...rest) }), ids++);
+        window.clearTimeout = window.clearInterval = (id) => void timers.delete(id);
+        window.requestAnimationFrame = (job) => (frames.set(ids, job), ids++);
+        window.cancelAnimationFrame = (id) => void frames.delete(id);
+
+        const holdAnimations = () => {
+          for (const animation of document.getAnimations()) {
+            if (!seen.has(animation)) seen.set(animation, now);
+            const at = now - seen.get(animation);
+            const { endTime, iterations } = animation.effect.getComputedTiming();
+            animation.pause();
+            if (iterations !== Infinity && at >= Number(endTime)) animation.finish();
+            else animation.currentTime = at;
+          }
+        };
+        const breathe = () => new Promise((done) => real.timer(done, 0));
+
+        window.clock = {
+          real,
+          get now() {
+            return now;
+          },
+          /** Goes forward to `time`, in milliseconds, running whatever falls due on the way. */
+          async to(time, isLive) {
+            now = Math.max(now, time);
+            const due = [...timers].filter(([, { at }]) => at <= now).sort(([, a], [, b]) => a.at - b.at);
+            for (const [id, timer] of due) {
+              if (!timers.has(id)) continue;
+              if (timer.every) timer.at += timer.every;
+              else timers.delete(id);
+              timer.job();
+            }
+            const waiting = frames;
+            frames = new Map();
+            for (const job of waiting.values()) job(now);
+            if (!isLive) return;
+            // React hands its work to the browser, and the browser tells about sizes when it draws.
+            await breathe();
+            await breathe();
+            holdAnimations();
+          },
+          holdAnimations,
+          breathe,
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="film"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

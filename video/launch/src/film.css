@@ -1,0 +1,71 @@
+@import '../../../apps/docs/app/fonts/fonts.css';
+@import '../../../apps/docs/node_modules/tailwindcss/index.css' source(none);
+@import '../../../packages/react/src/styles/snitt.css';
+@import '../../../apps/docs/app/home/home.css';
+@source './';
+@source '../../../apps/docs/app/home';
+@source '../../../packages/react/src/blocks';
+@source '../../../packages/react/src/components';
+
+@theme inline {
+  --font-sans: 'Snitt Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+html, body { margin: 0; background: #fff; overflow: hidden; }
+
+#film {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--ground, #fdfdfb);
+  color: #0c0f18;
+  font-family: 'Snitt Grotesk';
+  -webkit-font-smoothing: antialiased;
+
+  & > canvas, & > .layer { position: absolute; inset: 0; }
+}
+
+.line {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  visibility: hidden;
+
+  & > span { display: inline-block; white-space: pre; visibility: inherit; }
+}
+.caption { top: 858px; font-size: 58px; font-weight: 520; letter-spacing: -0.028em; line-height: 1.2; }
+.big { font-size: 104px; font-weight: 760; letter-spacing: -0.045em; line-height: 1; }
+.start { top: 828px; word-spacing: 0.06em; }
+.name { top: 540px; left: 780px; translate: 0 -50%; font-size: 300px; font-weight: 720; letter-spacing: -0.05em; line-height: 1.1; }
+.moves { top: 540px; translate: -50% -50%; font-size: 124px; font-weight: 640; letter-spacing: -0.045em; line-height: 1.1; & > span { position: relative; z-index: 1; } }
+.pill { position: absolute; display: grid; place-items: center; background: #0c0f18; font-weight: 600; letter-spacing: -0.01em; }
+.pill-shop { font-weight: 500; }
+.moves { z-index: 1; }
+.shop { position: absolute; top: 0; left: 0; width: 1200px; transform-origin: 0 0; background: none; overflow: visible; }
+.shop .hm-window { animation: none; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.12), 0 2.5rem 4.5rem rgb(13 40 110 / 0.28); }
+.sky { background:
+  radial-gradient(1100px 760px at 14% 6%, rgb(96 150 255 / 0.62), transparent 70%),
+  radial-gradient(1200px 800px at 92% 100%, rgb(120 176 255 / 0.55), transparent 72%),
+  radial-gradient(900px 620px at 84% 10%, rgb(255 224 150 / 0.45), transparent 72%),
+  radial-gradient(900px 700px at 8% 104%, rgb(255 190 160 / 0.32), transparent 70%), #f3f6fd;
+  & > i { position: absolute; inset: 0; } }
+.under { top: 968px; }
+
+.chat { position: absolute; top: 0; left: 0; width: 640px; transform-origin: 0 0; font-size: 16px; }
+.chat-card { display: grid; padding: 24px; border-radius: 28px; background: var(--card); color: var(--card-foreground); box-shadow: 0 2.5rem 5rem rgb(13 40 110 / 0.24); }
+.chat-card > * { --block-on: 1; --block-in: 0; }
+.chat textarea { caret-color: transparent; }
+.typed { position: absolute; width: 2px; border-radius: 1px; background: #0c0f18; }
+.beside { left: 92px; translate: 0 0; font-size: 86px; font-weight: 640; letter-spacing: -0.045em; line-height: 1.06; }
+.beside-1 { top: 446px; }
+.beside-2 { top: 540px; }
+.night { background: #0c0f18; color: #f6f6f3; }
+.do { top: 560px; font-size: 118px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.1; }
+.do-0 { left: 420px; }
+.do-1 { left: 978px; }
+.do-2 { left: 1508px; }
+.name-end { top: 470px; translate: 0 -50%; font-size: 262px; font-weight: 720; letter-spacing: -0.05em; line-height: 1.1; }
+.code { top: 712px; font-family: 'Cascadia Code', Consolas, monospace; font-size: 40px; color: rgb(246 246 243 / 0.92); padding: 20px 36px; border-radius: 22px; background: rgb(255 255 255 / 0.09); word-spacing: -0.02em; }
+.site { top: 838px; font-size: 40px; font-weight: 500; letter-spacing: -0.015em; color: rgb(246 246 243 / 0.72); }
