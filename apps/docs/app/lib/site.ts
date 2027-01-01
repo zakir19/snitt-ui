@@ -12,5 +12,8 @@ export const SOURCE: string | undefined = 'https://github.com/zakir19/snitt-ui';
 export const MAKER = 'Zakir';
 export const COFFEE: string | undefined = 'https://buymeacoffee.com/ZakirHusain';
 
+/** Shows Google Search Console that the site is ours. Everybody can read it, and it has to stay. Another address needs another one. */
+export const GOOGLE_PROOF = 'kfF1NZgcOB8lNtIAaspPrSP9qESphwJZr_9Q-xbZ1n8';
+
 /** Tells the shadcn CLI, once per project, where our code lives. Quoted, because Windows PowerShell takes unquoted braces for itself. */
 export const ADD_REGISTRY = `npx shadcn@latest registry add "@snitt-ui=${SITE}/r/{name}.json"`;

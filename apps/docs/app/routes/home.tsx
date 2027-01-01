@@ -6,7 +6,7 @@ import fells from '../home/pictures/fells.webp';
 import fellsTall from '../home/pictures/fells-tall.webp';
 import share from '../home/share.jpg';
 import { siteFacts } from '../lib/site-facts.ts';
-import { SITE } from '../lib/site.ts';
+import { GOOGLE_PROOF, SITE } from '../lib/site.ts';
 import sizes from '../sizes.json';
 import grotesk from '../fonts/schibsted-grotesk-latin.woff2?url';
 import wide from '../fonts/snitt-wide-latin.woff2?url';
@@ -47,6 +47,7 @@ export const meta = ({ loaderData }: Route.MetaArgs) => [
   { title: SEARCH_TITLE },
   { name: 'description', content: DESCRIPTION },
   { name: 'theme-color', content: '#0a0a0a' },
+  { name: 'google-site-verification', content: GOOGLE_PROOF },
   { property: 'og:title', content: TITLE },
   { property: 'og:description', content: DESCRIPTION },
   { property: 'og:type', content: 'website' },
