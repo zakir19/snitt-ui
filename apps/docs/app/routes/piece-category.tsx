@@ -3,7 +3,8 @@ import { data, Link } from 'react-router';
 import { Button } from '@snitt-ui/react/button';
 import type { Route } from './+types/piece-category.ts';
 import { getPieces } from '../lib/data.server.ts';
-import { pageMeta } from '../lib/meta.ts';
+import { missingMeta, pageMeta } from '../lib/meta.ts';
+import { pieceCategoryPage } from '../lib/pages.server.ts';
 import { PauseButton } from '../ui/pause-button.tsx';
 import { PieceFilters, type Mood } from '../ui/piece-filters.tsx';
 import { PieceGrid } from '../ui/piece.tsx';
@@ -12,11 +13,11 @@ export async function loader({ params }: Route.LoaderArgs) {
   const { pieces, categories } = await getPieces();
   const category = categories.find(({ key }) => key === params.category);
   if (!category) throw data(null, { status: 404 });
-  return { category, categories, pieces: pieces.filter((piece) => piece.category === category.key) };
+  const own = pieces.filter((piece) => piece.category === category.key);
+  return { page: pieceCategoryPage(category, own), category, categories, pieces: own };
 }
 
-export const meta = ({ loaderData }: Route.MetaArgs) =>
-  loaderData ? pageMeta(`${loaderData.category.title}, pieces`, `${loaderData.category.count} animated ${loaderData.category.title.toLowerCase()} for React, one file each.`) : pageMeta('Page not found', '');
+export const meta = ({ loaderData }: Route.MetaArgs) => (loaderData ? pageMeta(loaderData.page) : missingMeta());
 
 const PAGE = 36;
 
@@ -25,7 +26,7 @@ export default function PieceCategoryPage({ loaderData }: Route.ComponentProps) 
   return <Category key={category.key} category={category} categories={categories} pieces={pieces} />;
 }
 
-function Category({ category, categories, pieces }: Route.ComponentProps['loaderData']) {
+function Category({ category, categories, pieces }: Omit<Route.ComponentProps['loaderData'], 'page'>) {
   const [mood, setMood] = useState<Mood>('all');
   const [shown, setShown] = useState(PAGE);
   const matches = pieces.filter((piece) => mood === 'all' || piece.mood === mood);

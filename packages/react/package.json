@@ -11,6 +11,8 @@
   "bugs": "https://github.com/zakir19/snitt-ui/issues",
   "keywords": [
     "react",
+    "react-components",
+    "component-library",
     "components",
     "ui",
     "design-system",
@@ -18,7 +20,11 @@
     "base-ui",
     "accessible",
     "animation",
-    "shadcn"
+    "shadcn",
+    "shadcn-ui",
+    "data-grid",
+    "date-picker",
+    "ai-chat"
   ],
   "license": "MIT",
   "type": "module",

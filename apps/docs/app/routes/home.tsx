@@ -5,6 +5,7 @@ import { SHOWN } from '../home/pieces.tsx';
 import fells from '../home/pictures/fells.webp';
 import fellsTall from '../home/pictures/fells-tall.webp';
 import share from '../home/share.jpg';
+import { siteFacts } from '../lib/site-facts.ts';
 import { SITE } from '../lib/site.ts';
 import sizes from '../sizes.json';
 import grotesk from '../fonts/schibsted-grotesk-latin.woff2?url';
@@ -38,18 +39,22 @@ export async function loader() {
 }
 
 const TITLE = 'Snitt. React components cut from one block';
+/** In search results, where nobody has seen the page yet, it first says what this is. */
+const SEARCH_TITLE = 'Snitt UI, a free React component library';
 const DESCRIPTION = 'Free React components that already look like one product. Give them your colour and they all follow. Open source, and yours to change.';
 
-export const meta = () => [
-  { title: TITLE },
+export const meta = ({ loaderData }: Route.MetaArgs) => [
+  { title: SEARCH_TITLE },
   { name: 'description', content: DESCRIPTION },
   { name: 'theme-color', content: '#0a0a0a' },
   { property: 'og:title', content: TITLE },
   { property: 'og:description', content: DESCRIPTION },
   { property: 'og:type', content: 'website' },
+  { property: 'og:site_name', content: 'Snitt' },
   { property: 'og:image', content: `${SITE}${share}` },
   { property: 'og:image:alt', content: 'React components cut from one block. Below it a small shop in a window, with mountains at dusk behind it.' },
   { name: 'twitter:card', content: 'summary_large_image' },
+  ...(loaderData ? [siteFacts({ description: DESCRIPTION, version: loaderData.version })] : []),
 ];
 
 export default function HomeRoute({ loaderData }: Route.ComponentProps) {

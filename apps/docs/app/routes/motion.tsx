@@ -10,7 +10,12 @@ import { LiveExample } from '../ui/live-example.tsx';
 import { SpeedControl } from '../ui/speed-control.tsx';
 import { SpringCurve } from '../ui/spring-curve.tsx';
 
-export const meta = () => pageMeta('Motion', 'How Snitt moves: five springs, a kit of moving parts, and a slider to look inside a movement.');
+export const meta = () =>
+  pageMeta({
+    title: 'CSS spring animations for React, live',
+    description: 'Try five springs that run as plain CSS, a kit of moving parts for React, and a slider that lets you look inside a movement frame by frame.',
+    trail: [['Motion', '/motion']],
+  });
 
 const PURPOSE: Record<SpringName, string> = {
   press: 'A control answering a finger, a gap opening.',

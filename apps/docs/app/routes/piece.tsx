@@ -8,7 +8,8 @@ import { useTheme } from '@snitt-ui/react/theme-provider';
 import { cn } from '@snitt-ui/react/lib/utils';
 import type { Route } from './+types/piece.ts';
 import { getPiece, getPieces } from '../lib/data.server.ts';
-import { pageMeta } from '../lib/meta.ts';
+import { missingMeta, pageMeta } from '../lib/meta.ts';
+import { piecePage } from '../lib/pages.server.ts';
 import { ADD_REGISTRY } from '../lib/site.ts';
 import { DirectionProviderLike } from '../ui/direction.tsx';
 import { FrameToggle } from '../ui/example-frame.tsx';
@@ -30,16 +31,18 @@ export async function loader({ params }: Route.LoaderArgs) {
     .slice(0, 4)
     .map(({ item }) => item);
   const short = (item: (typeof pieces)[number] | undefined) => item && { name: item.name, title: item.title };
+  const category = categories.find(({ key }) => key === piece.category)?.title ?? piece.category;
   return {
+    page: piecePage(piece, category),
     piece,
-    category: categories.find(({ key }) => key === piece.category)?.title ?? piece.category,
+    category,
     before: short(siblings[at - 1]),
     after: short(siblings[at + 1]),
     alike,
   };
 }
 
-export const meta = ({ loaderData }: Route.MetaArgs) => (loaderData ? pageMeta(loaderData.piece.title, loaderData.piece.summary) : pageMeta('Page not found', ''));
+export const meta = ({ loaderData }: Route.MetaArgs) => (loaderData ? pageMeta(loaderData.page) : missingMeta());
 
 const DRAWN = {
   css: 'CSS and SVG',
@@ -52,7 +55,7 @@ export default function PiecePage({ loaderData }: Route.ComponentProps) {
   return <Piece key={loaderData.piece.id} {...loaderData} />;
 }
 
-function Piece({ piece, category, before, after, alike }: Route.ComponentProps['loaderData']) {
+function Piece({ piece, category, before, after, alike }: Omit<Route.ComponentProps['loaderData'], 'page'>) {
   const { controls, title, summary, height, bleed, isClient } = piece;
   const initial = Object.fromEntries(Object.entries(controls).map(([name, { value }]) => [name, value])) as Values;
   const [values, setValues] = useState(initial);

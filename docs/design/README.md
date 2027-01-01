@@ -4,6 +4,7 @@ What makes something look and move like Snitt. The short rules are in [`AGENTS.m
 
 - [Motion](motion.md): springs, rules, and the one idea each component has
 - [The home page](home.md): its idea, its sections and what it may claim
+- [Being found](search.md): how pages are named for search engines, and which searches to win
 
 ## Cut, not ruled
 

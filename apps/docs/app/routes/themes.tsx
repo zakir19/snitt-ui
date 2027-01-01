@@ -14,7 +14,12 @@ import { pageMeta } from '../lib/meta.ts';
 import { PreviewBoard } from '../ui/preview-board.tsx';
 import { BrandPicker } from '../ui/theme-dials.tsx';
 
-export const meta = () => pageMeta('Themes', 'Give Snitt your brand colour and get a light and a dark theme with contrast that holds.');
+export const meta = () =>
+  pageMeta({
+    title: 'Theme generator for React and shadcn/ui tokens',
+    description: 'Pick your brand colour and get a light and a dark theme as CSS, with contrast that holds on every surface. For Snitt, with the token names of shadcn/ui.',
+    trail: [['Themes', '/themes']],
+  });
 
 function isColour(text: string): boolean {
   try {

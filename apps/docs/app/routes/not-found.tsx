@@ -1,6 +1,7 @@
+import { missingMeta } from '../lib/meta.ts';
 import { Message } from '../ui/message.tsx';
 
-export const meta = () => [{ title: 'Page not found, Snitt' }];
+export const meta = missingMeta;
 
 export default function NotFound() {
   return (

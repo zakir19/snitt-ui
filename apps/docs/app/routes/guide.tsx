@@ -3,19 +3,19 @@ import { TableOfContents } from '@snitt-ui/react/table-of-contents';
 import type { Route } from './+types/guide.ts';
 import type { SiteData } from './site.tsx';
 import { getGuide } from '../lib/data.server.ts';
-import { pageMeta } from '../lib/meta.ts';
+import { missingMeta, pageMeta } from '../lib/meta.ts';
+import { guidePage } from '../lib/pages.server.ts';
 import { GuideBody, slug } from '../ui/guide-body.tsx';
 
 export async function loader({ params }: Route.LoaderArgs) {
   const guide = await getGuide(params.name);
   if (!guide) throw data(null, { status: 404 });
-  return guide;
+  return { page: guidePage(guide), guide };
 }
 
-export const meta = ({ loaderData }: Route.MetaArgs) =>
-  loaderData ? pageMeta(loaderData.title, loaderData.summary) : pageMeta('Page not found', '');
+export const meta = ({ loaderData }: Route.MetaArgs) => (loaderData ? pageMeta(loaderData.page) : missingMeta());
 
-export default function GuidePage({ loaderData: guide }: Route.ComponentProps) {
+export default function GuidePage({ loaderData: { guide } }: Route.ComponentProps) {
   const site = useRouteLoaderData<SiteData>('routes/site');
   const headings = [...guide.body.replace(/```[\s\S]*?```/g, '').matchAll(/^## (.+)$/gm)].map(([, title = '']) => ({
     id: slug(title),

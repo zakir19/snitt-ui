@@ -13,7 +13,11 @@ export async function loader() {
 }
 
 export const meta = ({ loaderData }: Route.MetaArgs) =>
-  pageMeta('Blocks', `${loaderData?.blocks.length ?? ''} whole screens made from Snitt components, ready to copy and change.`);
+  pageMeta({
+    title: 'React templates for dashboards, shops and AI chat',
+    description: `${loaderData?.blocks.length ?? ''} free React templates, from dashboard, checkout and login page to AI chat. Whole screens that filter, validate and answer, ready to copy and change.`.trim(),
+    trail: [['Blocks', '/blocks']],
+  });
 
 export default function BlocksPage({ loaderData }: Route.ComponentProps) {
   const { blocks, categories } = loaderData;

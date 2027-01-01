@@ -19,7 +19,11 @@ export async function loader() {
 }
 
 export const meta = ({ loaderData }: Route.MetaArgs) =>
-  pageMeta('Components', `${loaderData?.components.length ?? ''} React components, from buttons to data grids, calendars and agent interfaces.`);
+  pageMeta({
+    title: `${loaderData?.components.length ?? ''} free React components`.trim(),
+    description: 'Free React components for real products: buttons, forms, data grids, date pickers, charts and AI chat. Accessible, animated, and yours to copy or install.',
+    trail: [['Components', '/components']],
+  });
 
 export default function ComponentsPage({ loaderData }: Route.ComponentProps) {
   const { categories, components } = loaderData;

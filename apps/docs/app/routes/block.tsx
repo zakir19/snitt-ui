@@ -6,17 +6,17 @@ import { LinkButton } from '@snitt-ui/react/button';
 import { SegmentedControl, SegmentedControlItem } from '@snitt-ui/react/segmented-control';
 import type { Route } from './+types/block.ts';
 import { getBlock, getCatalog } from '../lib/data.server.ts';
-import { pageMeta } from '../lib/meta.ts';
+import { missingMeta, pageMeta } from '../lib/meta.ts';
+import { blockPage } from '../lib/pages.server.ts';
 import { BlockPreview, type PreviewWidth } from '../ui/block-preview.tsx';
 
 export async function loader({ params }: Route.LoaderArgs) {
   const [block, { components }] = await Promise.all([getBlock(params.name), getCatalog()]);
   if (!block) throw data(null, { status: 404 });
-  return { block, uses: components.filter(({ name }) => block.uses.includes(name)).map(({ name, title }) => ({ name, title })) };
+  return { page: blockPage(block), block, uses: components.filter(({ name }) => block.uses.includes(name)).map(({ name, title }) => ({ name, title })) };
 }
 
-export const meta = ({ loaderData }: Route.MetaArgs) =>
-  loaderData ? pageMeta(`${loaderData.block.title} block`, loaderData.block.summary) : pageMeta('Page not found', '');
+export const meta = ({ loaderData }: Route.MetaArgs) => (loaderData ? pageMeta(loaderData.page) : missingMeta());
 
 const SIZES = [
   { value: 'phone', label: 'Phone', Icon: SmartphoneIcon },

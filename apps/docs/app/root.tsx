@@ -11,6 +11,7 @@ export const links: Route.LinksFunction = () => [{ rel: 'icon', href: '/icon.svg
 export function Layout({ children }: { children: ReactNode }) {
   // Hosts serve a page with and without a slash at the end. Search engines are told about one of them.
   const { pathname } = useLocation();
+  const address = `${SITE}${pathname.replace(/(.)\/$/, '$1')}`;
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -18,7 +19,8 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
-        <link rel="canonical" href={`${SITE}${pathname.replace(/(.)\/$/, '$1')}`} />
+        <link rel="canonical" href={address} />
+        <meta property="og:url" content={address} />
         {/* Before the first paint: the theme someone is trying out, and a sign that scripts run at all. */}
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.dataset.script='';${DIALS_SCRIPT}` }} />
       </head>

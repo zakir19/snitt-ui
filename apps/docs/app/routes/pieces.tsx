@@ -28,7 +28,11 @@ export async function loader() {
 }
 
 export const meta = ({ loaderData }: Route.MetaArgs) =>
-  pageMeta('Pieces', `${loaderData?.total ?? ''} animated styles for React: text, buttons, backgrounds, charts, loaders and more. One file each, nothing to install beside React.`);
+  pageMeta({
+    title: `${loaderData?.total ?? ''} animated React components`.trim(),
+    description: 'Free animated React components: text, buttons, backgrounds, charts, loaders and more. One file each, nothing to install beside React, and no animation library.',
+    trail: [['Pieces', '/pieces']],
+  });
 
 const PAGE = 48;
 

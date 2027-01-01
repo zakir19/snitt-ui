@@ -8,7 +8,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@snitt-ui/react/tabs';
 import type { Route } from './+types/component.ts';
 import { SITE } from '../lib/site.ts';
 import { getCatalog, getComponent, getSize } from '../lib/data.server.ts';
-import { pageMeta } from '../lib/meta.ts';
+import { missingMeta, pageMeta } from '../lib/meta.ts';
+import { componentPage } from '../lib/pages.server.ts';
 import { ExampleFrame } from '../ui/example-frame.tsx';
 import { Inline } from '../ui/inline.tsx';
 import { PropsTable } from '../ui/props-table.tsx';
@@ -16,17 +17,21 @@ import { PropsTable } from '../ui/props-table.tsx';
 export async function loader({ params }: Route.LoaderArgs) {
   const [component, catalog] = await Promise.all([getComponent(params.name), getCatalog()]);
   if (!component) throw data(null, { status: 404 });
+  // Screens that use it. Each page starts at another one, so that all of them are linked from somewhere.
+  const at = catalog.components.findIndex(({ name }) => name === component.name) % catalog.blocks.length;
+  const screens = [...catalog.blocks.slice(at), ...catalog.blocks.slice(0, at)].filter(({ uses }) => uses.includes(component.name)).slice(0, 6);
   return {
+    page: componentPage(component),
     component,
     size: getSize(component.name),
     related: catalog.components
       .filter(({ name }) => component.related.includes(name))
       .map(({ name, title, summary }) => ({ name, title, summary })),
+    screens: screens.map(({ name, title, summary }) => ({ name, title, summary })),
   };
 }
 
-export const meta = ({ loaderData }: Route.MetaArgs) =>
-  loaderData ? pageMeta(loaderData.component.title, loaderData.component.summary) : pageMeta('Page not found', '');
+export const meta = ({ loaderData }: Route.MetaArgs) => (loaderData ? pageMeta(loaderData.page) : missingMeta());
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
@@ -36,6 +41,21 @@ function Section({ id, title, children }: { id: string; title: string; children:
       </h2>
       {children}
     </section>
+  );
+}
+
+function Pages({ items, under }: { items: { name: string; title: string; summary: string }[]; under: '/blocks' | '/components' }) {
+  return (
+    <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+      {items.map((item) => (
+        <li key={item.name} className="grid content-start gap-0.5">
+          <Link to={`${under}/${item.name}`} className="w-fit rounded-sm font-semibold underline-offset-4 sn-focus hover:underline">
+            {item.title}
+          </Link>
+          <p className="text-sm text-pretty text-muted-foreground">{item.summary}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -52,7 +72,7 @@ function Points({ items }: { items: string[] }) {
 }
 
 export default function ComponentPage({ loaderData }: Route.ComponentProps) {
-  const { component, related, size } = loaderData;
+  const { component, related, screens, size } = loaderData;
   const { name, title, summary, aliases, status, examples, parts, keyboard, accessibility, usage, motion } = component;
   const [first, ...others] = examples;
 
@@ -63,6 +83,7 @@ export default function ComponentPage({ loaderData }: Route.ComponentProps) {
     ...(keyboard?.length ? [{ id: 'keyboard', title: 'Keyboard' }] : []),
     ...(accessibility ? [{ id: 'accessibility', title: 'Accessibility' }] : []),
     { id: 'props', title: 'Props' },
+    ...(screens.length ? [{ id: 'screens', title: 'In a whole screen' }] : []),
     ...(related.length ? [{ id: 'related', title: 'Related' }] : []),
   ];
 
@@ -200,18 +221,15 @@ export default function ComponentPage({ loaderData }: Route.ComponentProps) {
           </div>
         </Section>
 
+        {screens.length ? (
+          <Section id="screens" title="In a whole screen">
+            <Pages items={screens} under="/blocks" />
+          </Section>
+        ) : null}
+
         {related.length ? (
           <Section id="related" title="Related">
-            <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-              {related.map((item) => (
-                <li key={item.name} className="grid gap-0.5">
-                  <Link to={`/components/${item.name}`} className="w-fit rounded-sm font-semibold underline-offset-4 sn-focus hover:underline">
-                    {item.title}
-                  </Link>
-                  <p className="text-sm text-pretty text-muted-foreground">{item.summary}</p>
-                </li>
-              ))}
-            </ul>
+            <Pages items={related} under="/components" />
           </Section>
         ) : null}
       </main>
